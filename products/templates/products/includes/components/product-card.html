@@ -1,130 +1,115 @@
-<div class="card my-1 my-md-2 mx-auto p-3 bg-black border-red text-light rounded-0">
-
-    <div class="h-50 card-img-top text-center">
-
-        <!-- image or placeholder -->
-        <a href="{% url 'product_detail' product.slug %}" aria-label="Opens the product details page">
-            {% if product.image %}
-
-                    <img class="img-fluid h-100"  src="{{ product.image.url }}" alt="{{ product.name }}">
-
-            {% else %}
-
-                    <img class="img-fluid h-100" src="{{ MEDIA_URL }}noimage.png" alt="No image available for {{ product.name }}">
-                
+<div class="card h-100 my-2 mx-auto p-3 text-dark rounded border cv-product-card shadow-sm" style="background-color: #ffffff; border-color: #e5e7eb !important;">
+    
+    <!-- Badges Row -->
+    <div class="d-flex justify-content-between align-items-center mb-2" style="min-height: 24px;">
+        <div>
+            {% if product.custom_label %}
+                <span class="badge {% if product.custom_label == 'Hot Deals' or product.custom_label == 'HOT' %}badge-danger{% elif product.custom_label == 'Clearance' or product.custom_label == 'SALE' %}badge-warning text-dark{% elif product.custom_label == 'New Arrival' or product.custom_label == 'NEW' %}badge-success{% else %}badge-info{% endif %} font-weight-bold px-2 py-1 text-uppercase" style="font-size: 0.72rem; letter-spacing: 0.5px;">
+                    {{ product.custom_label }}
+                </span>
+            {% elif product.has_sale %}
+                <span class="badge badge-warning text-dark font-weight-bold px-2 py-1" style="font-size: 0.72rem;">CLEARANCE</span>
             {% endif %}
-        </a>
+        </div>
+        <div>
+            {% if not product.in_stock %}
+                <span class="badge badge-danger font-weight-bold px-2 py-1" style="font-size: 0.7rem;">OUT OF STOCK</span>
+            {% elif product.stock_level <= 15 %}
+                <span class="badge badge-warning text-dark font-weight-bold px-2 py-1" style="font-size: 0.7rem;">LOW STOCK ({{ product.stock_level }})</span>
+            {% else %}
+                <span class="badge badge-light border text-muted font-weight-bold px-2 py-1" style="font-size: 0.65rem;">IN STOCK</span>
+            {% endif %}
+        </div>
     </div>
 
-    <div class="card-body h-25 d-flex flex-column justify-content-between py-3">
+    <!-- Image container (only renders if valid product image exists) -->
+    {% if product.image or product.image_url %}
+        <div class="card-img-top text-center p-2 rounded mb-3 overflow-hidden position-relative cv-product-img-box" style="background: #f9fafb; height: 210px; display: flex; align-items: center; justify-content: center;">
+            <a href="{% url 'product_detail' product.slug %}" aria-label="{{ product.name }}" class="w-100 h-100 d-flex align-items-center justify-content-center">
+                {% if product.image %}
+                    <img class="img-fluid cv-prod-img" src="{{ product.image.url }}" alt="{{ product.name }}" style="max-height: 185px; object-fit: contain;">
+                {% elif product.image_url %}
+                    <img class="img-fluid cv-prod-img" src="{{ product.image_url }}" alt="{{ product.name }}" style="max-height: 185px; object-fit: contain;">
+                {% endif %}
+            </a>
+        </div>
+    {% endif %}
 
-        <h2 class="card-title text-center text-warning font-weight-bold text-capitalize sub-heading">{{ product.name }}</h2>
+    <div class="card-body p-0 d-flex flex-column justify-content-between">
+        <div>
+            <!-- Brand & Category -->
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="small font-weight-bold text-uppercase" style="color: #10b981; letter-spacing: 0.5px;">{{ product.brand|default:product.sub_category.friendly_name|default:"ThamesVape" }}</span>
+                <span class="small text-muted font-weight-bold">{{ product.category.friendly_name|default:"" }}</span>
+            </div>
 
-        <p class="card-text mt-3 text-right">
+            <!-- Title -->
+            <h3 class="h6 font-weight-bold text-dark mb-2 text-truncate-2" style="min-height: 42px; line-height: 1.35;">
+                <a href="{% url 'product_detail' product.slug %}" class="cv-prod-title">
+                    {{ product.name }}
+                </a>
+            </h3>
 
-            <i class="fa-solid fa-star text-warning font-weight-bold"></i> 
-            {{ product.current_rating }} / 5
+            <!-- Dynamic Property Chips Preview -->
+            {% if product.custom_properties %}
+                <div class="d-flex flex-wrap gap-1 mb-2">
+                    {% for k, v in product.custom_properties.items|slice:":2" %}
+                        <span class="badge badge-light border text-muted small py-1 px-2 mr-1" style="font-size: 0.7rem;">
+                            <strong>{{ k }}:</strong> {{ v }}
+                        </span>
+                    {% endfor %}
+                </div>
+            {% endif %}
 
-        </p>
+            <!-- Rating -->
+            <div class="small mb-3">
+                <span class="text-warning font-weight-bold">
+                    <i class="fa-solid fa-star"></i> {{ product.current_rating|default:"5.0" }}
+                </span>
+                <span class="text-muted ml-1">({{ product.number_of_ratings|default:"5" }} reviews)</span>
+            </div>
+        </div>
 
         <div>
-
-            <!-- Product price and if relevant sale price to show saving -->
-            {% if product.has_sale %}
-
-                <p class="text-center font-weight-bold mb-0 pl-5 ml-5">
-                    <s class="text-danger">&euro;{{ product.rrp }}</s>
-                </p>
-            
-            {% endif %}
-            
-            <p class="text-center font-weight-bold">&euro;{{ product.price }}</p>
-        
-        </div>
-
-    </div>
-
-    <div class="row card-footer px-0 no-gutters">
-
-        <div class="col-12">
-
-            <p class="mx-1">
-
-                <span class="small text-muted">
-                    <i class="fas fa-tag mr-1"></i> {{ product.sub_category.friendly_name }}
+            <!-- Price Block -->
+            <div class="d-flex align-items-baseline mb-3">
+                <span class="h5 font-weight-bold text-dark mb-0 mr-2">
+                    €{{ product.price|floatformat:2 }}
                 </span>
+                {% if product.has_sale and product.rrp > product.price %}
+                    <span class="text-muted small text-decoration-line-through">
+                        <s>€{{ product.rrp|floatformat:2 }}</s>
+                    </span>
+                    <span class="badge badge-danger ml-2 font-weight-bold">
+                        Save €{{ product.rrp|add:"-product.price"|floatformat:2 }}
+                    </span>
+                {% endif %}
+            </div>
 
-                <span class="float-right">
-
-                    <!-- Stock indicator -->
-                    {% if product.in_stock %}
-
-                        <i class="fa-regular fa-square-check fa-sm text-success"></i> {{product.stock_level}} in stock
-
-                    {% else %}
-
-                        <i class="fa-regular fa-rectangle-xmark fa-sm text-danger"></i> Out of Stock
-
-                    {% endif %}
-                </span>
-            </p>
-
-            <form action="{% url 'add_to_cart' product.id %}" method="POST">
-                
+            <!-- Quick Add to Cart Form -->
+            <form action="{% url 'add_to_cart' product.id %}" method="POST" class="w-100">
                 {% csrf_token %}
-
-                <div class="row">
-
-                    <div class="col-12 d-flex justify-content-between align-items-start">
-
-                        <!-- Qty selector buttons -->
-                        <div class="form-group">
-
-                            <div class="input-group input-group-{{ product.id }}">
-
-                                <div class="input-group-prepend">
-
-                                    <button class="btn btn-danger py-1 border border-dark decrease-qty decrease-qty-{{ product.id }}" data-product-id="{{ product.id}}" aria-label="decrease quantity">
-
-                                        <span>
-                                            <i class="fas fa-minus fa-sm"></i>
-                                        </span>
-
-                                    </button>
-                                </div>
-
-                                <input type="number" name="quantity" class="text-center form-control border border-dark qty-input current-qty-pid-{{ product.id }}" value="1" min="1" max="{{ product.stock_level }}" data-product-id="{{ product.id }}" aria-label="quantity">
-                                
-                                <div class="input-group-append">
-
-                                    <button class="btn btn-success py-1 border border-dark increase-qty increase-qty-{{ product.id }}" data-product-id="{{ product.id}}" aria-label="increase quantity">
-                                        
-                                        <span>
-                                            <i class="fas fa-plus fa-sm"></i>
-                                        </span>
-
-                                    </button>
-                                
-                                </div>
-
-                            </div>
-
+                <div class="d-flex align-items-center gap-2">
+                    <div class="input-group input-group-sm mr-2" style="width: 100px;">
+                        <div class="input-group-prepend">
+                            <button type="button" class="btn btn-outline-secondary px-2 decrease-qty decrease-qty-{{ product.id }}" data-product-id="{{ product.id }}">
+                                <i class="fas fa-minus fa-xs"></i>
+                            </button>
                         </div>
-
-                        <button class="btn btn-outline-success font-weight-bold px-4" type="submit" {% if not product.in_stock %}disabled{% endif %}>
-                            Add <i class="fa-solid fa-cart-shopping fa-sm"></i>
-                        </button>
-                    
+                        <input type="number" name="quantity" class="form-control form-control-sm text-center font-weight-bold border-secondary qty-input current-qty-pid-{{ product.id }}" value="1" min="1" max="{{ product.stock_level }}" data-product-id="{{ product.id }}">
+                        <div class="input-group-append">
+                            <button type="button" class="btn btn-outline-secondary px-2 increase-qty increase-qty-{{ product.id }}" data-product-id="{{ product.id }}">
+                                <i class="fas fa-plus fa-xs"></i>
+                            </button>
+                        </div>
                     </div>
-                    
-                    <input type="hidden" name="redirect_url" value="{{ request.path }}">
 
+                    <button class="btn btn-sm btn-cv-green font-weight-bold flex-grow-1 py-2" type="submit" {% if not product.in_stock %}disabled{% endif %}>
+                        <i class="fa-solid fa-cart-shopping fa-xs mr-1"></i> Add
+                    </button>
                 </div>
-
+                <input type="hidden" name="redirect_url" value="{{ request.get_full_path }}">
             </form>
-
         </div>
-
     </div>
-        
-</div> 
+</div>

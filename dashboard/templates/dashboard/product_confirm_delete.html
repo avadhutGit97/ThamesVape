@@ -1,0 +1,28 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-6">
+        <div class="cv-card text-center p-5">
+            <div class="stat-icon mx-auto mb-3" style="background: rgba(239, 68, 68, 0.15); color: #ef4444; width: 64px; height: 64px; font-size: 1.75rem;">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h2 class="h5 font-weight-bold text-white mb-2">Delete Product Permanently?</h2>
+            <p class="text-muted small mb-4">
+                Are you sure you want to delete <strong class="text-white">{{ product.name }}</strong> (SKU: {{ product.sku }})? 
+                This action cannot be undone.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger font-weight-bold px-4 py-2 mr-2">
+                    <i class="fa-solid fa-trash-can mr-2"></i> Yes, Delete Product
+                </button>
+                <a href="{% url 'dashboard_products' %}" class="btn btn-cv-outline px-4 py-2">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,664 @@
+﻿2026-11-28T20:39:38.5650812Z Current runner version: '2.338.2'
+2026-11-28T20:39:38.5686998Z ##[group]Runner Image Provisioner
+2026-11-28T20:39:38.5688311Z Hosted Compute Agent
+2026-11-28T20:39:38.5689341Z Version: 20261111.635
+2026-11-28T20:39:38.5690393Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T20:39:38.5691971Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T20:39:38.5693195Z Worker ID: {c03f39c3-936d-4980-97c0-d1c676589ef0}
+2026-11-28T20:39:38.5694690Z Region: eastus
+2026-11-28T20:39:38.5695741Z Cloud: Azure
+2026-11-28T20:39:38.5696888Z ##[endgroup]
+2026-11-28T20:39:38.5699351Z ##[group]Operating System
+2026-11-28T20:39:38.5700564Z Ubuntu
+2026-11-28T20:39:38.5701827Z 26.04.1
+2026-11-28T20:39:38.5702754Z LTS
+2026-11-28T20:39:38.5703841Z ##[endgroup]
+2026-11-28T20:39:38.5704945Z ##[group]Runner Image
+2026-11-28T20:39:38.5706307Z Image: ubuntu-26.04
+2026-11-28T20:39:38.5707481Z Version: 20261122.9.1
+2026-11-28T20:39:38.5709713Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-28T20:39:38.5712774Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-28T20:39:38.5714467Z ##[endgroup]
+2026-11-28T20:39:38.5716747Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T20:39:38.5719545Z Contents: read
+2026-11-28T20:39:38.5720706Z Metadata: read
+2026-11-28T20:39:38.5722002Z Packages: read
+2026-11-28T20:39:38.5723077Z ##[endgroup]
+2026-11-28T20:39:38.5726129Z Secret source: Actions
+2026-11-28T20:39:38.5727777Z Cache mode: write
+2026-11-28T20:39:38.5728950Z Prepare workflow directory
+2026-11-28T20:39:38.6237303Z Prepare all required actions
+2026-11-28T20:39:38.6306299Z Getting action download info
+2026-11-28T20:39:38.8081309Z Download action repository 'actions/checkout@v3' (SHA:a37ce9120846195fa4ece8f58b268e6043cb2f26)
+2026-11-28T20:39:38.9968103Z Download action repository 'actions/setup-python@v4' (SHA:7f4fc3e22c37d6ff65e88745f38bd3157c663f7c)
+2026-11-28T20:39:39.1114176Z Download action repository 'peaceiris/actions-gh-pages@v3' (SHA:373f7f263a76c20808c831209c920827a82a2847)
+2026-11-28T20:39:39.3343383Z Complete job name: build
+2026-11-28T20:39:39.4285327Z ##[group]Run actions/checkout@v3
+2026-11-28T20:39:39.4286248Z with:
+2026-11-28T20:39:39.4286714Z   fetch-depth: 0
+2026-11-28T20:39:39.4287228Z   repository: avadhutGit97/ThamesVape
+2026-11-28T20:39:39.4291786Z   token: ***
+2026-11-28T20:39:39.4292298Z   ssh-strict: true
+2026-11-28T20:39:39.4292801Z   persist-credentials: true
+2026-11-28T20:39:39.4293331Z   clean: true
+2026-11-28T20:39:39.4293821Z   sparse-checkout-cone-mode: true
+2026-11-28T20:39:39.4294378Z   fetch-tags: false
+2026-11-28T20:39:39.4294840Z   lfs: false
+2026-11-28T20:39:39.4295283Z   submodules: false
+2026-11-28T20:39:39.4295777Z   set-safe-directory: true
+2026-11-28T20:39:39.4296318Z   allow-unsafe-pr-checkout: false
+2026-11-28T20:39:39.4297216Z ##[endgroup]
+2026-11-28T20:39:39.6955044Z (node:2286) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T20:39:39.6957326Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T20:39:39.7060611Z Syncing repository: avadhutGit97/ThamesVape
+2026-11-28T20:39:39.7063443Z ##[group]Getting Git version info
+2026-11-28T20:39:39.7064692Z Working directory is '/home/runner/work/ThamesVape/ThamesVape'
+2026-11-28T20:39:39.7066514Z [command]/usr/bin/git version
+2026-11-28T20:39:39.7067407Z git version 2.56.1
+2026-11-28T20:39:39.7074464Z ##[endgroup]
+2026-11-28T20:39:39.7088794Z Temporarily overriding HOME='/home/runner/work/_temp/d02cce4f-e73a-450c-822f-d45a4a63ffc5' before making global git config changes
+2026-11-28T20:39:39.7090617Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T20:39:39.7100727Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ThamesVape/ThamesVape
+2026-11-28T20:39:39.7183107Z Deleting the contents of '/home/runner/work/ThamesVape/ThamesVape'
+2026-11-28T20:39:39.7184470Z ##[group]Initializing the repository
+2026-11-28T20:39:39.7185796Z [command]/usr/bin/git init /home/runner/work/ThamesVape/ThamesVape
+2026-11-28T20:39:39.7273062Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T20:39:39.7274814Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T20:39:39.7276432Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T20:39:39.7277734Z hint: call:
+2026-11-28T20:39:39.7278449Z hint:
+2026-11-28T20:39:39.7279314Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T20:39:39.7280377Z hint:
+2026-11-28T20:39:39.7281561Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T20:39:39.7283190Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T20:39:39.7284513Z hint:
+2026-11-28T20:39:39.7285215Z hint: 	git branch -m <name>
+2026-11-28T20:39:39.7285707Z hint:
+2026-11-28T20:39:39.7286338Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T20:39:39.7302473Z Initialized empty Git repository in /home/runner/work/ThamesVape/ThamesVape/.git/
+2026-11-28T20:39:39.7305600Z [command]/usr/bin/git remote add origin https://github.com/avadhutGit97/ThamesVape
+2026-11-28T20:39:39.7353184Z ##[endgroup]
+2026-11-28T20:39:39.7354270Z ##[group]Disabling automatic garbage collection
+2026-11-28T20:39:39.7355782Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T20:39:39.7387450Z ##[endgroup]
+2026-11-28T20:39:39.7388799Z ##[group]Setting up auth
+2026-11-28T20:39:39.7394135Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T20:39:39.7433252Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T20:39:39.7888442Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T20:39:39.7934081Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T20:39:39.8237011Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T20:39:39.8280368Z ##[endgroup]
+2026-11-28T20:39:39.8282018Z ##[group]Fetching the repository
+2026-11-28T20:39:39.8292751Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --progress --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-11-28T20:39:40.0627580Z remote: Enumerating objects: 20063, done.        
+2026-11-28T20:39:40.0629753Z remote: Counting objects:   0% (1/20063)        
+2026-11-28T20:39:40.0632033Z remote: Counting objects:   1% (201/20063)        
+2026-11-28T20:39:40.0633684Z remote: Counting objects:   2% (402/20063)        
+2026-11-28T20:39:40.0635182Z remote: Counting objects:   3% (602/20063)        
+2026-11-28T20:39:40.0637132Z remote: Counting objects:   4% (803/20063)        
+2026-11-28T20:39:40.0638995Z remote: Counting objects:   5% (1004/20063)        
+2026-11-28T20:39:40.0640872Z remote: Counting objects:   6% (1204/20063)        
+2026-11-28T20:39:40.0642939Z remote: Counting objects:   7% (1405/20063)        
+2026-11-28T20:39:40.0644891Z remote: Counting objects:   8% (1606/20063)        
+2026-11-28T20:39:40.0646806Z remote: Counting objects:   9% (1806/20063)        
+2026-11-28T20:39:40.0648981Z remote: Counting objects:  10% (2007/20063)        
+2026-11-28T20:39:40.0650658Z remote: Counting objects:  11% (2207/20063)        
+2026-11-28T20:39:40.0652999Z remote: Counting objects:  12% (2408/20063)        
+2026-11-28T20:39:40.0655350Z remote: Counting objects:  13% (2609/20063)        
+2026-11-28T20:39:40.0657053Z remote: Counting objects:  14% (2809/20063)        
+2026-11-28T20:39:40.0658488Z remote: Counting objects:  15% (3010/20063)        
+2026-11-28T20:39:40.0660230Z remote: Counting objects:  16% (3211/20063)        
+2026-11-28T20:39:40.0661897Z remote: Counting objects:  17% (3411/20063)        
+2026-11-28T20:39:40.0663284Z remote: Counting objects:  18% (3612/20063)        
+2026-11-28T20:39:40.0664651Z remote: Counting objects:  19% (3812/20063)        
+2026-11-28T20:39:40.0666034Z remote: Counting objects:  20% (4013/20063)        
+2026-11-28T20:39:40.0667664Z remote: Counting objects:  21% (4214/20063)        
+2026-11-28T20:39:40.0669293Z remote: Counting objects:  22% (4414/20063)        
+2026-11-28T20:39:40.0670926Z remote: Counting objects:  23% (4615/20063)        
+2026-11-28T20:39:40.0673105Z remote: Counting objects:  24% (4816/20063)        
+2026-11-28T20:39:40.0675202Z remote: Counting objects:  25% (5016/20063)        
+2026-11-28T20:39:40.0677045Z remote: Counting objects:  26% (5217/20063)        
+2026-11-28T20:39:40.0678901Z remote: Counting objects:  27% (5418/20063)        
+2026-11-28T20:39:40.0680830Z remote: Counting objects:  28% (5618/20063)        
+2026-11-28T20:39:40.0682998Z remote: Counting objects:  29% (5819/20063)        
+2026-11-28T20:39:40.0684891Z remote: Counting objects:  30% (6019/20063)        
+2026-11-28T20:39:40.0686897Z remote: Counting objects:  31% (6220/20063)        
+2026-11-28T20:39:40.0688764Z remote: Counting objects:  32% (6421/20063)        
+2026-11-28T20:39:40.0690642Z remote: Counting objects:  33% (6621/20063)        
+2026-11-28T20:39:40.0693243Z remote: Counting objects:  34% (6822/20063)        
+2026-11-28T20:39:40.0695259Z remote: Counting objects:  35% (7023/20063)        
+2026-11-28T20:39:40.0697228Z remote: Counting objects:  36% (7223/20063)        
+2026-11-28T20:39:40.0699224Z remote: Counting objects:  37% (7424/20063)        
+2026-11-28T20:39:40.0701476Z remote: Counting objects:  38% (7624/20063)        
+2026-11-28T20:39:40.0704158Z remote: Counting objects:  39% (7825/20063)        
+2026-11-28T20:39:40.0706883Z remote: Counting objects:  40% (8026/20063)        
+2026-11-28T20:39:40.0709640Z remote: Counting objects:  41% (8226/20063)        
+2026-11-28T20:39:40.0712832Z remote: Counting objects:  42% (8427/20063)        
+2026-11-28T20:39:40.0715593Z remote: Counting objects:  43% (8628/20063)        
+2026-11-28T20:39:40.0718294Z remote: Counting objects:  44% (8828/20063)        
+2026-11-28T20:39:40.0720824Z remote: Counting objects:  45% (9029/20063)        
+2026-11-28T20:39:40.0723729Z remote: Counting objects:  46% (9229/20063)        
+2026-11-28T20:39:40.0726461Z remote: Counting objects:  47% (9430/20063)        
+2026-11-28T20:39:40.0729139Z remote: Counting objects:  48% (9631/20063)        
+2026-11-28T20:39:40.0732081Z remote: Counting objects:  49% (9831/20063)        
+2026-11-28T20:39:40.0734836Z remote: Counting objects:  50% (10032/20063)        
+2026-11-28T20:39:40.0737178Z remote: Counting objects:  51% (10233/20063)        
+2026-11-28T20:39:40.0739924Z remote: Counting objects:  52% (10433/20063)        
+2026-11-28T20:39:40.0742817Z remote: Counting objects:  53% (10634/20063)        
+2026-11-28T20:39:40.0745572Z remote: Counting objects:  54% (10835/20063)        
+2026-11-28T20:39:40.0748321Z remote: Counting objects:  55% (11035/20063)        
+2026-11-28T20:39:40.0751247Z remote: Counting objects:  56% (11236/20063)        
+2026-11-28T20:39:40.0753861Z remote: Counting objects:  57% (11436/20063)        
+2026-11-28T20:39:40.0756064Z remote: Counting objects:  58% (11637/20063)        
+2026-11-28T20:39:40.0758873Z remote: Counting objects:  59% (11838/20063)        
+2026-11-28T20:39:40.0761887Z remote: Counting objects:  60% (12038/20063)        
+2026-11-28T20:39:40.0764662Z remote: Counting objects:  61% (12239/20063)        
+2026-11-28T20:39:40.0767416Z remote: Counting objects:  62% (12440/20063)        
+2026-11-28T20:39:40.0770182Z remote: Counting objects:  63% (12640/20063)        
+2026-11-28T20:39:40.0772881Z remote: Counting objects:  64% (12841/20063)        
+2026-11-28T20:39:40.0775610Z remote: Counting objects:  65% (13041/20063)        
+2026-11-28T20:39:40.0875887Z remote: Counting objects:  66% (13242/20063)        
+2026-11-28T20:39:40.0879206Z remote: Counting objects:  67% (13443/20063)        
+2026-11-28T20:39:40.0882066Z remote: Counting objects:  68% (13643/20063)        
+2026-11-28T20:39:40.0885043Z remote: Counting objects:  69% (13844/20063)        
+2026-11-28T20:39:40.0887840Z remote: Counting objects:  70% (14045/20063)        
+2026-11-28T20:39:40.0890781Z remote: Counting objects:  71% (14245/20063)        
+2026-11-28T20:39:40.0893762Z remote: Counting objects:  72% (14446/20063)        
+2026-11-28T20:39:40.0896562Z remote: Counting objects:  73% (14646/20063)        
+2026-11-28T20:39:40.0899009Z remote: Counting objects:  74% (14847/20063)        
+2026-11-28T20:39:40.0901250Z remote: Counting objects:  75% (15048/20063)        
+2026-11-28T20:39:40.0904080Z remote: Counting objects:  76% (15248/20063)        
+2026-11-28T20:39:40.0907004Z remote: Counting objects:  77% (15449/20063)        
+2026-11-28T20:39:40.0909791Z remote: Counting objects:  78% (15650/20063)        
+2026-11-28T20:39:40.0912813Z remote: Counting objects:  79% (15850/20063)        
+2026-11-28T20:39:40.0915672Z remote: Counting objects:  80% (16051/20063)        
+2026-11-28T20:39:40.0918307Z remote: Counting objects:  81% (16252/20063)        
+2026-11-28T20:39:40.0920761Z remote: Counting objects:  82% (16452/20063)        
+2026-11-28T20:39:40.0923690Z remote: Counting objects:  83% (16653/20063)        
+2026-11-28T20:39:40.0926458Z remote: Counting objects:  84% (16853/20063)        
+2026-11-28T20:39:40.0929180Z remote: Counting objects:  85% (17054/20063)        
+2026-11-28T20:39:40.0932072Z remote: Counting objects:  86% (17255/20063)        
+2026-11-28T20:39:40.0934782Z remote: Counting objects:  87% (17455/20063)        
+2026-11-28T20:39:40.0937085Z remote: Counting objects:  88% (17656/20063)        
+2026-11-28T20:39:40.0939627Z remote: Counting objects:  89% (17857/20063)        
+2026-11-28T20:39:40.0942509Z remote: Counting objects:  90% (18057/20063)        
+2026-11-28T20:39:40.0945273Z remote: Counting objects:  91% (18258/20063)        
+2026-11-28T20:39:40.0948384Z remote: Counting objects:  92% (18458/20063)        
+2026-11-28T20:39:40.0951263Z remote: Counting objects:  93% (18659/20063)        
+2026-11-28T20:39:40.0953957Z remote: Counting objects:  94% (18860/20063)        
+2026-11-28T20:39:40.0956211Z remote: Counting objects:  95% (19060/20063)        
+2026-11-28T20:39:40.0958923Z remote: Counting objects:  96% (19261/20063)        
+2026-11-28T20:39:40.0961775Z remote: Counting objects:  97% (19462/20063)        
+2026-11-28T20:39:40.0964435Z remote: Counting objects:  98% (19662/20063)        
+2026-11-28T20:39:40.0967087Z remote: Counting objects:  99% (19863/20063)        
+2026-11-28T20:39:40.0969751Z remote: Counting objects: 100% (20063/20063)        
+2026-11-28T20:39:40.0972546Z remote: Counting objects: 100% (20063/20063), done.        
+2026-11-28T20:39:40.0975101Z remote: Compressing objects:   0% (1/12082)        
+2026-11-28T20:39:40.0977787Z remote: Compressing objects:   1% (121/12082)        
+2026-11-28T20:39:40.0980546Z remote: Compressing objects:   2% (242/12082)        
+2026-11-28T20:39:40.0983464Z remote: Compressing objects:   3% (363/12082)        
+2026-11-28T20:39:40.0986231Z remote: Compressing objects:   4% (484/12082)        
+2026-11-28T20:39:40.0988996Z remote: Compressing objects:   5% (605/12082)        
+2026-11-28T20:39:40.0991585Z remote: Compressing objects:   6% (725/12082)        
+2026-11-28T20:39:40.0994472Z remote: Compressing objects:   7% (846/12082)        
+2026-11-28T20:39:40.0997263Z remote: Compressing objects:   8% (967/12082)        
+2026-11-28T20:39:40.1000082Z remote: Compressing objects:   9% (1088/12082)        
+2026-11-28T20:39:40.1003075Z remote: Compressing objects:  10% (1209/12082)        
+2026-11-28T20:39:40.1005925Z remote: Compressing objects:  11% (1330/12082)        
+2026-11-28T20:39:40.1008547Z remote: Compressing objects:  12% (1450/12082)        
+2026-11-28T20:39:40.1011201Z remote: Compressing objects:  13% (1571/12082)        
+2026-11-28T20:39:40.1014422Z remote: Compressing objects:  14% (1692/12082)        
+2026-11-28T20:39:40.1017247Z remote: Compressing objects:  15% (1813/12082)        
+2026-11-28T20:39:40.1020061Z remote: Compressing objects:  16% (1934/12082)        
+2026-11-28T20:39:40.1023043Z remote: Compressing objects:  17% (2054/12082)        
+2026-11-28T20:39:40.1025896Z remote: Compressing objects:  18% (2175/12082)        
+2026-11-28T20:39:40.1028252Z remote: Compressing objects:  19% (2296/12082)        
+2026-11-28T20:39:40.1031245Z remote: Compressing objects:  20% (2417/12082)        
+2026-11-28T20:39:40.1034088Z remote: Compressing objects:  21% (2538/12082)        
+2026-11-28T20:39:40.1036911Z remote: Compressing objects:  22% (2659/12082)        
+2026-11-28T20:39:40.1039740Z remote: Compressing objects:  23% (2779/12082)        
+2026-11-28T20:39:40.1042721Z remote: Compressing objects:  24% (2900/12082)        
+2026-11-28T20:39:40.1045161Z remote: Compressing objects:  25% (3021/12082)        
+2026-11-28T20:39:40.1048015Z remote: Compressing objects:  26% (3142/12082)        
+2026-11-28T20:39:40.1050827Z remote: Compressing objects:  27% (3263/12082)        
+2026-11-28T20:39:40.1053774Z remote: Compressing objects:  28% (3383/12082)        
+2026-11-28T20:39:40.1056572Z remote: Compressing objects:  29% (3504/12082)        
+2026-11-28T20:39:40.1059364Z remote: Compressing objects:  30% (3625/12082)        
+2026-11-28T20:39:40.1062273Z remote: Compressing objects:  31% (3746/12082)        
+2026-11-28T20:39:40.1064737Z remote: Compressing objects:  32% (3867/12082)        
+2026-11-28T20:39:40.1067509Z remote: Compressing objects:  33% (3988/12082)        
+2026-11-28T20:39:40.1070286Z remote: Compressing objects:  34% (4108/12082)        
+2026-11-28T20:39:40.1073231Z remote: Compressing objects:  35% (4229/12082)        
+2026-11-28T20:39:40.1076056Z remote: Compressing objects:  36% (4350/12082)        
+2026-11-28T20:39:40.1078868Z remote: Compressing objects:  37% (4471/12082)        
+2026-11-28T20:39:40.1081540Z remote: Compressing objects:  38% (4592/12082)        
+2026-11-28T20:39:40.1084123Z remote: Compressing objects:  39% (4712/12082)        
+2026-11-28T20:39:40.1086955Z remote: Compressing objects:  40% (4833/12082)        
+2026-11-28T20:39:40.1089720Z remote: Compressing objects:  41% (4954/12082)        
+2026-11-28T20:39:40.1092688Z remote: Compressing objects:  42% (5075/12082)        
+2026-11-28T20:39:40.1095488Z remote: Compressing objects:  43% (5196/12082)        
+2026-11-28T20:39:40.1098269Z remote: Compressing objects:  44% (5317/12082)        
+2026-11-28T20:39:40.1100584Z remote: Compressing objects:  45% (5437/12082)        
+2026-11-28T20:39:40.1103405Z remote: Compressing objects:  46% (5558/12082)        
+2026-11-28T20:39:40.1106198Z remote: Compressing objects:  47% (5679/12082)        
+2026-11-28T20:39:40.1108990Z remote: Compressing objects:  48% (5800/12082)        
+2026-11-28T20:39:40.1111933Z remote: Compressing objects:  49% (5921/12082)        
+2026-11-28T20:39:40.1114754Z remote: Compressing objects:  50% (6041/12082)        
+2026-11-28T20:39:40.1117588Z remote: Compressing objects:  51% (6162/12082)        
+2026-11-28T20:39:40.1120350Z remote: Compressing objects:  52% (6283/12082)        
+2026-11-28T20:39:40.1123277Z remote: Compressing objects:  53% (6404/12082)        
+2026-11-28T20:39:40.1126015Z remote: Compressing objects:  54% (6525/12082)        
+2026-11-28T20:39:40.1128762Z remote: Compressing objects:  55% (6646/12082)        
+2026-11-28T20:39:40.1131639Z remote: Compressing objects:  56% (6766/12082)        
+2026-11-28T20:39:40.1134395Z remote: Compressing objects:  57% (6887/12082)        
+2026-11-28T20:39:40.1137115Z remote: Compressing objects:  58% (7008/12082)        
+2026-11-28T20:39:40.1139799Z remote: Compressing objects:  59% (7129/12082)        
+2026-11-28T20:39:40.1142699Z remote: Compressing objects:  60% (7250/12082)        
+2026-11-28T20:39:40.1145453Z remote: Compressing objects:  61% (7371/12082)        
+2026-11-28T20:39:40.1148204Z remote: Compressing objects:  62% (7491/12082)        
+2026-11-28T20:39:40.1151289Z remote: Compressing objects:  63% (7612/12082)        
+2026-11-28T20:39:40.1154071Z remote: Compressing objects:  64% (7733/12082)        
+2026-11-28T20:39:40.1156834Z remote: Compressing objects:  65% (7854/12082)        
+2026-11-28T20:39:40.1159645Z remote: Compressing objects:  66% (7975/12082)        
+2026-11-28T20:39:40.1162631Z remote: Compressing objects:  67% (8095/12082)        
+2026-11-28T20:39:40.1165408Z remote: Compressing objects:  68% (8216/12082)        
+2026-11-28T20:39:40.1168154Z remote: Compressing objects:  69% (8337/12082)        
+2026-11-28T20:39:40.1170849Z remote: Compressing objects:  70% (8458/12082)        
+2026-11-28T20:39:40.1173698Z remote: Compressing objects:  71% (8579/12082)        
+2026-11-28T20:39:40.1176559Z remote: Compressing objects:  72% (8700/12082)        
+2026-11-28T20:39:40.1179343Z remote: Compressing objects:  73% (8820/12082)        
+2026-11-28T20:39:40.1182334Z remote: Compressing objects:  74% (8941/12082)        
+2026-11-28T20:39:40.1185130Z remote: Compressing objects:  75% (9062/12082)        
+2026-11-28T20:39:40.1187869Z remote: Compressing objects:  76% (9183/12082)        
+2026-11-28T20:39:40.1190540Z remote: Compressing objects:  77% (9304/12082)        
+2026-11-28T20:39:40.1193358Z remote: Compressing objects:  78% (9424/12082)        
+2026-11-28T20:39:40.1196088Z remote: Compressing objects:  79% (9545/12082)        
+2026-11-28T20:39:40.1198815Z remote: Compressing objects:  80% (9666/12082)        
+2026-11-28T20:39:40.1201679Z remote: Compressing objects:  81% (9787/12082)        
+2026-11-28T20:39:40.1204427Z remote: Compressing objects:  82% (9908/12082)        
+2026-11-28T20:39:40.1207183Z remote: Compressing objects:  83% (10029/12082)        
+2026-11-28T20:39:40.1209898Z remote: Compressing objects:  84% (10149/12082)        
+2026-11-28T20:39:40.1212772Z remote: Compressing objects:  85% (10270/12082)        
+2026-11-28T20:39:40.1215491Z remote: Compressing objects:  86% (10391/12082)        
+2026-11-28T20:39:40.1218313Z remote: Compressing objects:  87% (10512/12082)        
+2026-11-28T20:39:40.1221439Z remote: Compressing objects:  88% (10633/12082)        
+2026-11-28T20:39:40.1224260Z remote: Compressing objects:  89% (10753/12082)        
+2026-11-28T20:39:40.1227053Z remote: Compressing objects:  90% (10874/12082)        
+2026-11-28T20:39:40.1229761Z remote: Compressing objects:  91% (10995/12082)        
+2026-11-28T20:39:40.1232696Z remote: Compressing objects:  92% (11116/12082)        
+2026-11-28T20:39:40.1235427Z remote: Compressing objects:  93% (11237/12082)        
+2026-11-28T20:39:40.1238271Z remote: Compressing objects:  94% (11358/12082)        
+2026-11-28T20:39:40.1241186Z remote: Compressing objects:  95% (11478/12082)        
+2026-11-28T20:39:40.1243965Z remote: Compressing objects:  96% (11599/12082)        
+2026-11-28T20:39:40.1246729Z remote: Compressing objects:  97% (11720/12082)        
+2026-11-28T20:39:40.1249473Z remote: Compressing objects:  98% (11841/12082)        
+2026-11-28T20:39:40.1252402Z remote: Compressing objects:  99% (11962/12082)        
+2026-11-28T20:39:40.1255149Z remote: Compressing objects: 100% (12082/12082)        
+2026-11-28T20:39:40.1258028Z remote: Compressing objects: 100% (12082/12082), done.        
+2026-11-28T20:39:40.1260753Z Receiving objects:   0% (1/20063)
+2026-11-28T20:39:40.1262907Z Receiving objects:   1% (201/20063)
+2026-11-28T20:39:40.1798264Z Receiving objects:   2% (402/20063)
+2026-11-28T20:39:40.1881834Z Receiving objects:   3% (602/20063)
+2026-11-28T20:39:40.1901262Z Receiving objects:   4% (803/20063)
+2026-11-28T20:39:40.1921955Z Receiving objects:   5% (1004/20063)
+2026-11-28T20:39:40.1944688Z Receiving objects:   6% (1204/20063)
+2026-11-28T20:39:40.1971824Z Receiving objects:   7% (1405/20063)
+2026-11-28T20:39:40.1999476Z Receiving objects:   8% (1606/20063)
+2026-11-28T20:39:40.2043332Z Receiving objects:   9% (1806/20063)
+2026-11-28T20:39:40.2181791Z Receiving objects:  10% (2007/20063)
+2026-11-28T20:39:40.2316874Z Receiving objects:  11% (2207/20063)
+2026-11-28T20:39:40.2550180Z Receiving objects:  12% (2408/20063)
+2026-11-28T20:39:40.2954403Z Receiving objects:  13% (2609/20063)
+2026-11-28T20:39:40.3291512Z Receiving objects:  14% (2809/20063)
+2026-11-28T20:39:40.3777829Z Receiving objects:  15% (3010/20063)
+2026-11-28T20:39:40.4152939Z Receiving objects:  16% (3211/20063)
+2026-11-28T20:39:40.4485318Z Receiving objects:  17% (3411/20063)
+2026-11-28T20:39:40.4973041Z Receiving objects:  18% (3612/20063)
+2026-11-28T20:39:40.5211788Z Receiving objects:  19% (3812/20063)
+2026-11-28T20:39:40.5254352Z Receiving objects:  20% (4013/20063)
+2026-11-28T20:39:40.5374153Z Receiving objects:  21% (4214/20063)
+2026-11-28T20:39:40.5446921Z Receiving objects:  22% (4414/20063)
+2026-11-28T20:39:40.5506086Z Receiving objects:  23% (4615/20063)
+2026-11-28T20:39:40.5578090Z Receiving objects:  24% (4816/20063)
+2026-11-28T20:39:40.5642457Z Receiving objects:  25% (5016/20063)
+2026-11-28T20:39:40.5729303Z Receiving objects:  26% (5217/20063)
+2026-11-28T20:39:40.5803509Z Receiving objects:  27% (5418/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.5879722Z Receiving objects:  28% (5618/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.5999339Z Receiving objects:  29% (5819/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6038934Z Receiving objects:  30% (6019/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6067112Z Receiving objects:  31% (6220/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6128466Z Receiving objects:  32% (6421/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6171376Z Receiving objects:  33% (6621/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6199655Z Receiving objects:  34% (6822/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6210584Z Receiving objects:  35% (7023/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6229671Z Receiving objects:  36% (7223/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6246939Z Receiving objects:  37% (7424/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6290290Z Receiving objects:  38% (7624/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6347138Z Receiving objects:  39% (7825/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6363610Z Receiving objects:  40% (8026/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6394513Z Receiving objects:  41% (8226/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6417944Z Receiving objects:  42% (8427/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6453091Z Receiving objects:  43% (8628/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6476040Z Receiving objects:  44% (8828/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6496034Z Receiving objects:  45% (9029/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6510275Z Receiving objects:  46% (9229/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6527616Z Receiving objects:  47% (9430/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6532864Z Receiving objects:  48% (9631/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6545098Z Receiving objects:  49% (9831/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6550436Z Receiving objects:  50% (10032/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6590046Z Receiving objects:  51% (10233/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6696053Z Receiving objects:  52% (10433/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.6899223Z Receiving objects:  53% (10634/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.7021558Z Receiving objects:  54% (10835/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.7121186Z Receiving objects:  55% (11035/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.7160288Z Receiving objects:  56% (11236/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.7178396Z Receiving objects:  57% (11436/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.7271550Z Receiving objects:  58% (11637/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.7384431Z Receiving objects:  59% (11838/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.7471241Z Receiving objects:  60% (12038/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.7577937Z Receiving objects:  61% (12239/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.7710636Z Receiving objects:  62% (12440/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.7828539Z Receiving objects:  63% (12640/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.8013736Z Receiving objects:  64% (12841/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.8154802Z Receiving objects:  65% (13041/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.8310295Z Receiving objects:  66% (13242/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.8454085Z Receiving objects:  67% (13443/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.8820800Z Receiving objects:  68% (13643/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.8967369Z Receiving objects:  69% (13844/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.9036063Z Receiving objects:  70% (14045/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.9065516Z Receiving objects:  71% (14245/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.9113965Z Receiving objects:  72% (14446/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.9264969Z Receiving objects:  73% (14646/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.9419749Z Receiving objects:  74% (14847/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.9498213Z Receiving objects:  75% (15048/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.9524063Z Receiving objects:  76% (15248/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.9593076Z Receiving objects:  77% (15449/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.9598812Z Receiving objects:  78% (15650/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.9644303Z Receiving objects:  79% (15850/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:40.9753529Z Receiving objects:  80% (16051/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:41.0394168Z Receiving objects:  81% (16252/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:41.0684820Z Receiving objects:  82% (16452/20063), 16.25 MiB | 32.42 MiB/s
+2026-11-28T20:39:41.2492203Z Receiving objects:  82% (16458/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.2514297Z Receiving objects:  83% (16653/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.2648900Z Receiving objects:  84% (16853/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.2906565Z Receiving objects:  85% (17054/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3085638Z Receiving objects:  86% (17255/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3201393Z Receiving objects:  87% (17455/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3211458Z Receiving objects:  88% (17656/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3231987Z Receiving objects:  89% (17857/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3233177Z Receiving objects:  90% (18057/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3234173Z Receiving objects:  91% (18258/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3234906Z Receiving objects:  92% (18458/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3235605Z Receiving objects:  93% (18659/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3237502Z Receiving objects:  94% (18860/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3239416Z Receiving objects:  95% (19060/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3244246Z Receiving objects:  96% (19261/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3246807Z Receiving objects:  97% (19462/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3314317Z Receiving objects:  98% (19662/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3315236Z remote: Total 20063 (delta 5893), reused 20063 (delta 5893), pack-reused 0 (from 0)        
+2026-11-28T20:39:41.3326134Z Receiving objects:  99% (19863/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3327157Z Receiving objects: 100% (20063/20063), 40.81 MiB | 40.77 MiB/s
+2026-11-28T20:39:41.3328198Z Receiving objects: 100% (20063/20063), 62.08 MiB | 49.09 MiB/s, done.
+2026-11-28T20:39:41.3371664Z Resolving deltas:   0% (0/5893)
+2026-11-28T20:39:41.3401533Z Resolving deltas:   1% (59/5893)
+2026-11-28T20:39:41.3404690Z Resolving deltas:   2% (118/5893)
+2026-11-28T20:39:41.3413740Z Resolving deltas:   3% (177/5893)
+2026-11-28T20:39:41.3416171Z Resolving deltas:   4% (236/5893)
+2026-11-28T20:39:41.3431566Z Resolving deltas:   5% (295/5893)
+2026-11-28T20:39:41.3432059Z Resolving deltas:   6% (354/5893)
+2026-11-28T20:39:41.3432547Z Resolving deltas:   7% (413/5893)
+2026-11-28T20:39:41.3433086Z Resolving deltas:   8% (472/5893)
+2026-11-28T20:39:41.3433524Z Resolving deltas:   9% (531/5893)
+2026-11-28T20:39:41.3433972Z Resolving deltas:  10% (590/5893)
+2026-11-28T20:39:41.3434416Z Resolving deltas:  11% (649/5893)
+2026-11-28T20:39:41.3465217Z Resolving deltas:  12% (708/5893)
+2026-11-28T20:39:41.3465758Z Resolving deltas:  13% (767/5893)
+2026-11-28T20:39:41.3466431Z Resolving deltas:  14% (826/5893)
+2026-11-28T20:39:41.3481763Z Resolving deltas:  15% (884/5893)
+2026-11-28T20:39:41.3491620Z Resolving deltas:  16% (943/5893)
+2026-11-28T20:39:41.3518687Z Resolving deltas:  17% (1002/5893)
+2026-11-28T20:39:41.3521397Z Resolving deltas:  18% (1061/5893)
+2026-11-28T20:39:41.3567987Z Resolving deltas:  19% (1120/5893)
+2026-11-28T20:39:41.3611542Z Resolving deltas:  20% (1179/5893)
+2026-11-28T20:39:41.3741308Z Resolving deltas:  21% (1238/5893)
+2026-11-28T20:39:41.3871859Z Resolving deltas:  22% (1297/5893)
+2026-11-28T20:39:41.3872798Z Resolving deltas:  23% (1356/5893)
+2026-11-28T20:39:41.3922835Z Resolving deltas:  24% (1415/5893)
+2026-11-28T20:39:41.3937741Z Resolving deltas:  25% (1474/5893)
+2026-11-28T20:39:41.3957957Z Resolving deltas:  26% (1533/5893)
+2026-11-28T20:39:41.3974812Z Resolving deltas:  27% (1592/5893)
+2026-11-28T20:39:41.3993124Z Resolving deltas:  28% (1651/5893)
+2026-11-28T20:39:41.4022313Z Resolving deltas:  29% (1709/5893)
+2026-11-28T20:39:41.4038837Z Resolving deltas:  30% (1768/5893)
+2026-11-28T20:39:41.4040259Z Resolving deltas:  31% (1827/5893)
+2026-11-28T20:39:41.4040933Z Resolving deltas:  32% (1886/5893)
+2026-11-28T20:39:41.4046188Z Resolving deltas:  33% (1945/5893)
+2026-11-28T20:39:41.4057395Z Resolving deltas:  34% (2004/5893)
+2026-11-28T20:39:41.4070084Z Resolving deltas:  35% (2063/5893)
+2026-11-28T20:39:41.4084385Z Resolving deltas:  36% (2122/5893)
+2026-11-28T20:39:41.4084916Z Resolving deltas:  37% (2181/5893)
+2026-11-28T20:39:41.4088493Z Resolving deltas:  38% (2240/5893)
+2026-11-28T20:39:41.4093425Z Resolving deltas:  39% (2299/5893)
+2026-11-28T20:39:41.4099153Z Resolving deltas:  40% (2358/5893)
+2026-11-28T20:39:41.4122022Z Resolving deltas:  41% (2417/5893)
+2026-11-28T20:39:41.4122684Z Resolving deltas:  42% (2476/5893)
+2026-11-28T20:39:41.4123492Z Resolving deltas:  43% (2534/5893)
+2026-11-28T20:39:41.4127324Z Resolving deltas:  44% (2593/5893)
+2026-11-28T20:39:41.4139549Z Resolving deltas:  45% (2652/5893)
+2026-11-28T20:39:41.4147079Z Resolving deltas:  46% (2711/5893)
+2026-11-28T20:39:41.4152275Z Resolving deltas:  47% (2770/5893)
+2026-11-28T20:39:41.4157255Z Resolving deltas:  48% (2829/5893)
+2026-11-28T20:39:41.4160412Z Resolving deltas:  49% (2888/5893)
+2026-11-28T20:39:41.4163521Z Resolving deltas:  50% (2947/5893)
+2026-11-28T20:39:41.4170550Z Resolving deltas:  51% (3006/5893)
+2026-11-28T20:39:41.4173466Z Resolving deltas:  52% (3065/5893)
+2026-11-28T20:39:41.4202814Z Resolving deltas:  53% (3124/5893)
+2026-11-28T20:39:41.4221886Z Resolving deltas:  54% (3183/5893)
+2026-11-28T20:39:41.4232203Z Resolving deltas:  55% (3242/5893)
+2026-11-28T20:39:41.4232838Z Resolving deltas:  56% (3301/5893)
+2026-11-28T20:39:41.4281329Z Resolving deltas:  57% (3360/5893)
+2026-11-28T20:39:41.4301259Z Resolving deltas:  58% (3418/5893)
+2026-11-28T20:39:41.4327649Z Resolving deltas:  59% (3477/5893)
+2026-11-28T20:39:41.4332960Z Resolving deltas:  60% (3536/5893)
+2026-11-28T20:39:41.4336962Z Resolving deltas:  61% (3595/5893)
+2026-11-28T20:39:41.4341309Z Resolving deltas:  62% (3654/5893)
+2026-11-28T20:39:41.4349738Z Resolving deltas:  63% (3713/5893)
+2026-11-28T20:39:41.4361611Z Resolving deltas:  64% (3772/5893)
+2026-11-28T20:39:41.4362080Z Resolving deltas:  65% (3831/5893)
+2026-11-28T20:39:41.4368863Z Resolving deltas:  66% (3890/5893)
+2026-11-28T20:39:41.4393522Z Resolving deltas:  67% (3949/5893)
+2026-11-28T20:39:41.4397820Z Resolving deltas:  68% (4008/5893)
+2026-11-28T20:39:41.4405231Z Resolving deltas:  69% (4067/5893)
+2026-11-28T20:39:41.4412021Z Resolving deltas:  70% (4126/5893)
+2026-11-28T20:39:41.4415837Z Resolving deltas:  71% (4185/5893)
+2026-11-28T20:39:41.4419549Z Resolving deltas:  72% (4243/5893)
+2026-11-28T20:39:41.4440483Z Resolving deltas:  73% (4302/5893)
+2026-11-28T20:39:41.4448500Z Resolving deltas:  74% (4361/5893)
+2026-11-28T20:39:41.4449468Z Resolving deltas:  75% (4420/5893)
+2026-11-28T20:39:41.4453653Z Resolving deltas:  76% (4479/5893)
+2026-11-28T20:39:41.4460780Z Resolving deltas:  77% (4538/5893)
+2026-11-28T20:39:41.4463814Z Resolving deltas:  78% (4597/5893)
+2026-11-28T20:39:41.4465947Z Resolving deltas:  79% (4656/5893)
+2026-11-28T20:39:41.4471221Z Resolving deltas:  80% (4715/5893)
+2026-11-28T20:39:41.4478133Z Resolving deltas:  81% (4774/5893)
+2026-11-28T20:39:41.4486195Z Resolving deltas:  82% (4833/5893)
+2026-11-28T20:39:41.4489541Z Resolving deltas:  83% (4892/5893)
+2026-11-28T20:39:41.4497121Z Resolving deltas:  84% (4951/5893)
+2026-11-28T20:39:41.4503864Z Resolving deltas:  85% (5010/5893)
+2026-11-28T20:39:41.4531796Z Resolving deltas:  86% (5068/5893)
+2026-11-28T20:39:41.4532276Z Resolving deltas:  87% (5127/5893)
+2026-11-28T20:39:41.4532736Z Resolving deltas:  88% (5186/5893)
+2026-11-28T20:39:41.4533174Z Resolving deltas:  89% (5245/5893)
+2026-11-28T20:39:41.4533521Z Resolving deltas:  90% (5304/5893)
+2026-11-28T20:39:41.4533983Z Resolving deltas:  91% (5363/5893)
+2026-11-28T20:39:41.4534453Z Resolving deltas:  92% (5422/5893)
+2026-11-28T20:39:41.4535928Z Resolving deltas:  93% (5481/5893)
+2026-11-28T20:39:41.4537547Z Resolving deltas:  94% (5540/5893)
+2026-11-28T20:39:41.4541395Z Resolving deltas:  95% (5599/5893)
+2026-11-28T20:39:41.4542007Z Resolving deltas:  96% (5658/5893)
+2026-11-28T20:39:41.4545038Z Resolving deltas:  97% (5717/5893)
+2026-11-28T20:39:41.4547311Z Resolving deltas:  98% (5776/5893)
+2026-11-28T20:39:41.4547934Z Resolving deltas:  99% (5835/5893)
+2026-11-28T20:39:41.4548868Z Resolving deltas: 100% (5893/5893)
+2026-11-28T20:39:41.4549172Z Resolving deltas: 100% (5893/5893), done.
+2026-11-28T20:39:41.5113119Z From https://github.com/avadhutGit97/ThamesVape
+2026-11-28T20:39:41.5114002Z  * [new branch]        feature/pods-juice-update -> origin/feature/pods-juice-update
+2026-11-28T20:39:41.5124135Z [command]/usr/bin/git branch --list --remote origin/feature/pods-juice-update
+2026-11-28T20:39:41.5148999Z   origin/feature/pods-juice-update
+2026-11-28T20:39:41.5163195Z [command]/usr/bin/git rev-parse refs/remotes/origin/feature/pods-juice-update
+2026-11-28T20:39:41.5182182Z 9aa1eb969fec6d72bb03d25851b9457b1a9bfba8
+2026-11-28T20:39:41.5184942Z ##[endgroup]
+2026-11-28T20:39:41.5185560Z ##[group]Determining the checkout info
+2026-11-28T20:39:41.5186269Z ##[endgroup]
+2026-11-28T20:39:41.5186893Z ##[group]Checking out the ref
+2026-11-28T20:39:41.5189351Z [command]/usr/bin/git checkout --progress --force -B feature/pods-juice-update refs/remotes/origin/feature/pods-juice-update
+2026-11-28T20:39:42.5485712Z Updating files:  80% (11665/14524)
+2026-11-28T20:39:42.5579517Z Updating files:  81% (11765/14524)
+2026-11-28T20:39:42.5644062Z Updating files:  82% (11910/14524)
+2026-11-28T20:39:42.5723030Z Updating files:  83% (12055/14524)
+2026-11-28T20:39:42.5795253Z Updating files:  84% (12201/14524)
+2026-11-28T20:39:42.5855909Z Updating files:  85% (12346/14524)
+2026-11-28T20:39:42.5912347Z Updating files:  86% (12491/14524)
+2026-11-28T20:39:42.5965727Z Updating files:  87% (12636/14524)
+2026-11-28T20:39:42.6031530Z Updating files:  88% (12782/14524)
+2026-11-28T20:39:42.6131653Z Updating files:  89% (12927/14524)
+2026-11-28T20:39:42.6277697Z Updating files:  90% (13072/14524)
+2026-11-28T20:39:42.6915893Z Updating files:  91% (13217/14524)
+2026-11-28T20:39:42.7515635Z Updating files:  92% (13363/14524)
+2026-11-28T20:39:42.7589049Z Updating files:  93% (13508/14524)
+2026-11-28T20:39:42.7703046Z Updating files:  94% (13653/14524)
+2026-11-28T20:39:42.7815244Z Updating files:  95% (13798/14524)
+2026-11-28T20:39:42.7955440Z Updating files:  96% (13944/14524)
+2026-11-28T20:39:42.8078295Z Updating files:  97% (14089/14524)
+2026-11-28T20:39:42.8212153Z Updating files:  98% (14234/14524)
+2026-11-28T20:39:42.8355456Z Updating files:  99% (14379/14524)
+2026-11-28T20:39:42.8356256Z Updating files: 100% (14524/14524)
+2026-11-28T20:39:42.8356810Z Updating files: 100% (14524/14524), done.
+2026-11-28T20:39:42.8552218Z Switched to a new branch 'feature/pods-juice-update'
+2026-11-28T20:39:42.8558207Z branch 'feature/pods-juice-update' set up to track 'origin/feature/pods-juice-update'.
+2026-11-28T20:39:42.8598649Z ##[endgroup]
+2026-11-28T20:39:42.8650244Z [command]/usr/bin/git log -1 --format='%H'
+2026-11-28T20:39:42.8677856Z '9aa1eb969fec6d72bb03d25851b9457b1a9bfba8'
+2026-11-28T20:39:42.8955913Z ##[group]Run actions/setup-python@v4
+2026-11-28T20:39:42.8956228Z with:
+2026-11-28T20:39:42.8956443Z   python-version: 3.10
+2026-11-28T20:39:42.8956670Z   check-latest: false
+2026-11-28T20:39:42.8959584Z   token: ***
+2026-11-28T20:39:42.8959793Z   update-environment: true
+2026-11-28T20:39:42.8960031Z   allow-prereleases: false
+2026-11-28T20:39:42.8960248Z ##[endgroup]
+2026-11-28T20:39:43.0431997Z ##[group]Installed versions
+2026-11-28T20:39:43.0550245Z Version 3.10 was not found in the local cache
+2026-11-28T20:39:43.0732525Z (node:2375) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T20:39:43.0737986Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T20:39:43.5417926Z Version 3.10 is available for downloading
+2026-11-28T20:39:43.5419930Z Download from "https://github.com/actions/python-versions/releases/download/3.10.22-36876129702/python-3.10.22-linux-26.04-x64.tar.gz"
+2026-11-28T20:39:43.9492620Z Extract downloaded archive
+2026-11-28T20:39:43.9652552Z [command]/usr/bin/tar xz --warning=no-unknown-keyword -C /home/runner/work/_temp/2c77ba47-e21a-4c07-b28c-946d0a70c0b7 -f /home/runner/work/_temp/5cffbf8f-8bf0-420c-ad01-afe4245b057f
+2026-11-28T20:39:44.8558215Z Execute installation script
+2026-11-28T20:39:44.8696964Z Check if Python hostedtoolcache folder exist...
+2026-11-28T20:39:44.8697584Z Create Python 3.10.22 folder
+2026-11-28T20:39:44.8722749Z Copy Python binaries to hostedtoolcache folder
+2026-11-28T20:39:45.3195651Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-11-28T20:39:45.3302438Z Upgrading pip...
+2026-11-28T20:39:47.0710623Z Collecting pip
+2026-11-28T20:39:47.1533173Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-11-28T20:39:47.2743638Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 16.4 MB/s eta 0:00:00
+2026-11-28T20:39:47.2744159Z 
+2026-11-28T20:39:47.3339052Z Installing collected packages: pip
+2026-11-28T20:39:47.3339882Z Attempting uninstall: pip
+2026-11-28T20:39:47.3347366Z Found existing installation: pip 23.0.1
+2026-11-28T20:39:47.5038465Z Uninstalling pip-23.0.1:
+2026-11-28T20:39:47.5113705Z Successfully uninstalled pip-23.0.1
+2026-11-28T20:39:48.3785974Z Successfully installed pip-26.3
+2026-11-28T20:39:48.4342284Z Create complete file
+2026-11-28T20:39:48.4405273Z Successfully set up CPython (3.10.22)
+2026-11-28T20:39:48.4406564Z ##[endgroup]
+2026-11-28T20:39:48.4613104Z ##[group]Run python -m pip install --upgrade pip
+2026-11-28T20:39:48.4613568Z [36;1mpython -m pip install --upgrade pip[0m
+2026-11-28T20:39:48.4613903Z [36;1mpip install -r requirements.txt[0m
+2026-11-28T20:39:48.4614191Z [36;1mpip install django-distill[0m
+2026-11-28T20:39:48.4652969Z shell: /usr/bin/bash -e {0}
+2026-11-28T20:39:48.4653232Z env:
+2026-11-28T20:39:48.4653508Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-11-28T20:39:48.4653962Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-11-28T20:39:48.4654403Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-11-28T20:39:48.4655014Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-11-28T20:39:48.4655400Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-11-28T20:39:48.4655782Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-11-28T20:39:48.4656106Z ##[endgroup]
+2026-11-28T20:39:48.7817351Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages (26.3)
+2026-11-28T20:39:49.3918932Z Collecting asgiref==3.5.2 (from -r requirements.txt (line 1))
+2026-11-28T20:39:49.4574163Z   Downloading asgiref-3.5.2-py3-none-any.whl.metadata (9.1 kB)
+2026-11-28T20:39:49.5056985Z Collecting astroid==2.12.11 (from -r requirements.txt (line 2))
+2026-11-28T20:39:49.5240631Z   Downloading astroid-2.12.11-py3-none-any.whl.metadata (4.8 kB)
+2026-11-28T20:39:49.5476613Z Collecting autopep8==1.7.0 (from -r requirements.txt (line 3))
+2026-11-28T20:39:49.5662312Z   Downloading autopep8-1.7.0-py2.py3-none-any.whl.metadata (17 kB)
+2026-11-28T20:39:49.5956701Z Collecting bleach==5.0.1 (from -r requirements.txt (line 4))
+2026-11-28T20:39:49.6147233Z   Downloading bleach-5.0.1-py3-none-any.whl.metadata (27 kB)
+2026-11-28T20:39:49.8990058Z Collecting boto3==1.24.76 (from -r requirements.txt (line 5))
+2026-11-28T20:39:49.9177613Z   Downloading boto3-1.24.76-py3-none-any.whl.metadata (7.0 kB)
+2026-11-28T20:39:50.2741946Z Collecting botocore==1.27.76 (from -r requirements.txt (line 6))
+2026-11-28T20:39:50.2939937Z   Downloading botocore-1.27.76-py3-none-any.whl.metadata (5.9 kB)
+2026-11-28T20:39:50.4407179Z Collecting certifi==2022.9.14 (from -r requirements.txt (line 7))
+2026-11-28T20:39:50.4591759Z   Downloading certifi-2022.9.14-py3-none-any.whl.metadata (2.9 kB)
+2026-11-28T20:39:50.6331328Z Collecting charset-normalizer==2.1.1 (from -r requirements.txt (line 8))
+2026-11-28T20:39:50.6518316Z   Downloading charset_normalizer-2.1.1-py3-none-any.whl.metadata (11 kB)
+2026-11-28T20:39:50.6726313Z Collecting colorama==0.4.5 (from -r requirements.txt (line 9))
+2026-11-28T20:39:50.6917249Z   Downloading colorama-0.4.5-py2.py3-none-any.whl.metadata (15 kB)
+2026-11-28T20:39:50.7108852Z Collecting defusedxml==0.7.1 (from -r requirements.txt (line 10))
+2026-11-28T20:39:50.7286916Z   Downloading defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+2026-11-28T20:39:50.7511845Z Collecting dill==0.3.5.1 (from -r requirements.txt (line 11))
+2026-11-28T20:39:50.7699601Z   Downloading dill-0.3.5.1-py2.py3-none-any.whl.metadata (9.7 kB)
+2026-11-28T20:39:50.7937989Z Collecting dj-database-url==1.0.0 (from -r requirements.txt (line 12))
+2026-11-28T20:39:50.8131497Z   Downloading dj_database_url-1.0.0-py3-none-any.whl.metadata (9.1 kB)
+2026-11-28T20:39:50.8716827Z Collecting Django==3.2.14 (from -r requirements.txt (line 13))
+2026-11-28T20:39:50.8908224Z   Downloading Django-3.2.14-py3-none-any.whl.metadata (4.0 kB)
+2026-11-28T20:39:50.9249002Z Collecting django-allauth==0.41.0 (from -r requirements.txt (line 14))
+2026-11-28T20:39:50.9433764Z   Downloading django-allauth-0.41.0.tar.gz (545 kB)
+2026-11-28T20:39:50.9974457Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 545.3/545.3 kB 18.1 MB/s  0:00:00
+2026-11-28T20:39:51.2039593Z   Installing build dependencies: started
+2026-11-28T20:39:52.1249917Z   Installing build dependencies: finished with status 'done'
+2026-11-28T20:39:52.1257344Z   Getting requirements to build wheel: started
+2026-11-28T20:39:52.4168054Z   Getting requirements to build wheel: finished with status 'error'
+2026-11-28T20:39:52.4213675Z   error: subprocess-exited-with-error
+2026-11-28T20:39:52.4214165Z   
+2026-11-28T20:39:52.4214928Z   × Getting requirements to build wheel did not run successfully.
+2026-11-28T20:39:52.4215582Z   │ exit code: 1
+2026-11-28T20:39:52.4215983Z   ╰─> [17 lines of output]
+2026-11-28T20:39:52.4216399Z       Traceback (most recent call last):
+2026-11-28T20:39:52.4223096Z         File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 406, in <module>
+2026-11-28T20:39:52.4224154Z           main()
+2026-11-28T20:39:52.4224842Z         File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 381, in main
+2026-11-28T20:39:52.4225595Z           json_out["return_val"] = hook(**hook_input["kwargs"])
+2026-11-28T20:39:52.4226500Z         File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 149, in get_requires_for_build_wheel
+2026-11-28T20:39:52.4227627Z           return hook(config_settings)
+2026-11-28T20:39:52.4228900Z         File "/tmp/pip-build-env-y1ld1txg/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 333, in get_requires_for_build_wheel
+2026-11-28T20:39:52.4230271Z           return self._get_build_requires(config_settings, requirements=[])
+2026-11-28T20:39:52.4231835Z         File "/tmp/pip-build-env-y1ld1txg/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+2026-11-28T20:39:52.4232982Z           self.run_setup()
+2026-11-28T20:39:52.4234053Z         File "/tmp/pip-build-env-y1ld1txg/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 520, in run_setup
+2026-11-28T20:39:52.4235174Z           super().run_setup(setup_script=setup_script)
+2026-11-28T20:39:52.4236321Z         File "/tmp/pip-build-env-y1ld1txg/overlay/lib/python3.10/site-packages/setuptools/build_meta.py", line 317, in run_setup
+2026-11-28T20:39:52.4237491Z           exec(code, locals())  # noqa: S102 # exec is intentional here
+2026-11-28T20:39:52.4238196Z         File "<string>", line 8, in <module>
+2026-11-28T20:39:52.4239476Z       ImportError: cannot import name 'convert_path' from 'setuptools' (/tmp/pip-build-env-y1ld1txg/overlay/lib/python3.10/site-packages/setuptools/__init__.py)
+2026-11-28T20:39:52.4240704Z       [end of output]
+2026-11-28T20:39:52.4241235Z   
+2026-11-28T20:39:52.4241845Z   note: This error originates from a subprocess, and is likely not a problem with pip.
+2026-11-28T20:39:52.4242867Z ERROR: Failed to build 'django-allauth' when getting requirements to build wheel
+2026-11-28T20:39:52.5228132Z ##[error]Process completed with exit code 1.
+2026-11-28T20:39:52.5379284Z Post job cleanup.
+2026-11-28T20:39:52.6034517Z (node:2508) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T20:39:52.6035883Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T20:39:52.6067180Z [command]/usr/bin/git version
+2026-11-28T20:39:52.6105112Z git version 2.56.1
+2026-11-28T20:39:52.6142893Z Temporarily overriding HOME='/home/runner/work/_temp/a8a212ec-247b-4059-9f54-674234de3bbd' before making global git config changes
+2026-11-28T20:39:52.6144228Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T20:39:52.6147340Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ThamesVape/ThamesVape
+2026-11-28T20:39:52.6182601Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T20:39:52.6214728Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T20:39:52.6511646Z fatal: No url found for submodule path 'ThamesVapeClone' in .gitmodules
+2026-11-28T20:39:52.6549040Z ##[warning]The process '/usr/bin/git' failed with exit code 128
+2026-11-28T20:39:52.6660705Z Cleaning up orphan processes
+2026-11-28T20:39:52.7057920Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v3, actions/setup-python@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

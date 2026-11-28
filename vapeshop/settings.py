@@ -2,26 +2,28 @@ from pathlib import Path
 import os
 import dj_database_url
 
-if os.path.isfile('vapeshop/.env'):
-    from dotenv import load_dotenv
-    load_dotenv()
-
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_DIR = os.path.join(BASE_DIR, 'templates')
+
+from dotenv import load_dotenv
+if os.path.isfile(os.path.join(BASE_DIR, 'vapeshop', '.env')):
+    load_dotenv(os.path.join(BASE_DIR, 'vapeshop', '.env'))
+elif os.path.isfile(os.path.join(BASE_DIR, '.env')):
+    load_dotenv(os.path.join(BASE_DIR, '.env'))
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get("SECRET_KEY")
+SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-canvape-store-key-super-secret-2024")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = "DEVELOPMENT" in os.environ
+DEBUG = os.environ.get("DEVELOPMENT", "True").lower() in ("true", "1")
 
 X_FAME_OPTIONS = 'SAMEORIGIN'
 
-ALLOWED_HOSTS = ['pp5-vaportown.herokuapp.com', 'vaportown.dev-bowers.com', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['*', 'pp5-vaportown.herokuapp.com', 'vaportown.dev-bowers.com', 'localhost', '127.0.0.1']
 
 
 # Application definition
@@ -45,6 +47,7 @@ INSTALLED_APPS = [
     'profiles',
     'reviews',
     'contact_form',
+    'dashboard',
 
     # other
     'storages',
@@ -82,7 +85,8 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'django.template.context_processors.media',
-                'shopping_cart.contexts.cart_contents'
+                'shopping_cart.contexts.cart_contents',
+                'products.context_processors.disposables_navigation',
             ],
             'builtins': [
                 'crispy_forms.templatetags.crispy_forms_tags',

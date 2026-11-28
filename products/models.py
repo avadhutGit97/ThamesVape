@@ -28,7 +28,7 @@ class CategoryGroupings(models.Model):
 
 
 class SubCategory(models.Model):
-    """"A model for the category of the product"""
+    """"A model for the subcategory/brand of the product"""
 
     class Meta:
         """"
@@ -37,18 +37,57 @@ class SubCategory(models.Model):
 
         verbose_name_plural = 'Sub Categories'
 
+    category = models.ForeignKey(
+        'CategoryGroupings',
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name='subcategories')
     name = models.CharField(max_length=254)
     friendly_name = models.CharField(max_length=254, null=True, blank=True)
 
     def __str__(self):
-        return self.name
+        return self.friendly_name or self.name
 
     def get_friendly_name(self):
         """
         Passes the friendly name to the template/admin panel
         """
 
-        return self.friendly_name
+        return self.friendly_name or self.name
+
+
+class PromotionalLabel(models.Model):
+    """Model for promotional badges/labels on products"""
+
+    class Meta:
+        verbose_name_plural = 'Promotional Labels'
+        ordering = ['name']
+
+    name = models.CharField(max_length=100, unique=True)
+    slug = models.SlugField(max_length=100, unique=True, blank=True)
+    color = models.CharField(max_length=50, default='warning', blank=True)
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
+
+
+class PuffCount(models.Model):
+    """Model for predefined puff count options configured by admin"""
+    name = models.CharField(max_length=100, unique=True)
+    order = models.IntegerField(default=0)
+
+    class Meta:
+        verbose_name_plural = 'Puff Counts'
+        ordering = ['order', 'name']
+
+    def __str__(self):
+        return self.name
 
 
 class AllProducts(PolymorphicModel):
@@ -141,6 +180,67 @@ class AllProducts(PolymorphicModel):
             self.price = self.rrp
 
         super().save(*args, **kwargs)
+
+    @property
+    def parsed_description(self):
+        """Parse JSON description or wrap plain text in dict"""
+        import json
+        if not self.description:
+            return {'label': '', 'properties': {}, 'details': ''}
+        try:
+            data = json.loads(self.description)
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            pass
+        return {'label': '', 'properties': {}, 'details': self.description}
+
+    @property
+    def custom_label(self):
+        return self.parsed_description.get('label', '')
+
+    @property
+    def custom_properties(self):
+        props = self.parsed_description.get('properties', {})
+        if isinstance(props, dict):
+            return props
+        return {}
+
+    @property
+    def effective_image(self):
+        """Returns the product image url, remote image_url or empty string if none added"""
+        if self.image:
+            try:
+                return self.image.url
+            except Exception:
+                pass
+        if self.image_url:
+            return self.image_url
+        return ''
+
+    @property
+    def puffs_count(self):
+        """Extract puff count either from custom_properties or concrete DisposableVapes model"""
+        if hasattr(self, 'max_puffs') and self.max_puffs:
+            return str(self.max_puffs)
+        p = self.custom_properties.get('Puffs') or self.custom_properties.get('puffs') or self.custom_properties.get('Puff')
+        return str(p) if p else ''
+
+    @property
+    def flavour_name(self):
+        """Extract flavour either from custom_properties, concrete model, or name"""
+        if hasattr(self, 'flavour') and self.flavour:
+            return self.flavour
+        f = self.custom_properties.get('Flavour') or self.custom_properties.get('flavour')
+        if f:
+            return f
+        if '-' in self.name:
+            return self.name.split('-')[-1].strip()
+        return self.name
+
+    @property
+    def details_text(self):
+        return self.parsed_description.get('details', '')
 
 
 class DisposableVapes(AllProducts):

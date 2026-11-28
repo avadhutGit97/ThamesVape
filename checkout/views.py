@@ -1,83 +1,36 @@
 from django.shortcuts import (render,
-                              redirect, reverse, get_object_or_404,
-                              HttpResponse)
+                              redirect, reverse, get_object_or_404)
 from django.views import View
-from django.views.decorators.http import require_POST
 from django.contrib import messages
-from django.conf import settings
 
-from shopping_cart.contexts import cart_contents
 from .forms import PaymentForm
 from .models import Order, OrderLineItem
 from products.models import AllProducts
 from profiles.models import UserProfile
 from profiles.forms import UserProfileForm
 
-import stripe
 import json
-
-
-@require_POST
-def cache_checkout_data(request):
-    """
-    A view that takes in the checkout data and
-    stores it in the user's session
-    """
-
-    try:
-
-        payment_id = request.POST.get('client_secret').split('_secret')[0]
-        stripe.api_key = settings.STRIPE_SECRET_KEY
-
-        stripe.PaymentIntent.modify(payment_id, metadata={
-            'cart': json.dumps(request.session.get('cart', {})),
-            'save_info': request.POST.get('save_info'),
-            'username': request.user,
-        })
-
-        return HttpResponse(status=200)
-
-    except Exception as e:
-        messages.error(request, 'Sorry, your payment cannot be \
-            processed right now. Please try again later.')
-        return HttpResponse(content=e, status=400)
 
 
 class Checkout(View):
     """
     A view that renders the checkout page and gets the
-    payment form data from the profile if one is present
+    order form data from the profile if one is present
     """
 
-    stripe_public_key = settings.STRIPE_PUBLIC_KEY
-    stripe_secret_key = settings.STRIPE_SECRET_KEY
     template = 'checkout/checkout.html'
 
     def get(self, request, *args, **kwargs):
         """
         Handles the GET request for the checkout page
         and renders the form with any previous information prefilled.
-
         """
 
         cart = request.session.get('cart', {})
 
         if not cart:
-
             messages.error(request, "Your cart is currently empty")
-
             return redirect(reverse('products'))
-
-        charge_amount = round(cart_contents(request)['grand_total'] * 100)
-
-        stripe.api_key = self.stripe_secret_key
-
-        payment_intent = stripe.PaymentIntent.create(
-
-            amount=charge_amount,
-            currency=settings.STRIPE_CURRENCY,
-
-        )
 
         if request.user.is_authenticated:
 
@@ -97,17 +50,12 @@ class Checkout(View):
                 })
 
             except UserProfile.DoesNotExist:
-
                 payment_form = PaymentForm()
         else:
-
             payment_form = PaymentForm()
 
         context = {
             'payment_form': payment_form,
-            'stripe_public_key': self.stripe_public_key,
-            'client_secret': payment_intent.client_secret,
-            'charge_amount': charge_amount,
         }
 
         return render(request, self.template, context)
@@ -122,7 +70,6 @@ class Checkout(View):
         cart = request.session.get('cart', {})
 
         shipping_details = {
-
             'full_name': request.POST['full_name'],
             'email': request.POST['email'],
             'street_address1': request.POST['street_address1'],
@@ -139,8 +86,6 @@ class Checkout(View):
         if payment_form.is_valid():
 
             order = payment_form.save(commit=False)
-            payment_id = request.POST.get('client_secret').split('_secret')[0]
-            order.stripe_payment_id = payment_id
             order.original_cart = json.dumps(cart)
             order.save()
 
@@ -243,6 +188,7 @@ class CheckoutSuccess(View):
                 if user_profile_form.is_valid():
 
                     user_profile_form.save()
+
         if order.times_viewed > 1:
 
             messages.warning(

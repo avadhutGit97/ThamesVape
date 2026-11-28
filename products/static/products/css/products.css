@@ -26,8 +26,8 @@
 }
 
 /* ------------------------------------------------------- Product card styling */
-.card {
-    width: 315px !important;
-    height: 724px !important;
+.cv-product-card {
+    width: 100% !important;
+    min-height: 420px;
 }
 

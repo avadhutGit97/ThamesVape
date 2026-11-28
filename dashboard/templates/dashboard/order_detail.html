@@ -1,0 +1,178 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{% url 'dashboard_orders' %}" class="btn btn-cv-outline btn-sm mb-3">
+        <i class="fa-solid fa-arrow-left mr-1"></i> Back to Orders
+    </a>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h2 class="h4 font-weight-bold text-white m-0">Order #{{ order.order_number }}</h2>
+            <p class="text-muted small m-0">Placed on {{ order.date|date:"F d, Y \a\t H:i" }} UTC</p>
+        </div>
+        <div>
+            <span class="badge-status badge-status-{{ order.order_status|lower }} p-2">
+                ● Status: {{ order.get_order_status_display|default:order.order_status }}
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Left Column: Line Items & Totals -->
+    <div class="col-12 col-lg-8 mb-4">
+        <div class="cv-card p-0 overflow-hidden mb-4">
+            <div class="p-4 border-bottom" style="border-color: var(--cv-card-border) !important;">
+                <h3 class="h6 font-weight-bold m-0 text-white">Purchased Items ({{ line_items.count }})</h3>
+            </div>
+
+            <div class="table-responsive">
+                <table class="cv-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Unit Price</th>
+                            <th>Quantity</th>
+                            <th class="text-right">Line Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in line_items %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        {% if item.product.image %}
+                                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="prod-thumb">
+                                        {% elif item.product.image_url %}
+                                            <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}" class="prod-thumb">
+                                        {% else %}
+                                            <div class="prod-thumb d-flex align-items-center justify-content-center text-muted"><i class="fa-solid fa-image"></i></div>
+                                        {% endif %}
+                                        <div class="ml-2">
+                                            <a href="{% url 'product_detail' item.product.slug %}" target="_blank" class="font-weight-bold text-white text-decoration-none">
+                                                {{ item.product.name }}
+                                            </a>
+                                            <div class="small text-muted">{{ item.product.brand }} | {{ item.product.sub_category.friendly_name }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="small font-family-monospace text-muted">{{ item.product.sku }}</span>
+                                </td>
+                                <td>
+                                    <span class="text-white">€{{ item.product.price|floatformat:2 }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge badge-dark border px-2 py-1 font-weight-bold text-white">x {{ item.quantity }}</span>
+                                </td>
+                                <td class="text-right font-weight-bold text-success">
+                                    €{{ item.lineitem_total|floatformat:2 }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="p-4 bg-dark border-top d-flex justify-content-end" style="border-color: var(--cv-card-border) !important; background-color: rgba(255,255,255,0.01) !important;">
+                <div style="min-width: 240px;">
+                    <div class="d-flex justify-content-between text-muted small mb-2">
+                        <span>Items Subtotal:</span>
+                        <span class="text-white font-weight-semibold">€{{ order.order_total|floatformat:2 }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between text-muted small mb-2">
+                        <span>Shipping ({{ order.shipping_method }}):</span>
+                        <span class="text-white font-weight-semibold">€{{ order.shipping_cost|floatformat:2 }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between font-weight-bold text-white border-top pt-2 mt-2" style="border-color: var(--cv-card-border) !important;">
+                        <span class="h6 m-0">Grand Total:</span>
+                        <span class="h6 m-0 text-success">€{{ order.grand_total|floatformat:2 }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Internal Order Notes -->
+        <div class="cv-card">
+            <h3 class="h6 font-weight-bold text-white mb-3">Internal Order Notes</h3>
+            <div class="mb-4">
+                {% for note in notes %}
+                    <div class="p-3 mb-2 rounded border" style="background: rgba(255,255,255,0.02); border-color: var(--cv-card-border) !important;">
+                        <div class="d-flex justify-content-between small text-muted mb-1">
+                            <span><i class="fa-solid fa-clock mr-1"></i> {{ note.date|date:"Y-m-d H:i" }}</span>
+                        </div>
+                        <p class="m-0 text-white small">{{ note.notes }}</p>
+                    </div>
+                {% empty %}
+                    <p class="text-muted small m-0">No internal notes added to this order yet.</p>
+                {% endfor %}
+            </div>
+
+            <form action="{% url 'dashboard_add_order_note' order.id %}" method="POST">
+                {% csrf_token %}
+                <div class="form-group mb-2">
+                    <label class="small text-muted font-weight-bold">Add New Note</label>
+                    <textarea name="notes" rows="2" class="form-control cv-input" placeholder="Type internal note (visible only to store staff)..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-cv-outline btn-sm">
+                    <i class="fa-solid fa-plus mr-1"></i> Add Note
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Right Column: Customer Details & Status Control -->
+    <div class="col-12 col-lg-4">
+        <!-- Status Changer Card -->
+        <div class="cv-card mb-4">
+            <h3 class="h6 font-weight-bold text-white mb-3">Update Order Status</h3>
+            <form action="{% url 'dashboard_update_order_status' order.id %}" method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label class="small text-muted font-weight-bold">Current Status</label>
+                    <select name="status" class="form-control cv-input">
+                        {% for code, label in order_statuses %}
+                            <option value="{{ code }}" {% if order.order_status == code %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-cv-primary btn-block">
+                    Update Status
+                </button>
+            </form>
+        </div>
+
+        <!-- Customer & Shipping Card -->
+        <div class="cv-card mb-4">
+            <h3 class="h6 font-weight-bold text-white mb-3">Customer Details</h3>
+            <div class="mb-3">
+                <span class="small text-muted d-block">Full Name</span>
+                <span class="font-weight-bold text-white">{{ order.full_name }}</span>
+            </div>
+            <div class="mb-3">
+                <span class="small text-muted d-block">Email Address</span>
+                <a href="mailto:{{ order.email }}" class="text-info small">{{ order.email }}</a>
+            </div>
+            <div class="mb-3">
+                <span class="small text-muted d-block">Phone Number</span>
+                <span class="text-white small">{{ order.phone_number }}</span>
+            </div>
+
+            <hr style="border-color: var(--cv-card-border);">
+
+            <h3 class="h6 font-weight-bold text-white mb-3">Shipping Address</h3>
+            <address class="m-0 text-muted small lh-lg">
+                <strong class="text-white">{{ order.full_name }}</strong><br>
+                {{ order.street_address1 }}<br>
+                {% if order.street_address2 %}{{ order.street_address2 }}<br>{% endif %}
+                {{ order.town_or_city }}, {{ order.county|default:"" }}<br>
+                {{ order.postcode }}<br>
+                <strong>{{ order.country.name|default:order.country }}</strong>
+            </address>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block content %}
+<div class="cv-card mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="h5 font-weight-bold text-white m-0">Customer Inquiries Inbox</h2>
+            <p class="text-muted small m-0">Direct customer inquiries sent through the website contact form</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'dashboard_messages' %}?filter=all" class="btn btn-sm {% if filter_type == 'all' %}btn-cv-primary{% else %}btn-cv-outline{% endif %} mr-2">
+                All ({{ total_count }})
+            </a>
+            <a href="{% url 'dashboard_messages' %}?filter=pending" class="btn btn-sm {% if filter_type == 'pending' %}btn-cv-primary{% else %}btn-cv-outline{% endif %} mr-2">
+                Pending ({{ pending_count }})
+            </a>
+            <a href="{% url 'dashboard_messages' %}?filter=completed" class="btn btn-sm {% if filter_type == 'completed' %}btn-cv-primary{% else %}btn-cv-outline{% endif %}">
+                Resolved
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="cv-card p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="cv-table">
+            <thead>
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Email Address</th>
+                    <th>Subject</th>
+                    <th>Date Received</th>
+                    <th>Status</th>
+                    <th class="text-right">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for msg in messages_page %}
+                    <tr>
+                        <td>
+                            <div class="font-weight-bold text-white">{{ msg.name }}</div>
+                        </td>
+                        <td>
+                            <a href="mailto:{{ msg.email }}" class="text-info small">{{ msg.email }}</a>
+                        </td>
+                        <td>
+                            <div class="font-weight-bold text-warning small">{{ msg.subject }}</div>
+                            <p class="m-0 text-muted small" style="max-width: 320px;">{{ msg.message }}</p>
+                        </td>
+                        <td>
+                            <span class="text-muted small">{{ msg.date_received|date:"Y-m-d H:i" }}</span>
+                        </td>
+                        <td>
+                            {% if msg.pending_reply %}
+                                <span class="badge badge-warning font-weight-bold">● Needs Reply</span>
+                            {% else %}
+                                <span class="badge badge-success font-weight-bold">● Resolved</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-right">
+                            <form action="{% url 'dashboard_toggle_message' msg.id %}" method="POST" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-cv-outline btn-sm">
+                                    {% if msg.pending_reply %}
+                                        <i class="fa-solid fa-check text-success mr-1"></i> Mark Done
+                                    {% else %}
+                                        <i class="fa-solid fa-rotate-left mr-1"></i> Reopen
+                                    {% endif %}
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="fa-solid fa-envelope-circle-check fa-2x mb-3 d-block text-secondary"></i>
+                            No customer inquiries found.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

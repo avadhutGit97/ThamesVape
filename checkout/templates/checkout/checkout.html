@@ -107,9 +107,9 @@
 
         <div class="col-12 col-lg-6">
 
-            <p>Please fill out your payment details to complete your order.</p>
+            <p>Please fill out your details to complete your order.</p>
 
-            <form id="payment-form" class="mx-auto" action="{% url 'checkout' %}" method="POST">
+            <form id="order-form" class="mx-auto" action="{% url 'checkout' %}" method="POST">
                 
                 {% csrf_token %}
                 
@@ -157,16 +157,6 @@
 
                 </fieldset>
 
-                <fieldset>
-
-                    <!-- contianers for stripe injected element -->
-                    <legend class="font-weight-bold">Card Detals:</legend>
-                    <div id="card-element"></div>
-                    <div id="card-errors"></div>
-                    <input type="hidden" value="{{ client_secret}}" name="client_secret">
-
-                </fieldset> 
-
                 <div class="text-center mt-2 mb-3">   
 
                     <a href="{% url 'view_cart' %}" class="btn btn-lg btn-outline-dark mt-3">
@@ -178,17 +168,8 @@
 
                     </a>
 
-                    <button id="pay-now-btn" class="btn btn-lg btn-warning border border-dark px-5 ml-3 mt-3">
-
-                        <span class="spinner d-none" id="spinner"></span>
-
-                        <span id="pay-now-btn-txt">
-                            <span class="font-weight-bold">Pay Now</span>
-                            <span>
-                                <i class="fas fa-lock fa-sm"></i>
-                            </span>
-                        </span>
-
+                    <button id="place-order-btn" type="submit" class="btn btn-lg btn-warning border border-dark px-5 ml-3 mt-3">
+                        <span class="font-weight-bold">Place Order</span>
                     </button>
 
                 </div>
@@ -198,7 +179,7 @@
                     <span class="icon">
                         <i class="fas fa-exclamation-circle"></i>
                     </span>
-                    <span>Your card will be charged <span class="font-weight-bold">€{{ grand_total|floatformat:2 }}</span></span>
+                    <span>Your order total is <span class="font-weight-bold">€{{ grand_total|floatformat:2 }}</span></span>
 
                 </p>
 
@@ -206,19 +187,6 @@
         </div>
     </div>
 
-    <div id="loading-overlay" class="d-none">
-        
-    </div>
 </main>
-
-{% endblock %}
-
-{% block postloadjs %}
-    {{block.super }}
-
-    {{ stripe_public_key|json_script:"id_stripe_public_key" }}
-    {{ client_secret|json_script:"id_client_secret" }}
-
-    <script src={% static 'checkout/js/stripe-elements.js' %}></script>
 
 {% endblock %}

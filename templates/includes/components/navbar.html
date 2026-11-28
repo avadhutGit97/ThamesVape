@@ -1,221 +1,168 @@
 <!-- Top half of header/nav bar visable only on larger screens -->
-<div class="row pt-2 d-none d-lg-flex pl-3 pr-3 no-gutters bg-black text-light">
+<div class="row pt-2 pb-2 d-none d-lg-flex pl-3 pr-3 no-gutters bg-black text-light align-items-center" style="border-bottom: 1px solid #1f2937;">
 
-    <div class="col-12 col-lg-4 my-auto">
-
+    <div class="col-12 col-lg-3 my-auto">
         <a class="navbar-brand" href="{% url 'home' %}">
             {% include 'includes/layout/logo.html'%}
         </a>
-
     </div>
 
-    <div class="col-12 col-lg-4 my-auto">
-
+    <div class="col-12 col-lg-5 my-auto">
         {% include 'includes/components/search-form.html'%}
-
     </div>
 
-    <nav class="col-12 col-lg-4">
+    <nav class="col-12 col-lg-4 my-auto">
+        <ul class="list-inline list-unstyled text-right my-auto d-flex justify-content-end align-items-center">
 
-        <ul class="list-inline list-unstyled text-right my-auto">
+            <!-- Admin Portal Direct Button (No Auth Bypass) -->
+            <li class="list-inline-item mr-3">
+                <a href="{% url 'dashboard_home' %}" class="btn btn-sm font-weight-bold px-3 py-1 shadow-sm" style="background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border: 1px solid #34d399; border-radius: 6px; letter-spacing: 0.3px;">
+                    <i class="fa-solid fa-gauge-high mr-1"></i> Admin Portal
+                </a>
+            </li>
 
-            <li class="dropdown list-inline-item">
-
-                <a class="nav-link text-reset" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="user account options">
-                    
+            <li class="dropdown list-inline-item mr-3">
+                <a class="nav-link text-reset py-1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="user account options">
                     <div class="text-center">
                         <i class="fas fa-user fa-lg"></i>
                     </div>
-
-                    <p class="my-0">Account</p>
-
+                    <p class="my-0 small font-weight-bold">Account</p>
                 </a>
-                <div class="dropdown-menu border-0">
-
+                <div class="dropdown-menu dropdown-menu-right border-0 shadow-lg" style="background-color: #111827; border: 1px solid #1f2937 !important;">
                     {% include 'includes/components/account-dropdown.html'%}
-
                 </div>
             </li>
 
             <li class="list-inline-item">
-
-                <a href="{% url 'view_cart' %}" class="nav-link {% if cart_contents %}text-primary font-weight-bold{%else%} text-light{% endif %}" aria-label="View your cart and review your order before purchase">
-                    
-                    <div class="text-center">
-                        
+                <a href="{% url 'view_cart' %}" class="nav-link py-1 {% if cart_contents %}text-success font-weight-bold{%else%} text-light{% endif %}" aria-label="View your cart and review your order before purchase">
+                    <div class="text-center position-relative">
                         <i class="fa-solid fa-cart-shopping fa-lg"></i>
-                        
                         {% if product_count > 0 %}
-                                <span class="cart-counter badge badge-warning badge-pill text-dark">{{product_count}}</span>
+                            <span class="cart-counter badge badge-warning badge-pill text-dark position-absolute" style="top: -8px; right: -12px;">{{product_count}}</span>
                         {% endif %}
-
                     </div>
-                    <p class="my-0{% if cart_total %} font-wieght-bold{% endif %}">
-
+                    <p class="my-0 small {% if cart_total %}font-weight-bold text-success{% endif %}">
                         {% if cart_total %}
                             €{{ cart_total|floatformat:2 }}
                         {% else %}
-                        €0.00
+                            €0.00
                         {% endif %}
-
                     </p>
-
                 </a>
-
             </li>
 
         </ul>
-
     </nav>
-
 </div>
 
 <!-- Nav menu with mobile verison inluded -->
-<nav class="navbar navbar-expand-lg bg-black text-light px-0">
+<nav class="navbar navbar-expand-lg bg-black text-light px-0" style="border-bottom: 2px solid #10b981;">
 
-    <div class="row mx-auto w-100 d-lg-none">
+    <div class="row mx-auto w-100 d-lg-none py-2">
 
-        <div class="col-4 col-lg-0 my-auto d-flex justify-content-start  padding-top">
-
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <div class="col-4 col-lg-0 my-auto d-flex justify-content-start">
+            <button class="navbar-toggler p-2 border border-secondary" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="fa-solid fa-bars fa-lg text-light"></span>
             </button>
-
         </div>
-        <div class="col-4 col-lg-0 my-auto">
 
-            <div class="d-flex d-lg-none my-auto justify-content-center padding-top">
-                <a class="navbar-brand" href="{% url 'home' %}">
-                    {% include 'includes/layout/logo.html'%}
-                </a>
-            </div>
-
+        <div class="col-4 col-lg-0 my-auto text-center">
+            <a class="navbar-brand m-0" href="{% url 'home' %}">
+                {% include 'includes/layout/logo.html'%}
+            </a>
         </div>
 
         <div class="col-4 col-lg-0 my-auto p-0">
+            <ul class="list-inline list-unstyled my-auto d-flex justify-content-end align-items-center">
 
-            <ul class="list-inline list-unstyled my-auto d-flex d-lg-none my-auto justify-content-end">
-
-                <li class="dropdown list-inline-item">
-
-                    <a class="nav-link px-1 py-3 text-reset" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  aria-label="user account options">
-                        <div class="text-center padding-top">
-                            <i class="fas fa-user fa-lg"></i>
-                        </div>
-                        <p class="my-0">Account</p>
+                <li class="list-inline-item mr-2">
+                    <a href="{% url 'dashboard_home' %}" class="btn btn-xs btn-success font-weight-bold px-2 py-1" style="font-size: 0.75rem;">
+                        <i class="fa-solid fa-gauge-high"></i> Admin
                     </a>
+                </li>
 
-                    <div class="dropdown-menu border-0">
+                <li class="dropdown list-inline-item mr-2">
+                    <a class="nav-link px-1 py-1 text-reset" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="user account options">
+                        <i class="fas fa-user fa-lg"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right border-0 shadow" style="background-color: #111827;">
                         {% include 'includes/components/account-dropdown.html'%}
                     </div>
-
                 </li>
-                <li class="list-inline-item">
 
-                    <a href="{% url 'view_cart' %}" class="nav-link px-1 py-3 {% if cart_contents %}text-primary font-weight-bold {%else%}text-light{% endif %}" aria-label="View your cart and review your order before purchase">
-                        
-                        <div class="counter-container text-center">
-
+                <li class="list-inline-item mr-2">
+                    <a href="{% url 'view_cart' %}" class="nav-link px-1 py-1 {% if cart_contents %}text-success font-weight-bold{%else%}text-light{% endif %}" aria-label="View your cart">
+                        <div class="position-relative">
                             <i class="fa-solid fa-cart-shopping fa-lg"></i>
-
                             {% if product_count > 0 %}
-
-                                <span class="cart-counter badge badge-warning badge-pill text-dark">{{product_count}}</span>
-                            
+                                <span class="badge badge-warning badge-pill text-dark position-absolute" style="top: -8px; right: -10px;">{{product_count}}</span>
                             {% endif %}
-
                         </div>
-
-                        <p class="my-0{% if cart_total %} font-wieght-bold{% endif %}">
-
-                            {% if cart_total %}
-
-                                €{{ cart_total|floatformat:2 }}
-
-                            {% else %}
-
-                                €0.00
-
-                            {% endif %}
-
-                        </p>
-
                     </a>
-
                 </li>
 
             </ul>
-
         </div>
 
     </div>
     
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto text-center text-light py-1 font-weight-bold align-items-center">
 
-        <ul class="navbar-nav mx-auto text-centre text-light">
-
-            <li class="nav-item active">
-                <a class="nav-link text-reset font-weight-bold ml-2" href="{% url 'products' %}">All Products<span class="sr-only">(current)</span></a>
-            </li>
-
-            <li class="nav-item dropdown">
-
-                <a class="nav-link dropdown-toggle text-reset font-weight-bold ml-2" href="#" id="hardwareDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    Hardware
+            <!-- Disposables -->
+            <li class="nav-item">
+                <a class="nav-link mx-2 {% if request.GET.category == 'disposables' or not request.GET.category and not request.GET.clearance and not request.GET.label and not request.GET.q and request.resolver_match.url_name == 'products' %}text-success active font-weight-bolder{% else %}text-white{% endif %}" href="{% url 'products' %}?category=disposables">
+                    Disposables <span class="badge badge-success small ml-1 font-weight-bold">HOT</span>
                 </a>
-
-                <div class="dropdown-menu" aria-labelledby="hardwareDropdown">
-
-                    <a class="dropdown-item" href="{% url 'products' %}?subcategory=mod">Mods</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="{% url 'products' %}?subcategory=disposable">Disposables</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="{% url 'products' %}?subcategory=tank">Tanks</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="{% url 'products' %}?subcategory=coil">Coils</a>
-
-                </div>
-
             </li>
-            <li class="nav-item dropdown">
 
-                <a class="nav-link dropdown-toggle text-reset font-weight-bold ml-2" href="#" id="VapeJuiceDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    VapeJuice
+            <!-- Pods -->
+            <li class="nav-item">
+                <a class="nav-link mx-2 {% if request.GET.category == 'pods' %}text-success active font-weight-bolder{% else %}text-white{% endif %}" href="{% url 'products' %}?category=pods">
+                    Pods
                 </a>
+            </li>
 
-                <div class="dropdown-menu" aria-labelledby="VapeJuiceDropdown">
+            <!-- Juice -->
+            <li class="nav-item">
+                <a class="nav-link mx-2 {% if request.GET.category == 'juice' %}text-success active font-weight-bolder{% else %}text-white{% endif %}" href="{% url 'products' %}?category=juice">
+                    Juice
+                </a>
+            </li>
 
-                    <a class="dropdown-item" href="{% url 'products' %}?subcategory=vapejuice">Pre-mixed</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="{% url 'products' %}?subcategory=baseliquid">Base Liquids</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="{% url 'products' %}?subcategory=concentrate">Flavour concentrates</a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="{% url 'products' %}?subcategory=nicotine">Nicotine</a>
+            <!-- Other -->
+            <li class="nav-item">
+                <a class="nav-link mx-2 {% if request.GET.category == 'other' %}text-success active font-weight-bolder{% else %}text-white{% endif %}" href="{% url 'products' %}?category=other">
+                    Other
+                </a>
+            </li>
 
-                </div>
+            <!-- Clearance Deals -->
+            <li class="nav-item">
+                <a class="nav-link font-weight-bold mx-2 {% if request.GET.clearance %}active font-weight-bolder{% endif %}" style="color: #d4f039;" href="{% url 'products' %}?clearance=true">
+                    🏷️ Clearance Deals
+                </a>
+            </li>
 
+            <!-- Hot Deals -->
+            <li class="nav-item">
+                <a class="nav-link font-weight-bold mx-2 text-warning {% if request.GET.label == 'HOT' %}active font-weight-bolder{% endif %}" href="{% url 'products' %}?label=HOT">
+                    🔥 Hot Deals
+                </a>
             </li>
 
             <li class="nav-item">
-
-                <a class="nav-link text-reset font-weight-bold ml-2" href="{% url 'products' %}?subcategory=battery,accessory">Accessories</a>
-            
+                <a class="nav-link text-muted mx-2" href="{% url 'contact_us' %}">Contact Us</a>
             </li>
 
-            <li class="nav-item">
-
-                <a class="nav-link text-danger font-weight-bold ml-2" href="{% url 'products' %}?clearance">*Special Offers*</a>
-            
-            </li>
-            <li class="nav-item">
-
-                <a class="nav-link text-reset font-weight-bold ml-2" href="{% url 'contact_us' %}">Contact Us</a>
-            
+            <!-- Mobile Admin Portal Button -->
+            <li class="nav-item d-lg-none mt-2">
+                <a class="btn btn-sm btn-success font-weight-bold w-100" href="{% url 'dashboard_home' %}">
+                    <i class="fa-solid fa-gauge-high mr-1"></i> Admin Portal
+                </a>
             </li>
 
         </ul>
-
     </div>
     
 </nav>

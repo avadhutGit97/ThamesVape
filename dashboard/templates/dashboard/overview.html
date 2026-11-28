@@ -1,0 +1,241 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block content %}
+<!-- Metric KPI Cards -->
+<div class="row">
+    <!-- Revenue Card -->
+    <div class="col-12 col-sm-6 col-xl-3 mb-4">
+        <div class="cv-card stat-card h-100" style="--stat-glow: rgba(16, 185, 129, 0.25);">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                </div>
+                <span class="badge badge-success px-2 py-1 font-weight-bold">+18.4%</span>
+            </div>
+            <div class="stat-val">€{{ total_revenue|floatformat:2 }}</div>
+            <div class="stat-label">Total Gross Revenue</div>
+            <p class="m-0 text-muted small mt-2">Avg. Order Value: <span class="text-white font-weight-bold">€{{ avg_order_value|floatformat:2 }}</span></p>
+        </div>
+    </div>
+
+    <!-- Orders Card -->
+    <div class="col-12 col-sm-6 col-xl-3 mb-4">
+        <div class="cv-card stat-card h-100" style="--stat-glow: rgba(59, 130, 246, 0.25);">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="stat-icon" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+                {% if pending_orders_count %}
+                    <span class="badge badge-warning px-2 py-1 font-weight-bold">{{ pending_orders_count }} Pending</span>
+                {% else %}
+                    <span class="badge badge-secondary px-2 py-1">All Clear</span>
+                {% endif %}
+            </div>
+            <div class="stat-val">{{ total_orders }}</div>
+            <div class="stat-label">Total Customer Orders</div>
+            <p class="m-0 text-muted small mt-2"><span class="text-success font-weight-bold">{{ completed_orders_count }}</span> Dispatched / Delivered</p>
+        </div>
+    </div>
+
+    <!-- Products Card -->
+    <div class="col-12 col-sm-6 col-xl-3 mb-4">
+        <div class="cv-card stat-card h-100" style="--stat-glow: rgba(212, 240, 57, 0.25);">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="stat-icon" style="background: rgba(212, 240, 57, 0.15); color: #d4f039;">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+                <span class="badge badge-info px-2 py-1 font-weight-bold">{{ in_stock_products }} Active</span>
+            </div>
+            <div class="stat-val">{{ total_products }}</div>
+            <div class="stat-label">Catalog Products</div>
+            <p class="m-0 text-muted small mt-2">Authentic ThamesVape Products</p>
+        </div>
+    </div>
+
+    <!-- Low Stock Alert Card -->
+    <div class="col-12 col-sm-6 col-xl-3 mb-4">
+        <div class="cv-card stat-card h-100" style="--stat-glow: rgba(239, 68, 68, 0.25);">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="stat-icon" style="background: rgba(239, 68, 68, 0.15); color: #ef4444;">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                {% if low_stock_count %}
+                    <span class="badge badge-danger px-2 py-1 font-weight-bold">Action Needed</span>
+                {% else %}
+                    <span class="badge badge-success px-2 py-1 font-weight-bold">Healthy Stock</span>
+                {% endif %}
+            </div>
+            <div class="stat-val text-{% if low_stock_count %}danger{% else %}white{% endif %}">{{ low_stock_count }}</div>
+            <div class="stat-label">Low Stock Alerts (&le;15)</div>
+            <p class="m-0 text-muted small mt-2"><a href="{% url 'dashboard_products' %}?stock=low" class="text-warning text-decoration-none font-weight-bold">Review items &rarr;</a></p>
+        </div>
+    </div>
+</div>
+
+<!-- Main Row: Recent Orders & Inventory Alerts -->
+<div class="row">
+    <!-- Recent Orders Table -->
+    <div class="col-12 col-xl-8 mb-4">
+        <div class="cv-card h-100 p-0 overflow-hidden">
+            <div class="d-flex align-items-center justify-content-between p-4 border-bottom" style="border-color: var(--cv-card-border) !important;">
+                <div>
+                    <h3 class="h6 font-weight-bold m-0 text-white">Recent Customer Orders</h3>
+                    <p class="m-0 text-muted small">Live orders placed on the ThamesVape store</p>
+                </div>
+                <a href="{% url 'dashboard_orders' %}" class="btn btn-cv-outline btn-sm">View All Orders</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="cv-table">
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th class="text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                            <tr>
+                                <td>
+                                    <span class="font-weight-bold text-white">#{{ order.order_number|slice:":8" }}</span>
+                                </td>
+                                <td>
+                                    <div class="font-weight-bold text-white">{{ order.full_name }}</div>
+                                    <span class="small text-muted">{{ order.town_or_city }}, {{ order.country }}</span>
+                                </td>
+                                <td>
+                                    <span class="text-muted small">{{ order.date|date:"M d, H:i" }}</span>
+                                </td>
+                                <td>
+                                    <span class="font-weight-bold text-success">€{{ order.grand_total|floatformat:2 }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge-status badge-status-{{ order.order_status|lower }}">
+                                        ● {{ order.get_order_status_display|default:order.order_status }}
+                                    </span>
+                                </td>
+                                <td class="text-right">
+                                    <a href="{% url 'dashboard_order_detail' order.id %}" class="btn btn-cv-outline btn-sm py-1 px-2" title="View details">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">No orders placed yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Low Stock Monitor -->
+    <div class="col-12 col-xl-4 mb-4">
+        <div class="cv-card h-100 p-0 overflow-hidden">
+            <div class="d-flex align-items-center justify-content-between p-4 border-bottom" style="border-color: var(--cv-card-border) !important;">
+                <div>
+                    <h3 class="h6 font-weight-bold m-0 text-white">Inventory Monitor</h3>
+                    <p class="m-0 text-muted small">Items requiring restock soon</p>
+                </div>
+                <span class="badge badge-danger">{{ low_stock_count }} Low</span>
+            </div>
+
+            <div class="p-3">
+                {% for prod in low_stock_products %}
+                    <div class="d-flex align-items-center justify-content-between p-2 mb-2 rounded" style="background: rgba(255, 255, 255, 0.03);">
+                        <div class="d-flex align-items-center gap-3 overflow-hidden">
+                            {% if prod.image %}
+                                <img src="{{ prod.image.url }}" alt="{{ prod.name }}" class="prod-thumb">
+                            {% elif prod.image_url %}
+                                <img src="{{ prod.image_url }}" alt="{{ prod.name }}" class="prod-thumb">
+                            {% else %}
+                                <div class="prod-thumb d-flex align-items-center justify-content-center text-muted"><i class="fa-solid fa-image"></i></div>
+                            {% endif %}
+                            <div class="ml-2 overflow-hidden" style="max-width: 160px;">
+                                <div class="font-weight-bold text-white small text-truncate">{{ prod.name }}</div>
+                                <span class="small text-muted">{{ prod.sub_category.friendly_name|default:"Vape" }}</span>
+                            </div>
+                        </div>
+
+                        <div class="text-right">
+                            <span class="badge badge-warning font-weight-bold">{{ prod.stock_level }} left</span>
+                            <form action="{% url 'dashboard_quick_stock' prod.id %}" method="POST" class="mt-1">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="increase">
+                                <input type="hidden" name="amount" value="20">
+                                <input type="hidden" name="redirect_to" value="{% url 'dashboard_home' %}">
+                                <button type="submit" class="btn btn-cv-outline btn-sm py-0 px-2 small font-weight-bold text-success" title="Restock +20 units">
+                                    +20 Restock
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="text-center py-4 text-muted small">All catalog items are well stocked!</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Secondary Row: Category Distribution & Customer Inquiries -->
+<div class="row">
+    <!-- Category Distribution -->
+    <div class="col-12 col-lg-6 mb-4">
+        <div class="cv-card h-100">
+            <h3 class="h6 font-weight-bold text-white mb-3">Product Category Distribution</h3>
+            <div class="mt-3">
+                {% for cat in category_counts %}
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between font-weight-bold small mb-1">
+                            <span class="text-white">{{ cat.name }}</span>
+                            <span class="text-muted">{{ cat.count }} items</span>
+                        </div>
+                        <div class="progress" style="height: 6px; background-color: #1e293b; border-radius: 4px;">
+                            <div class="progress-bar" style="width: {% widthratio cat.count total_products 100 %}%; background: linear-gradient(90deg, #10b981, #d4f039);"></div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Inquiries -->
+    <div class="col-12 col-lg-6 mb-4">
+        <div class="cv-card h-100 p-0 overflow-hidden">
+            <div class="d-flex align-items-center justify-content-between p-4 border-bottom" style="border-color: var(--cv-card-border) !important;">
+                <div>
+                    <h3 class="h6 font-weight-bold m-0 text-white">Recent Inquiries</h3>
+                    <p class="m-0 text-muted small">Messages received via contact form</p>
+                </div>
+                <a href="{% url 'dashboard_messages' %}" class="btn btn-cv-outline btn-sm">View Inbox</a>
+            </div>
+
+            <div class="p-3">
+                {% for msg in recent_messages %}
+                    <div class="p-3 mb-2 rounded border" style="background: rgba(255, 255, 255, 0.02); border-color: var(--cv-card-border) !important;">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="font-weight-bold text-white small">{{ msg.name }} <span class="text-muted">({{ msg.email }})</span></span>
+                            {% if msg.pending_reply %}
+                                <span class="badge badge-warning font-weight-bold">Pending</span>
+                            {% else %}
+                                <span class="badge badge-success font-weight-bold">Resolved</span>
+                            {% endif %}
+                        </div>
+                        <div class="font-weight-semibold text-warning small mb-1">{{ msg.subject }}</div>
+                        <p class="text-muted small m-0 text-truncate">{{ msg.message }}</p>
+                    </div>
+                {% empty %}
+                    <div class="text-center py-4 text-muted small">No customer messages received yet.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

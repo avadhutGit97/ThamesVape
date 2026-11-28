@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Damion&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 
 * {
     margin: 0;
@@ -6,84 +6,133 @@
     box-sizing: border-box;
 }
 
+:root {
+    --cv-green: #10b981;
+    --cv-green-hover: #059669;
+    --cv-dark: #0f172a;
+    --cv-dark-header: #111827;
+    --cv-bg: #ffffff;
+    --cv-card-bg: #ffffff;
+    --cv-border: #e5e7eb;
+    --cv-text: #111827;
+    --cv-text-muted: #6b7280;
+}
+
 body {
     display: flex;
     flex-direction: column;
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     min-height: 100vh;
+    background-color: #ffffff;
+    color: #111827;
 }
 
-/* -------------------------------------------------------------- General CSS rules */
+/* Header & Dark Bars */
 .bg-black {
-    background-color: #000;
-}
-
-.border-red {
-    border: 3px solid #dc3545;
-}
-
-.border-top-red {
-    border-top: 3px solid #dc3545;
-}
-
-.border-bottom-red {
-    border-bottom: 3px solid #dc3545;
-}
-
-.padding-top {
-    padding-top: 0.5rem;
+    background-color: #111827 !important;
 }
 
 a {
-    color: #004c9e;
+    color: var(--cv-green);
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: var(--cv-green-hover);
+    text-decoration: none;
 }
 
 .sub-heading {
     font-size: 1.25rem;
 }
 
-.text-black {
-    color: #000;
+/* Product Card - CanVape Pure White Theme */
+.cv-product-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 10px !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-.text-blue {
-    color: #004c9e;
+.cv-product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.1) !important;
+    border-color: #d1d5db !important;
 }
 
-/* ------------------------------------------------------------------------logo styling */
-.logo-letter {
-    font-family: 'Damion', cursive;
-    text-shadow: 3px 1px 0.5px #000;
-    font-size: 2rem;
-    color: #dc3545;
+.cv-product-img-box {
+    background-color: #f9fafb !important;
+    border-radius: 8px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 12px;
 }
 
-.bg-logo {
-    background-color: #fff59a;
+.cv-product-img-box img {
+    max-height: 195px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
 }
 
-/* ------------------------------------------------------------------------ breadcrumb styling */
-.current-item-crumb {
-    color: #490049!important;
+.cv-product-card:hover .cv-product-img-box img {
+    transform: scale(1.04);
 }
 
-/* ------------------------------------------------------------------------- counter styling for number of items in cart  */
+.cv-prod-title {
+    color: #111827;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-decoration: none !important;
+}
+
+.cv-prod-title:hover {
+    color: var(--cv-green);
+}
+
+.cv-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #111827;
+}
+
+.btn-cv-green {
+    background-color: var(--cv-green) !important;
+    border-color: var(--cv-green) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    border-radius: 6px !important;
+    text-transform: none;
+    transition: all 0.2s;
+}
+
+.btn-cv-green:hover {
+    background-color: var(--cv-green-hover) !important;
+    border-color: var(--cv-green-hover) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* Counter & Cart Styling */
 .cart-counter {
     position: absolute;
     top: -2px;
     right: 0.25rem;
     color: #fff;
-    font-size: 0.8rem;
-    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.45rem;
     border-radius: 50%;
 }
 
-.counter-container {
-    position: relative;
-    padding-top: 0.5rem;
+.pointer {
+    cursor: pointer;
 }
 
-/* -------------------------------------------------------------- bootstrap toasts/cart preview taken from boutique ado */
+/* Toasts preview */
 .cart-preview-container {
     position: fixed;
     top: 72px;
@@ -105,88 +154,55 @@ a {
     overflow-y: auto;
 }
 
-/* -------------------------------------------------------------- General form styling */
-input, textarea {
-    color: #000!important;
+/* Forms */
+input.form-control, select.form-control, textarea.form-control {
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-size: 0.95rem;
 }
 
-input, select, textarea {
-    
-    border-radius: 0!important;
-    border: 1px solid #000!important;
+input.form-control:focus, select.form-control:focus, textarea.form-control:focus {
+    border-color: var(--cv-green);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
 }
 
-input::placeholder,
-select::placeholder {
-    color: #aab7c4!important;
-}
-
-input:focus, input:active,
-select:focus, select:active
-textarea:focus, textarea:active {
-    box-shadow: 0 1px 3px 0 #000!important;
-    -webkit-transition: box-shadow 1000ms ease!important;
-    transition: box-shadow 500ms ease!important;
-}
-
-.pointer {
-    cursor: pointer;
-}
-
-/* -------------------------------------------------------------- General button styling */
-.btn {
-    border-radius: 0!important;
-    text-transform: uppercase;
-    font-weight: bold;
-}
-
-/* -------------------------------------------------------------- footer styling */
+/* Footer styling */
 footer {
     margin-top: auto;
+    background-color: #111827;
+    color: #9ca3af;
 }
 
-.social-icon {
-    font-size: 2rem;
+footer a {
+    color: #9ca3af;
 }
 
-.site-map-heading {
-    font-size: 1rem;
-    color:#dc3545;
-    margin-top: 5px;
+footer a:hover {
+    color: #fff;
 }
 
-/* -----------------------------------Mailchimp signup form styling */
-#mc_embed_signup{
-    clear:left; 
-    font:14px Helvetica,Arial,sans-serif;
+/* Disposables Multi-level Flyout Navigation (Brand -> Puffs -> Flavours) */
+.cv-disp-brand-item:hover > .cv-disp-puffs-flyout {
+    display: block !important;
 }
 
-/* Added styling to the mailchimp subscribe button to mimic bootstraps btn-outline-success, 
-The ID gives it precedence over the form input default styling above  */
-#mc-embedded-subscribe {
-    background-color: #000;
-    color: #28a745!important;
-    border-color: #28a745!important;
+.cv-disp-puff-item:hover > .cv-disp-flavours-flyout {
+    display: block !important;
 }
 
-/* -------------------------------------------------------------- Media Queries */
-@media screen and (min-width: 404px) {
-    .border-red {
-        border: 6px solid #dc3545;
-    }
+.cv-disp-brand-item:hover > .cv-brand-link {
+    background-color: #334155 !important;
+    color: #38bdf8 !important;
 }
-    
-@media screen and (min-width: 992px) {
-    .cart-counter {
-        top: -1px;
-        right: 1.25rem;
-    }
 
-    .border-top-red {
-        border-top: 4px solid #dc3545;
-    }
+.cv-disp-puff-item:hover > .cv-puff-link {
+    background-color: #0f172a !important;
+    color: #fbbf24 !important;
+}
 
-    .border-bottom-red {
-        border-bottom: 4px solid #dc3545;
-    }
+.cv-disp-flavours-flyout .dropdown-item:hover {
+    background-color: #1e293b !important;
+    color: #10b981 !important;
+}
+    color: #ffffff;
 }

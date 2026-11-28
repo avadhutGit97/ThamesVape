@@ -1,0 +1,215 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block content %}
+<div class="mb-4 d-flex justify-content-between align-items-center flex-wrap">
+    <div>
+        <h2 class="h4 font-weight-bold text-white m-0">All Products & Inventory</h2>
+        <p class="text-muted small m-0">Manage stock levels, pricing, specifications, and live product status.</p>
+    </div>
+    <div class="mt-2 mt-md-0 d-flex gap-2">
+        <a href="{% url 'dashboard_home' %}" class="btn btn-cv-outline btn-sm font-weight-bold mr-2">
+            <i class="fa-solid fa-sitemap mr-1"></i> Categories & Brands
+        </a>
+        <a href="{% url 'dashboard_product_add' %}" class="btn btn-cv-primary btn-sm font-weight-bold">
+            <i class="fa-solid fa-plus mr-1"></i> Add New Product
+        </a>
+    </div>
+</div>
+
+<div class="cv-card mb-4">
+    <!-- Filter & Search Controls -->
+    <div class="row align-items-center">
+        <div class="col-12 col-xl-8 mb-3 mb-xl-0">
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="small font-weight-bold text-muted mr-2">Subcategory:</span>
+                <a href="{% url 'dashboard_products' %}?category=all&stock={{ stock_filter }}&sale={{ sale_filter }}{% if search_query %}&q={{ search_query }}{% endif %}" 
+                   class="btn btn-sm {% if category_filter == 'all' %}btn-cv-primary{% else %}btn-cv-outline{% endif %} mr-1 mb-1">
+                    All ({{ total_count }})
+                </a>
+                {% for sub in subcategories %}
+                    <a href="{% url 'dashboard_products' %}?category={{ sub.name }}&stock={{ stock_filter }}&sale={{ sale_filter }}{% if search_query %}&q={{ search_query }}{% endif %}" 
+                       class="btn btn-sm {% if category_filter == sub.name %}btn-cv-primary{% else %}btn-cv-outline{% endif %} mr-1 mb-1">
+                        {{ sub.friendly_name|default:sub.name }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-4 text-xl-right">
+            <form action="{% url 'dashboard_products' %}" method="GET" class="d-flex">
+                <input type="hidden" name="category" value="{{ category_filter }}">
+                <input type="hidden" name="stock" value="{{ stock_filter }}">
+                <input type="hidden" name="sale" value="{{ sale_filter }}">
+                <input type="text" name="q" value="{{ search_query }}" class="form-control cv-input mr-2" placeholder="Search product name, SKU, brand...">
+                <button type="submit" class="btn btn-cv-outline">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Secondary Filter: Stock & Sale Toggles -->
+    <div class="d-flex flex-wrap align-items-center gap-2 border-top pt-3 mt-3" style="border-color: var(--cv-card-border) !important;">
+        <span class="small font-weight-bold text-muted mr-2">Stock Status:</span>
+        <a href="{% url 'dashboard_products' %}?category={{ category_filter }}&stock=all&sale={{ sale_filter }}{% if search_query %}&q={{ search_query }}{% endif %}" 
+           class="badge badge-{% if stock_filter == 'all' %}primary{% else %}dark border{% endif %} p-2 mr-2">
+            All Stock
+        </a>
+        <a href="{% url 'dashboard_products' %}?category={{ category_filter }}&stock=low&sale={{ sale_filter }}{% if search_query %}&q={{ search_query }}{% endif %}" 
+           class="badge badge-{% if stock_filter == 'low' %}danger{% else %}dark border{% endif %} p-2 mr-2">
+            Low Stock (&le;15) ({{ low_stock_count }})
+        </a>
+        <a href="{% url 'dashboard_products' %}?category={{ category_filter }}&stock=out&sale={{ sale_filter }}{% if search_query %}&q={{ search_query }}{% endif %}" 
+           class="badge badge-{% if stock_filter == 'out' %}warning text-dark{% else %}dark border{% endif %} p-2 mr-2">
+            Out of Stock ({{ out_of_stock_count }})
+        </a>
+
+        <span class="small font-weight-bold text-muted ml-auto mr-2">Special:</span>
+        <a href="{% url 'dashboard_products' %}?category={{ category_filter }}&stock={{ stock_filter }}&sale={% if sale_filter == 'sale' %}all{% else %}sale{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}" 
+           class="badge badge-{% if sale_filter == 'sale' %}warning text-dark{% else %}dark border{% endif %} p-2">
+            🏷️ On Sale / Clearance Only
+        </a>
+    </div>
+</div>
+
+<!-- Products Inventory Table -->
+<div class="cv-card p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="cv-table">
+            <thead>
+                <tr>
+                    <th>Product Details</th>
+                    <th>Category</th>
+                    <th>Stock Level</th>
+                    <th>Quick Adjust</th>
+                    <th>RRP / Price</th>
+                    <th>Sale Status</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prod in products %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                {% if prod.image %}
+                                    <img src="{{ prod.image.url }}" alt="{{ prod.name }}" class="prod-thumb">
+                                {% elif prod.image_url %}
+                                    <img src="{{ prod.image_url }}" alt="{{ prod.name }}" class="prod-thumb">
+                                {% else %}
+                                    <div class="prod-thumb d-flex align-items-center justify-content-center text-muted"><i class="fa-solid fa-image"></i></div>
+                                {% endif %}
+                                <div class="ml-2" style="max-width: 280px;">
+                                    <div class="d-flex align-items-center gap-1 mb-1">
+                                        <a href="{% url 'product_detail' prod.slug %}" target="_blank" class="font-weight-bold text-white text-decoration-none hover-underline text-truncate">
+                                            {{ prod.name }}
+                                        </a>
+                                        {% if prod.custom_label %}
+                                            <span class="badge badge-warning text-dark font-weight-bold ml-1" style="font-size: 0.65rem;">
+                                                {{ prod.custom_label }}
+                                            </span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="small text-muted">
+                                        <span class="text-secondary font-family-monospace mr-2">SKU: {{ prod.sku|default:"N/A" }}</span>
+                                        <span>Brand: <strong class="text-success">{{ prod.brand|default:"ThamesVape" }}</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="small badge badge-dark border text-light">{{ prod.category.friendly_name|default:"General" }} &rarr; {{ prod.sub_category.friendly_name|default:"" }}</span>
+                        </td>
+                        <td>
+                            {% if prod.stock_level <= 0 %}
+                                <span class="badge badge-danger font-weight-bold px-2 py-1">Out of Stock</span>
+                            {% elif prod.stock_level <= 15 %}
+                                <span class="badge badge-warning text-dark font-weight-bold px-2 py-1">Low: {{ prod.stock_level }} left</span>
+                            {% else %}
+                                <span class="badge badge-success font-weight-bold px-2 py-1">{{ prod.stock_level }} in stock</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-1">
+                                <form action="{% url 'dashboard_quick_stock' prod.id %}" method="POST" class="d-inline mr-1">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="decrease">
+                                    <input type="hidden" name="amount" value="5">
+                                    <input type="hidden" name="redirect_to" value="{{ request.get_full_path }}">
+                                    <button type="submit" class="btn btn-dark btn-sm py-0 px-2" title="Decrease by 5">-5</button>
+                                </form>
+                                <form action="{% url 'dashboard_quick_stock' prod.id %}" method="POST" class="d-inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="increase">
+                                    <input type="hidden" name="amount" value="10">
+                                    <input type="hidden" name="redirect_to" value="{{ request.get_full_path }}">
+                                    <button type="submit" class="btn btn-cv-outline btn-sm py-0 px-2 text-success font-weight-bold" title="Add 10 units">+10</button>
+                                </form>
+                            </div>
+                        </td>
+                        <td>
+                            {% if prod.has_sale %}
+                                <div><s class="text-muted small">€{{ prod.rrp|floatformat:2 }}</s></div>
+                                <span class="font-weight-bold text-warning">€{{ prod.price|floatformat:2 }}</span>
+                            {% else %}
+                                <span class="font-weight-bold text-white">€{{ prod.price|floatformat:2 }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form action="{% url 'dashboard_toggle_sale' prod.id %}" method="POST" class="d-inline">
+                                {% csrf_token %}
+                                <input type="hidden" name="redirect_to" value="{{ request.get_full_path }}">
+                                <button type="submit" class="btn btn-sm {% if prod.has_sale %}btn-warning text-dark{% else %}btn-dark border{% endif %} font-weight-bold py-1 px-2">
+                                    {% if prod.has_sale %}● On Sale{% else %}Regular{% endif %}
+                                </button>
+                            </form>
+                        </td>
+                        <td class="text-right">
+                            <div class="btn-group">
+                                <a href="{% url 'dashboard_product_edit' prod.id %}" class="btn btn-cv-outline btn-sm py-1 px-2" title="Edit Product">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                <a href="{% url 'product_detail' prod.slug %}" target="_blank" class="btn btn-cv-outline btn-sm py-1 px-2" title="View in Store">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a href="{% url 'dashboard_product_delete' prod.id %}" class="btn btn-cv-outline btn-sm py-1 px-2 text-danger" title="Delete Product">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="fa-solid fa-box-open fa-2x mb-3 d-block text-secondary"></i>
+                            No products found matching your current filters.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if products.has_other_pages %}
+        <div class="p-3 border-top d-flex justify-content-between align-items-center" style="border-color: var(--cv-card-border) !important;">
+            <span class="small text-muted">Showing page {{ products.number }} of {{ products.paginator.num_pages }} ({{ total_count }} total)</span>
+            <ul class="pagination pagination-sm m-0">
+                {% if products.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link bg-dark text-white border-secondary" href="?page={{ products.previous_page_number }}&category={{ category_filter }}&stock={{ stock_filter }}&sale={{ sale_filter }}{% if search_query %}&q={{ search_query }}{% endif %}">&laquo;</a>
+                    </li>
+                {% endif %}
+                <li class="page-item active">
+                    <span class="page-link bg-success text-white border-success">{{ products.number }}</span>
+                </li>
+                {% if products.has_next %}
+                    <li class="page-item">
+                        <a class="page-link bg-dark text-white border-secondary" href="?page={{ products.next_page_number }}&category={{ category_filter }}&stock={{ stock_filter }}&sale={{ sale_filter }}{% if search_query %}&q={{ search_query }}{% endif %}">&raquo;</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

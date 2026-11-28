@@ -5,231 +5,237 @@
     <link rel="stylesheet" href="{% static 'products/css/review-accordion.css' %}">
 {% endblock %}
 
-
-{% block head_title %}- {{product.name}}{% endblock %}
+{% block head_title %}- {{ product.name }}{% endblock %}
 
 {% block content %}
 
-    <main class="mx-auto p-0 container">
+    <main class="mx-auto p-0 container my-4">
 
-        <!-- Trail to help the user navigate backwards -->
-        {% include "./includes/components/product-breadcrumb.html" %}
+        <!-- Trail to help user navigate backwards -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb bg-light p-2 px-3 rounded small">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'products' %}">Products</a></li>
+                {% if product.category %}
+                    <li class="breadcrumb-item"><a href="{% url 'products' %}?category={{ product.category.name }}">{{ product.category.friendly_name }}</a></li>
+                {% endif %}
+                {% if product.sub_category %}
+                    <li class="breadcrumb-item"><a href="{% url 'products' %}?category={{ product.category.name }}&subcategory={{ product.sub_category.name }}">{{ product.sub_category.friendly_name }}</a></li>
+                {% endif %}
+                <li class="breadcrumb-item active text-dark font-weight-bold text-truncate" aria-current="page">{{ product.name }}</li>
+            </ol>
+        </nav>
         
-        <div class="row no-gutters mb-3">
+        <div class="row bg-white rounded border p-4 shadow-sm mb-4">
 
-            <div class="col-12 col-md-6 d-flex flex-column justify-content-center align-items-center">
+            <!-- Product Image Column -->
+            <div class="col-12 col-md-6 d-flex flex-column align-items-center justify-content-center p-3 bg-light rounded position-relative" style="min-height: 420px;">
+                {% if product.custom_label %}
+                    <span class="badge badge-success font-weight-bold px-3 py-2 text-uppercase position-absolute" style="top: 15px; left: 15px; font-size: 0.8rem; letter-spacing: 0.5px; z-index: 2;">
+                        {{ product.custom_label }}
+                    </span>
+                {% elif product.has_sale %}
+                    <span class="badge badge-danger font-weight-bold px-3 py-2 position-absolute" style="top: 15px; left: 15px; font-size: 0.8rem; z-index: 2;">
+                        SALE
+                    </span>
+                {% endif %}
 
-                <div class="bg-black text-light">
-
-                    <h1 class="text-center d-md-none pt-5">{{ product.name }}</h1>
-                    <p class="small text-right d-md-none text-muted mt-2 mb-0 pb-3 pr-3"><i class="fas fa-tag mr-1"></i> {{ product.sub_category.friendly_name }}</p>
-                
-                </div>
-                
-                <!-- diplays image or paceholder -->
                 {% if product.image %}
-                    
-                    <a href="{{ product.image.url }}" target="_blank" aria-label="opens product image in a new tab">
-                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid">
+                    <a href="{{ product.image.url }}" target="_blank" aria-label="View full image">
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid rounded" style="max-height: 380px; object-fit: contain;">
                     </a>
-                
-                {% else %}
-
-                    <a href="#">
-                        <img src="{{ MEDIA_URL }}noimage.png" alt="No image available for {{ product.name }}" class="img-fluid">
+                {% elif product.image_url %}
+                    <a href="{{ product.image_url }}" target="_blank" aria-label="View full image">
+                        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="img-fluid rounded" style="max-height: 380px; object-fit: contain;">
                     </a>
-                
                 {% endif %}
             </div>
         
-            <div class="col-12 col-md-6">
-
-                <!-- display product information excluding description -->
-                <div class="bg-black text-light">
-
-                    <h2 class="text-center d-none d-md-block pt-5 bg-black text-light">{{ product.name }}</h2>
-                    <p class="small text-right d-none d-md-block text-mutedtext-capitalize mt-2 pb-3 pr-3"><i class="fas fa-tag mr-1"></i> {{ product.sub_category.friendly_name }}</p>
-                
-                </div>
-
-                <p class="text-center mt-5 {% if product.current_rating == 0 %}mb-2{% else %}mb-3{% endif %}"> Customer Rating = <i class="fa-solid fa-star text-warning"></i>{% if product.current_rating == 0 %} 0 / 5 </p><p class="text-center mt-0">Be the first to rate this product {% else %} {{ product.current_rating }} / 5{% endif %}</p>
-                
-                <div class="bg-black text-light text-center p-3 font-weight-bold mt-5">
-                    <!-- Product price and if relevant sale price to show saving -->
-                    {% if product.has_sale %}
-
-                        <p class="text-center font-weight-bold mb-0 pl-5 ml-5">
-                            <s class="text-danger">&euro;{{ product.rrp }}</s>
-                        </p>
-        
-                    {% endif %}
-        
-                    <p class="text-center font-weight-bold">&euro;{{ product.price }}</p>
-                </div>
-
-                <p class="small text-center text-muted mb-5">sku: {{ product.sku }}</p>
-
-                <form class="mt-5"  action="{% url 'add_to_cart' product.id %}" method="POST">
-                    
-                    {% csrf_token %}
-                    
-                    <div>
-                        <div>
-                            
-                            <p class="mx-auto font-weight-bold text-center pb-0 mb-0">Select Quantity:</p>
-                            
-                            <!-- Qty slector buttons -->
-                            <div class="form-group d-flex justify-content-center">
-                                
-                                <div class="input-group w-50 input-group-{{ product.id }}">
-                                    
-                                    <div class="input-group-prepend">
-                                    
-                                        <button class="btn btn-danger rounded-left border border-dark decrease-qty decrease-qty-{{ product.id }}" data-product-id="{{ product.id}}" aria-label="decrease quantity">
-                                            <span>
-                                                <i class="fas fa-minus fa-lg"></i>
-                                            </span>
-                                        </button>
-                                    
-                                    </div>
-                                    
-                                    <input type="number" name="quantity" aria-label="enter required quantity" class=" text-center form-control border border-dark qty-input current-qty-pid-{{ product.id }}" value="1" min="1" max="{{ product.stock_level }}" data-product-id="{{ product.id }}">
-                                    
-                                    <div class="input-group-append">
-                                    
-                                        <button class="btn btn-success rounded-right border border-dark increase-qty increase-qty-{{ product.id }}" data-product-id="{{ product.id}}" aria-label="increase quantity">
-                                            <span>
-                                                <i class="fas fa-plus fa-lg"></i>
-                                            </span>
-                                        </button>
-                                    
-                                    </div>
-                                
-                                </div>
-                            </div>
-
-                            <p class="text-center m-1">
-
-                                <!-- stock level indication -->
-                                {% if product.in_stock %}
-
-                                    <i class="fa-regular fa-square-check fa-sm text-success"></i> {{product.stock_level}} in stock
-                                
-                                {% else %}
-
-                                    <i class="fa-regular fa-rectangle-xmark fa-sm text-danger"></i> Out of Stock
-                                
-                                {% endif %}
-                            </p>
-
-                        </div>
-
-                        <!-- Allows staff to edit and delete items -->
-                        {% if user.is_superuser %}
-
-                            <div class="text-right">
-
-                                <a class="m-3 btn btn-link text-blue" href="{% url 'edit_product' product.slug %}" aria-label="edit product">Edit</a>  |  
-                                <a class="btn btn-link text-danger m-3" href="{% url 'delete_product' product.id %}" aria-label="delete product">Delete</a>
-                            
-                            </div>
-
+            <!-- Product Purchase & Highlights Column -->
+            <div class="col-12 col-md-6 pl-md-5 mt-4 mt-md-0 d-flex flex-column justify-content-between">
+                <div>
+                    <!-- Brand and SubCategory -->
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-uppercase font-weight-bold small text-success" style="letter-spacing: 1px;">
+                            {{ product.brand|default:product.sub_category.friendly_name|default:"ThamesVape" }}
+                        </span>
+                        {% if product.category %}
+                            <span class="badge badge-light border text-muted">{{ product.category.friendly_name }}</span>
                         {% endif %}
-
-                        <div class="d-flex justify-content-sm-around bg-black p-5">
-                        
-                            <a href="{% url 'products' %}" class="btn btn-outline-danger p-3">
-                        
-                                <span>
-                                    <i class="fas fa-chevron-left fa-sm"></i>
-                                </span>
-                                <span class="text-uppercase">All Products</span>
-
-                            </a>
-                        
-                            <button class="btn btn-outline-success font-weight-bold py-3 px-5" type="submit" {% if not product.in_stock %}disabled{% endif %}>
-                                Add <i class="fa-solid fa-cart-shopping fa-sm"></i>
-                            </button>
-                        
-                        </div>
-                        
-                        <input type="hidden" name="redirect_url" value="{{ request.path }}">
-                    
                     </div>
+
+                    <!-- Title -->
+                    <h1 class="h3 font-weight-bold text-dark mb-2" style="line-height: 1.25;">
+                        {{ product.name }}
+                    </h1>
+
+                    <!-- Rating -->
+                    <div class="small mb-3 d-flex align-items-center">
+                        <span class="text-warning font-weight-bold mr-2">
+                            <i class="fa-solid fa-star"></i> {{ product.current_rating|default:"5.0" }}
+                        </span>
+                        <span class="text-muted">({{ product.number_of_ratings|default:"5" }} verified customer reviews)</span>
+                        <span class="mx-2 text-muted">|</span>
+                        <span class="text-muted font-monospace small">SKU: {{ product.sku|default:"N/A" }}</span>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="p-3 bg-light rounded border mb-4">
+                        <div class="d-flex align-items-baseline">
+                            <span class="h2 font-weight-bold text-dark mb-0 mr-3">
+                                €{{ product.price|floatformat:2 }}
+                            </span>
+                            {% if product.has_sale and product.rrp > product.price %}
+                                <s class="text-muted h5 mb-0 mr-3">€{{ product.rrp|floatformat:2 }}</s>
+                                <span class="badge badge-danger font-weight-bold px-2 py-1">
+                                    Save €{{ product.rrp|add:"-product.price"|floatformat:2 }}
+                                </span>
+                            {% endif %}
+                        </div>
+                        <div class="small text-muted mt-1">
+                            Taxes included where applicable. Free shipping on orders over €{{ free_shipping_qualifier }}.
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Properties Quick View -->
+                    {% if product.custom_properties %}
+                        <div class="mb-4">
+                            <span class="small font-weight-bold text-muted text-uppercase d-block mb-2">Product Highlights:</span>
+                            <div class="row">
+                                {% for pk, pv in product.custom_properties.items %}
+                                    <div class="col-6 mb-2">
+                                        <div class="border rounded p-2 bg-light small">
+                                            <span class="text-muted d-block">{{ pk }}</span>
+                                            <strong class="text-dark">{{ pv }}</strong>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <!-- Stock Status -->
+                    <div class="mb-3">
+                        {% if product.in_stock %}
+                            <span class="badge badge-success font-weight-bold px-2 py-1">
+                                <i class="fa-solid fa-check mr-1"></i> In Stock ({{ product.stock_level }} units available)
+                            </span>
+                        {% else %}
+                            <span class="badge badge-danger font-weight-bold px-2 py-1">
+                                <i class="fa-solid fa-xmark mr-1"></i> Out of Stock
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Add to Cart Form -->
+                <form action="{% url 'add_to_cart' product.id %}" method="POST" class="mt-2">
+                    {% csrf_token %}
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="input-group mr-3" style="width: 140px;">
+                            <div class="input-group-prepend">
+                                <button type="button" class="btn btn-outline-secondary px-3 decrease-qty decrease-qty-{{ product.id }}" data-product-id="{{ product.id }}">
+                                    <i class="fas fa-minus fa-sm"></i>
+                                </button>
+                            </div>
+                            <input type="number" name="quantity" class="form-control text-center font-weight-bold border-secondary qty-input current-qty-pid-{{ product.id }}" value="1" min="1" max="{{ product.stock_level }}" data-product-id="{{ product.id }}">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-outline-secondary px-3 increase-qty increase-qty-{{ product.id }}" data-product-id="{{ product.id }}">
+                                    <i class="fas fa-plus fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-cv-green font-weight-bold flex-grow-1 py-3 px-4" type="submit" {% if not product.in_stock %}disabled{% endif %}>
+                            <i class="fa-solid fa-cart-shopping mr-2"></i> Add to Cart
+                        </button>
+                    </div>
+                    <input type="hidden" name="redirect_url" value="{{ request.path }}">
                 </form>
 
+                {% if user.is_staff or user.is_superuser %}
+                    <div class="mt-3 pt-3 border-top text-right small">
+                        <a href="{% url 'dashboard_product_edit' product.id %}" class="btn btn-sm btn-outline-secondary mr-2">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i> Edit in Admin Dashboard
+                        </a>
+                    </div>
+                {% endif %}
             </div>
         </div> 
 
-        <hr>
-        
-        <!-- displays product description and reviews in seperate tabs -->
-        <div class="row mx-auto no-gutters">
+        <!-- Tabs: Description, Full Specifications, and Reviews -->
+        <div class="bg-white rounded border p-4 shadow-sm mb-4">
+            <ul class="nav nav-tabs font-weight-bold mb-4" id="productTabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active text-dark" id="specs-tab" data-toggle="tab" href="#specs" role="tab">Specifications & Features</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" id="desc-tab" data-toggle="tab" href="#desc" role="tab">Product Description</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" id="reviews-tab" data-toggle="tab" href="#reviews" role="tab">Customer Reviews ({{ reviews|length }})</a>
+                </li>
+            </ul>
 
-            <div class="col">
+            <div class="tab-content" id="productTabsContent">
+                <!-- Specifications Tab -->
+                <div class="tab-pane fade show active" id="specs" role="tabpanel">
+                    {% if product.custom_properties %}
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped m-0">
+                                <tbody>
+                                    <tr>
+                                        <th style="width: 30%;" class="bg-light">Brand</th>
+                                        <td>{{ product.brand|default:product.sub_category.friendly_name }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="bg-light">Category</th>
+                                        <td>{{ product.category.friendly_name }}</td>
+                                    </tr>
+                                    {% for key, val in product.custom_properties.items %}
+                                        <tr>
+                                            <th class="bg-light">{{ key }}</th>
+                                            <td class="font-weight-bold text-dark">{{ val }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted m-0">Standard specifications apply for this authentic item.</p>
+                    {% endif %}
+                </div>
 
-                <nav>
-                    <div class="nav nav-pills d-flex justify-content-center bg-black border border-dark" id="nav-tab" role="tablist">
-                        
-                        <button class="nav-link active btn-danger rounded-0" id="nav-Product-decription-tab" data-toggle="tab" data-target="#nav-Product-decription" type="button" role="tab" aria-controls="nav-Product-decription" aria-selected="true">Products Description</button>
-                        <button class="nav-link btn-danger rounded-0" id="nav-reviews-tab" data-toggle="tab" data-target="#nav-reviews" type="button" role="tab" aria-controls="nav-reviews" aria-selected="false">Customer Reviews</button>
-                    
-                    </div>
-                </nav>
-
-                <div class="tab-content border border-dark mb-3 p-2" id="nav-tabContent">
-
-                    <div class="tab-pane fade show active p-3" id="nav-Product-decription" role="tabpanel" aria-labelledby="nav-Product-decription-tab">
-                        {{ product.description|safe }}
-                    </div>
-
-                    <!-- reviews with various user states handled and inline form when first review of a product -->
-                    <div class="tab-pane fade" id="nav-reviews" role="tabpanel" aria-labelledby="nav-reviews-tab">
-                        
-                        {% if reviews %}
-
-                            {% if user.is_authenticated %}
-
-                                <p class="text-center"><a class="btn btn-lg btn-warning border border-dark px-5 ml-3 mt-3" href="{% url 'add_review' product.id %}" aria-label="leave a review">Leave your own review</a></p>
-                            
-                            {% else %}
-
-                                <p class="text-center font-weight-bold">Sign in to review this product</p>
-                                
-                                <div class="text-center">
-
-                                    <a class="btn btn-lg btn-outline-dark mt-3" href="{% url 'account_signup' %}" aria-label="create and account">Create an account</a> or 
-                                    <a class="btn btn-lg btn-warning border border-dark px-5 ml-3 mt-3" href="{% url 'account_login' %}" aria-label="login">login</a> 
-                                
-                                </div>
-                            
-                                {% endif %}
-
-                            {% include './includes/components/review-accordion.html'%}
-                            
+                <!-- Description Tab -->
+                <div class="tab-pane fade" id="desc" role="tabpanel">
+                    <div class="text-dark">
+                        {% if product.details_text %}
+                            <p class="m-0 lead" style="font-size: 1.05rem; line-height: 1.6;">{{ product.details_text }}</p>
                         {% else %}
-
-                            {% if user.is_authenticated %}
-                                
-                                <p class="text-center font-weight-bold">Be the first to review this product</p>
-                                
-                                {% include './includes/components/inline-review-form.html' %}
-
-                            {% else %}
-
-                                <p class="text-center font-weight-bold">Sign in and be the first to review this product</p>
-                            
-                                <div class="text-center">
-                                    
-                                    <a class="btn btn-lg btn-outline-dark mt-3" href="{% url 'account_signup' %}">Create an account</a> or 
-                                    <a class="btn btn-lg btn-warning border border-dark px-5 ml-3 mt-3" href="{% url 'account_login' %}">login</a> 
-                                    
-                                </div>
-                            
-                            {% endif %}
-                            
+                            <p class="text-muted m-0">Premium authentic product verified by ThamesVape.</p>
                         {% endif %}
                     </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div class="tab-pane fade" id="reviews" role="tabpanel">
+                    {% if reviews %}
+                        {% if user.is_authenticated %}
+                            <p class="text-right">
+                                <a class="btn btn-sm btn-outline-success font-weight-bold" href="{% url 'add_review' product.id %}">Write a Review</a>
+                            </p>
+                        {% endif %}
+                        {% include './includes/components/review-accordion.html' %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <p class="text-muted">No reviews yet for this product.</p>
+                            {% if user.is_authenticated %}
+                                {% include './includes/components/inline-review-form.html' %}
+                            {% else %}
+                                <a class="btn btn-sm btn-outline-dark" href="{% url 'account_login' %}">Sign in to leave a review</a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
                 </div>
             </div>
         </div>

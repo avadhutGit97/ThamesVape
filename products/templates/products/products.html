@@ -9,83 +9,631 @@
 
 {% block content %}
 
-    <main class="container no-gutters my-4 mx-auto p-0 px-md-5">
+    <main class="container my-4 mx-auto p-0 px-md-3">
 
-        <div class="row no-gutters">
-
-            <div class="col-12">
-                <h1 class="text-center text-uppercase">Shop Our {% if clearance %} Special Offers{% else %} Products{% endif %}</h1>
-            </div>
-
-        </div>
-
-        <div class="row no-gutters px-2">
-            
-            <div class="col-12 col-md-6 my-auto order-md-last d-flex justify-content-center justify-content-md-end">
-                
-                {% include "./includes/components/odering-selector-menu.html" %}
-            
-            </div>
-            
-            <div class="col-12 col-md-6 order-md-first">
-                
-                <p class="text-muted mt-3 text-center text-md-left">
-                    
-                    {% if search_query or current_categories or current_ordering or current_subcategories == 'None_None' %}
-                        
-                        <span class="small"><a href="{% url 'products' %}">All Products</a> | </span>
-                    
+        <!-- Page Header -->
+        <div class="row align-items-center mb-3">
+            <div class="col-12 text-center text-md-left">
+                <h1 class="h3 font-weight-bold text-uppercase text-dark m-0">
+                    {% if active_tab == 'clearance' or clearance %}
+                        <span class="text-danger">⚡ Clearance Deals</span>
+                    {% elif active_tab == 'hot_deals' or current_label == 'HOT' %}
+                        <span class="text-warning">🔥 Hot Deals</span>
+                    {% elif current_brand %}
+                        {{ current_brand }} Collection
+                    {% elif active_tab == 'disposables' %}
+                        Disposables
+                    {% elif current_categories %}
+                        {{ current_categories.0|title }}
+                    {% else %}
+                        Disposables
                     {% endif %}
-                    
-                    Showing {{ products|length }} Product{%if products|length > 1 %}s{%endif%}{% if search_query %} related to <strong>"{{ search_query }}"</strong>{% endif %}
-                
-                </p>
+                </h1>
+                <p class="text-muted small m-0 mt-1">100% Authentic Canadian Vaping Supplies</p>
+            </div>
+        </div>
+
+        <!-- Category Step-by-Step Flow: Brand -> Puff Count -> Flavours -> Product Details -->
+        {% if disp_flow %}
+        <div class="mb-5" id="disposables-flow-container">
+            
+            <!-- Step Navigation / Breadcrumb -->
+            <div class="bg-white p-3 rounded-lg border shadow-sm mb-4">
+                <div class="d-flex flex-wrap align-items-center justify-content-between">
+                    <ol class="breadcrumb bg-transparent p-0 m-0 d-flex align-items-center flex-wrap" style="font-size: 0.9rem;">
+                        <li class="breadcrumb-item font-weight-bold" id="flow-crumb-1">
+                            <a href="javascript:void(0)" onclick="goToFlowStep(1)" class="text-success text-decoration-none">
+                                <i class="fa-solid fa-1 mr-1"></i> Brand
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item font-weight-bold text-muted" id="flow-crumb-2">
+                            <span id="flow-crumb-2-text"><i class="fa-solid fa-2 mr-1"></i> Puff Count</span>
+                        </li>
+                        <li class="breadcrumb-item font-weight-bold text-muted" id="flow-crumb-3">
+                            <span id="flow-crumb-3-text"><i class="fa-solid fa-3 mr-1"></i> Flavours</span>
+                        </li>
+                        <li class="breadcrumb-item font-weight-bold text-muted" id="flow-crumb-4">
+                            <span id="flow-crumb-4-text"><i class="fa-solid fa-4 mr-1"></i> Product Details</span>
+                        </li>
+                    </ol>
+                    <div id="flow-reset-btn-container" class="d-none">
+                        <button type="button" class="btn btn-xs btn-outline-secondary font-weight-bold rounded-pill px-3 py-1" onclick="goToFlowStep(1)">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Start Over
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 1: BRAND SELECTION -->
+            <div id="disp-step-1" class="flow-step-panel">
+                <div class="mb-4 text-center text-md-left">
+                    <h2 class="h4 font-weight-bold text-dark mb-1">
+                        <i class="fa-solid fa-tags text-success mr-2"></i> 1. Select a Brand
+                    </h2>
+                    <p class="text-muted small m-0">Click any brand below to view available puff sizes and authentic flavours</p>
+                </div>
+
+                <div class="row">
+                    {% for brand in disp_flow %}
+                        <div class="col-12 col-sm-6 col-md-4 mb-4">
+                            <div class="card h-100 border rounded-lg shadow-sm p-3 brand-select-card" 
+                                 onclick="selectFlowBrand('{{ brand.slug }}')"
+                                 style="cursor: pointer; border-radius: 20px; transition: all 0.25s ease; background: #ffffff;"
+                                 onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 24px rgba(0,0,0,0.08)';"
+                                 onmouseout="this.style.transform='none'; this.style.boxShadow='none';">
+                                
+                                <!-- Brand Image Box -->
+                                <div class="rounded p-3 mb-3 d-flex align-items-center justify-content-center" 
+                                     style="height: 190px; background: #f8fafc; border-radius: 16px;">
+                                    {% if brand.image %}
+                                        <img src="{{ brand.image }}" alt="{{ brand.name }}" class="img-fluid" style="max-height: 160px; object-fit: contain;">
+                                    {% else %}
+                                        <div class="text-center">
+                                            <i class="fa-solid fa-layer-group text-muted fa-3x mb-2" style="opacity: 0.35;"></i>
+                                            <div class="small text-muted font-weight-bold" style="font-size: 0.75rem;">No Image Uploaded</div>
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Brand Name & Info Below Image -->
+                                <div class="text-center mt-auto">
+                                    <h3 class="h5 font-weight-bold text-dark mb-1">{{ brand.name }}</h3>
+                                    <p class="text-muted small mb-3">
+                                        <span class="badge badge-light border text-muted font-weight-bold mr-1">{{ brand.puffs_list|length }} Puff Sizes</span>
+                                        <span class="badge badge-light border text-muted font-weight-bold">{{ brand.total_flavours }} Flavours</span>
+                                    </p>
+                                    <button type="button" class="btn btn-sm btn-block btn-success font-weight-bold rounded-pill py-2 shadow-sm">
+                                        Select {{ brand.name }} &rarr;
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- STEP 2: PUFF COUNT SELECTION -->
+            <div id="disp-step-2" class="flow-step-panel d-none">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                    <div>
+                        <span class="badge badge-success px-3 py-1 font-weight-bold text-uppercase mb-2" id="step2-brand-badge">Brand</span>
+                        <h2 class="h4 font-weight-bold text-dark m-0">
+                            <i class="fa-solid fa-wind text-primary mr-2"></i> 2. Select Puff Count
+                        </h2>
+                        <p class="text-muted small m-0 mt-1">Available puff sizes for <strong class="text-dark" id="step2-brand-title"></strong></p>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-secondary font-weight-bold rounded-pill px-3 py-2 mt-2 mt-md-0" onclick="goToFlowStep(1)">
+                        &larr; Change Brand
+                    </button>
+                </div>
+
+                <div class="row" id="step2-puffs-container">
+                    <!-- Injected dynamically via JS based on selected brand -->
+                </div>
+            </div>
+
+            <!-- STEP 3: FLAVOUR SELECTION -->
+            <div id="disp-step-3" class="flow-step-panel d-none">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                    <div>
+                        <div class="d-flex align-items-center flex-wrap mb-1">
+                            <span class="badge badge-primary px-3 py-1 font-weight-bold text-uppercase mr-2" id="step3-breadcrumb-badge">Brand • Puffs</span>
+                            <span class="badge badge-success px-3 py-1 font-weight-bold" id="step3-price-badge" style="font-size: 0.85rem;">€0.00</span>
+                        </div>
+                        <h2 class="h4 font-weight-bold text-dark m-0">
+                            <i class="fa-solid fa-bottle-droplet text-success mr-2"></i> 3. Select Available Flavour
+                        </h2>
+                        <p class="text-muted small m-0 mt-1">All flavours listed in strict alphabetical order (A&ndash;Z)</p>
+                    </div>
+                    <div class="mt-2 mt-md-0">
+                        <button type="button" class="btn btn-sm btn-outline-secondary font-weight-bold rounded-pill px-3 py-2 mr-1" onclick="goToFlowStep(2)">
+                            &larr; Change Puffs
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary font-weight-bold rounded-pill px-3 py-2" onclick="goToFlowStep(1)">
+                            Change Brand
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Ice / Non-Ice Radio Filter -->
+                <div class="bg-white border rounded-lg p-3 mb-4 shadow-sm" style="border-radius: 16px;">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between">
+                        <span class="small font-weight-bold text-dark mr-3 mb-2 mb-sm-0">
+                            <i class="fa-solid fa-filter text-success mr-1"></i> Filter Flavours:
+                        </span>
+                        <div class="btn-group btn-group-toggle d-flex flex-wrap" data-toggle="buttons" id="flavour-type-radio-group">
+                            <label class="btn btn-sm btn-outline-success font-weight-bold px-3 py-2 active rounded-pill mr-2 mb-1" id="label-filter-all" style="cursor: pointer;">
+                                <input type="radio" name="flavourFilter" value="all" autocomplete="off" checked onchange="handleFlavourFilterChange('all')">
+                                <i class="fa-solid fa-border-all mr-1"></i> All Flavours (<span id="count-filter-all">0</span>)
+                            </label>
+                            <label class="btn btn-sm btn-outline-info font-weight-bold px-3 py-2 rounded-pill mr-2 mb-1" id="label-filter-ice" style="cursor: pointer;">
+                                <input type="radio" name="flavourFilter" value="ice" autocomplete="off" onchange="handleFlavourFilterChange('ice')">
+                                <i class="fa-solid fa-snowflake mr-1"></i> Ice (<span id="count-filter-ice">0</span>)
+                            </label>
+                            <label class="btn btn-sm btn-outline-secondary font-weight-bold px-3 py-2 rounded-pill mb-1" id="label-filter-non-ice" style="cursor: pointer;">
+                                <input type="radio" name="flavourFilter" value="non-ice" autocomplete="off" onchange="handleFlavourFilterChange('non-ice')">
+                                <i class="fa-solid fa-sun mr-1 text-warning"></i> Non-Ice (<span id="count-filter-non-ice">0</span>)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" id="step3-flavours-container">
+                    <!-- Injected dynamically via JS based on selected brand + puff count + ice filter -->
+                </div>
+            </div>
+
+            <!-- STEP 4: PRODUCT DETAILS & ADD TO CART -->
+            <div id="disp-step-4" class="flow-step-panel d-none">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                    <button type="button" class="btn btn-sm btn-outline-secondary font-weight-bold rounded-pill px-3 py-2" onclick="goToFlowStep(3)">
+                        &larr; Back to Available Flavours
+                    </button>
+                    <span class="badge badge-success px-3 py-1 font-weight-bold" id="step4-status-badge">Step 4 of 4: Product Details</span>
+                </div>
+
+                <!-- Product Detail Frame (Exact Image 2 Polished Design) -->
+                <div class="card border-0 shadow-sm position-relative overflow-hidden" 
+                     style="border-radius: 26px; border: 1px solid #e2e8f0 !important; background: #ffffff;">
+                    <div class="card-body p-0">
+                        <div class="row no-gutters">
+                            
+                            <!-- Left: Warm Gradient Container with Product Image -->
+                            <div class="col-12 col-md-5 p-3 p-md-4 d-flex align-items-stretch">
+                                <div class="w-100 rounded p-4 d-flex align-items-center justify-content-center position-relative overflow-hidden shadow-sm"
+                                     style="background: linear-gradient(145deg, #fb923c 0%, #ea580c 55%, #c2410c 100%); border-radius: 20px; min-height: 400px;">
+                                    <div style="position: absolute; width: 230px; height: 230px; background: rgba(255,255,255,0.22); border-radius: 50%; filter: blur(35px);"></div>
+                                    <img id="detail-product-img" src="" alt="Product Image" class="img-fluid position-relative" 
+                                         style="max-height: 310px; max-width: 90%; object-fit: contain; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.3)); z-index: 2;">
+                                    <div id="detail-product-no-img" class="text-center position-relative text-white" style="display: none; z-index: 2;">
+                                        <i class="fa-solid fa-bottle-droplet fa-4x mb-2" style="opacity: 0.85;"></i>
+                                        <div class="font-weight-bold" style="font-size: 1rem; opacity: 0.9;">No Image Uploaded</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Product Information & Add to Cart -->
+                            <div class="col-12 col-md-7 p-4 pr-md-5 d-flex flex-column justify-content-between">
+                                <div>
+                                    <!-- Badges -->
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="badge px-3 py-1 mr-2 font-weight-bold" style="background-color: #ffedd5; color: #c2410c; border-radius: 20px; font-size: 0.75rem; letter-spacing: 0.5px;" id="detail-category-badge">
+                                            {{ target_category_slug|title }}
+                                        </span>
+                                        <span class="badge px-3 py-1 mr-2 font-weight-bold" style="background-color: #fed7aa; color: #9a3412; border-radius: 20px; font-size: 0.75rem; letter-spacing: 0.5px;">
+                                            TOP PICK
+                                        </span>
+                                        <span class="badge badge-light border text-muted font-weight-bold px-2 py-1" id="detail-brand-badge"></span>
+                                    </div>
+
+                                    <!-- Brand & Flavour Title -->
+                                    <h1 class="h2 font-weight-bold text-dark mb-1" id="detail-product-title" style="font-family: 'Segoe UI', Georgia, serif; letter-spacing: -0.3px;"></h1>
+
+                                    <!-- Puff Count & Specs Subtitle -->
+                                    <p class="text-muted small mb-3" id="detail-product-specs" style="font-size: 0.95rem;"></p>
+
+                                    <!-- Price -->
+                                    <div class="mb-3">
+                                        <span class="font-weight-bold" style="font-size: 2rem; color: #c2410c;" id="detail-product-price"></span>
+                                    </div>
+
+                                    <!-- Stock Availability -->
+                                    <div class="mb-4" id="detail-stock-container"></div>
+                                </div>
+
+                                <!-- Add to Cart Form with Quantity Selector -->
+                                <div>
+                                    <form method="POST" action="" id="detail-add-to-cart-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="redirect_url" value="{{ request.get_full_path }}">
+                                        
+                                        <div class="d-flex align-items-center mb-3">
+                                            <label class="small font-weight-bold text-muted mr-3 mb-0 text-uppercase">Quantity:</label>
+                                            <div class="input-group" style="width: 140px;">
+                                                <div class="input-group-prepend">
+                                                    <button type="button" class="btn btn-outline-secondary font-weight-bold" onclick="adjustDetailQty(-1)" style="border-radius: 10px 0 0 10px;">-</button>
+                                                </div>
+                                                <input type="number" name="quantity" id="detail-qty-input" class="form-control text-center font-weight-bold" value="1" min="1" max="99">
+                                                <div class="input-group-append">
+                                                    <button type="button" class="btn btn-outline-secondary font-weight-bold" onclick="adjustDetailQty(1)" style="border-radius: 0 10px 10px 0;">+</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-block font-weight-bold text-white py-3 shadow-sm" 
+                                                style="background: linear-gradient(135deg, #ea580c, #c2410c); border-radius: 14px; font-size: 1.15rem; border: none; letter-spacing: 0.3px; transition: transform 0.15s ease;"
+                                                onmouseover="this.style.transform='scale(1.01)';"
+                                                onmouseout="this.style.transform='none';">
+                                            <i class="fa-solid fa-cart-shopping mr-2"></i> Add to Cart
+                                        </button>
+                                    </form>
+
+                                    <p class="text-center text-muted small mt-2 mb-0" style="font-size: 0.8rem;">
+                                        <i class="fa-solid fa-location-dot text-danger mr-1"></i> In stock at Thames Vape, London ON &bull; Free in-store pickup
+                                    </p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
         </div>
-
-        <!-- To reduce white space when no procuts in filters -->
-        {% if products|length == 0 %}
-        
-            <div class="row no-gutters card-deck mx-auto my-5">
-                
-                <div class="col text-center">
-
-                    <h3 class="text-uppercase my-3">no products available</h3>
-                    <p class="px-3">Our sincere apologies but it appears there are no products currently meeting you needs in the area.</p>
-                    <p class="px-3">That said we are continously updating our catolouge, if you have a special request please reach out to us via the <a href="{% url 'contact_us' %}">contact form</a> and we will do out best to assist you.</p>
-                
-                </div> 
-                
-            </div>
-        
         {% else %}
 
-            <!--  render all relevant products -->
-            <div class="row no-gutters card-deck mx-auto">
-                
+        <!-- Sort and count bar -->
+        <div class="row align-items-center mb-4">
+            <div class="col-12 col-md-6 order-md-first">
+                <p class="text-muted small m-0 text-center text-md-left">
+                    {% if search_query %}
+                        Results for <strong class="text-dark">"{{ search_query }}"</strong> | 
+                    {% endif %}
+                    Showing <span class="text-dark font-weight-bold">{{ products|length }}</span> products on this page
+                </p>
+            </div>
+            
+            <div class="col-12 col-md-6 order-md-last mt-2 mt-md-0 d-flex justify-content-center justify-content-md-end">
+                {% include "./includes/components/odering-selector-menu.html" %}
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        {% if products|length == 0 %}
+            <div class="text-center py-5 my-5 rounded bg-white border shadow-sm">
+                <i class="fa-solid fa-box-open fa-3x text-muted mb-3"></i>
+                <h3 class="h5 font-weight-bold text-dark mb-2">No Products Found</h3>
+                <p class="text-muted small mb-4">We couldn't find any products matching your specific selection or search criteria.</p>
+                <a href="{% url 'products' %}" class="btn btn-success font-weight-bold px-4 py-2">
+                    Browse All Products
+                </a>
+            </div>
+        {% else %}
+            <div class="row">
                 {% for product in products %}
-                
-                    <div class="col">
-                        
-                            {% include "./includes/components/product-card.html" %}
-                        
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-4 mb-4 d-flex align-items-stretch">
+                        {% include "./includes/components/product-card.html" with product=product %}
                     </div>
-                
                 {% endfor %}
             </div>
-
         {% endif %}
 
         {% include "./includes/components/pagination.html" %}    
+        {% endif %}    
     </main>
     
 {% endblock %}
 
 {% block postloadjs %}
     {{ block.super }}
-
     <script src="{% static 'products/js/filterBy.js' %}"></script>
     <script src="{% static 'products/js/qtySelectorBtns.js' %}"></script>
-    
+    <script>
+        // Disposables Flow Data
+        const dispFlowData = {{ disp_flow_json|safe }};
+
+        let currentFlow = {
+            step: 1,
+            brand: null,
+            puffs: null,
+            product: null
+        };
+
+        function goToFlowStep(stepNum) {
+            currentFlow.step = stepNum;
+
+            // Step panels
+            document.querySelectorAll('.flow-step-panel').forEach(function(panel) {
+                panel.classList.add('d-none');
+            });
+            const targetPanel = document.getElementById('disp-step-' + stepNum);
+            if (targetPanel) {
+                targetPanel.classList.remove('d-none');
+            }
+
+            // Update Breadcrumb Reset Button
+            const resetBtn = document.getElementById('flow-reset-btn-container');
+            if (resetBtn) {
+                if (stepNum > 1) {
+                    resetBtn.classList.remove('d-none');
+                } else {
+                    resetBtn.classList.add('d-none');
+                }
+            }
+
+            // Crumb 1 (Brand)
+            const c1 = document.getElementById('flow-crumb-1');
+            if (c1) {
+                c1.innerHTML = `<a href="javascript:void(0)" onclick="goToFlowStep(1)" class="text-success text-decoration-none"><i class="fa-solid fa-tags mr-1"></i> ${currentFlow.brand ? currentFlow.brand.name : 'Brand'}</a>`;
+            }
+
+            // Crumb 2 (Puff Count)
+            const c2 = document.getElementById('flow-crumb-2');
+            if (c2) {
+                if (stepNum >= 2 && currentFlow.brand) {
+                    c2.classList.remove('text-muted');
+                    c2.innerHTML = `<a href="javascript:void(0)" onclick="goToFlowStep(2)" class="text-success text-decoration-none"><i class="fa-solid fa-wind mr-1"></i> ${currentFlow.puffs ? currentFlow.puffs.label : 'Puff Count'}</a>`;
+                } else {
+                    c2.classList.add('text-muted');
+                    c2.innerHTML = `<span><i class="fa-solid fa-wind mr-1"></i> Puff Count</span>`;
+                }
+            }
+
+            // Crumb 3 (Flavours)
+            const c3 = document.getElementById('flow-crumb-3');
+            if (c3) {
+                if (stepNum >= 3 && currentFlow.puffs) {
+                    c3.classList.remove('text-muted');
+                    c3.innerHTML = `<a href="javascript:void(0)" onclick="goToFlowStep(3)" class="text-success text-decoration-none"><i class="fa-solid fa-bottle-droplet mr-1"></i> ${currentFlow.product ? currentFlow.product.flavour_name : 'Flavours'}</a>`;
+                } else {
+                    c3.classList.add('text-muted');
+                    c3.innerHTML = `<span><i class="fa-solid fa-bottle-droplet mr-1"></i> Flavours</span>`;
+                }
+            }
+
+            // Crumb 4 (Product Details)
+            const c4 = document.getElementById('flow-crumb-4');
+            if (c4) {
+                if (stepNum === 4 && currentFlow.product) {
+                    c4.classList.remove('text-muted');
+                    c4.innerHTML = `<span class="text-dark font-weight-bold"><i class="fa-solid fa-circle-check mr-1 text-success"></i> Details</span>`;
+                } else {
+                    c4.classList.add('text-muted');
+                    c4.innerHTML = `<span><i class="fa-solid fa-circle-info mr-1"></i> Details</span>`;
+                }
+            }
+
+            // Smooth scroll to container top
+            const container = document.getElementById('disposables-flow-container');
+            if (container && window.scrollY > container.offsetTop) {
+                container.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function selectFlowBrand(brandSlug) {
+            const brand = dispFlowData.find(b => b.slug === brandSlug);
+            if (!brand) return;
+
+            currentFlow.brand = brand;
+            currentFlow.puffs = null;
+            currentFlow.product = null;
+
+            // Update Step 2 Header
+            document.getElementById('step2-brand-badge').textContent = brand.name;
+            document.getElementById('step2-brand-title').textContent = brand.name;
+
+            // Populate Step 2 Puff Count Cards
+            const puffsContainer = document.getElementById('step2-puffs-container');
+            puffsContainer.innerHTML = '';
+
+            brand.puffs_list.forEach(function(puff) {
+                const puffCol = document.createElement('div');
+                puffCol.className = 'col-12 col-sm-6 col-md-4 col-lg-3 mb-4';
+                puffCol.innerHTML = `
+                    <div class="card h-100 border rounded-lg shadow-sm p-3 puff-select-card" 
+                         onclick="selectFlowPuffs('${puff.slug}')"
+                         style="cursor: pointer; border-radius: 18px; transition: all 0.25s ease; background: #ffffff;"
+                         onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 24px rgba(0,0,0,0.08)';"
+                         onmouseout="this.style.transform='none'; this.style.boxShadow='none';">
+                        <div class="rounded p-3 mb-3 d-flex align-items-center justify-content-center" 
+                             style="height: 140px; background: #f8fafc; border-radius: 14px;">
+                            ${puff.image ? `<img src="${puff.image}" alt="${puff.label}" class="img-fluid" style="max-height: 120px; object-fit: contain;">` : `<div class="text-center"><i class="fa-solid fa-wind text-muted fa-2x mb-1" style="opacity: 0.35;"></i><div class="small text-muted font-weight-bold" style="font-size: 0.7rem;">No Image</div></div>`}
+                        </div>
+                        <div class="text-center mt-auto">
+                            <h4 class="h5 font-weight-bold text-dark mb-1">${puff.label}</h4>
+                            <p class="text-muted small mb-3">
+                                <span class="badge badge-light border text-muted font-weight-bold">${puff.count} Flavours Available</span>
+                            </p>
+                            <button type="button" class="btn btn-sm btn-block btn-outline-primary font-weight-bold rounded-pill py-2">
+                                View Flavours &rarr;
+                            </button>
+                        </div>
+                    </div>
+                `;
+                puffsContainer.appendChild(puffCol);
+            });
+
+            goToFlowStep(2);
+        }
+
+        function selectFlowPuffs(puffsSlug) {
+            if (!currentFlow.brand) return;
+            const puff = currentFlow.brand.puffs_list.find(p => p.slug === puffsSlug);
+            if (!puff) return;
+
+            currentFlow.puffs = puff;
+            currentFlow.product = null;
+            currentFlow.filter = 'all';
+
+            // Reset radio button to All Flavours
+            const allRadio = document.querySelector('input[name="flavourFilter"][value="all"]');
+            if (allRadio) allRadio.checked = true;
+            document.querySelectorAll('#flavour-type-radio-group label').forEach(l => l.classList.remove('active'));
+            const allLabel = document.getElementById('label-filter-all');
+            if (allLabel) allLabel.classList.add('active');
+
+            // Update Step 3 Header
+            document.getElementById('step3-breadcrumb-badge').textContent = `${currentFlow.brand.name} • ${puff.label}`;
+            const priceBadge = document.getElementById('step3-price-badge');
+            if (priceBadge) {
+                priceBadge.textContent = puff.price && puff.price !== '0.00' ? `€${puff.price}` : 'Authentic Thames Vape';
+            }
+
+            renderFlavourCards();
+            goToFlowStep(3);
+        }
+
+        function handleFlavourFilterChange(type) {
+            currentFlow.filter = type;
+            document.querySelectorAll('#flavour-type-radio-group label').forEach(l => l.classList.remove('active'));
+            const activeLabel = document.getElementById(`label-filter-${type}`);
+            if (activeLabel) activeLabel.classList.add('active');
+            renderFlavourCards();
+        }
+
+        function renderFlavourCards() {
+            if (!currentFlow.puffs) return;
+            const puff = currentFlow.puffs;
+            const flavoursContainer = document.getElementById('step3-flavours-container');
+            flavoursContainer.innerHTML = '';
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]') ? document.querySelector('[name=csrfmiddlewaretoken]').value : '{{ csrf_token }}';
+
+            // Compute counts
+            const totalCount = puff.flavours.length;
+            const iceCount = puff.flavours.filter(f => f.type === 'ice').length;
+            const nonIceCount = puff.flavours.filter(f => f.type !== 'ice').length;
+
+            const elAll = document.getElementById('count-filter-all');
+            const elIce = document.getElementById('count-filter-ice');
+            const elNonIce = document.getElementById('count-filter-non-ice');
+            if (elAll) elAll.textContent = totalCount;
+            if (elIce) elIce.textContent = iceCount;
+            if (elNonIce) elNonIce.textContent = nonIceCount;
+
+            // Filter
+            const filtered = puff.flavours.filter(f => {
+                if (!currentFlow.filter || currentFlow.filter === 'all') return true;
+                return f.type === currentFlow.filter;
+            });
+
+            if (filtered.length === 0) {
+                flavoursContainer.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fa-solid fa-wind text-muted fa-3x mb-3" style="opacity: 0.4;"></i>
+                        <h4 class="h5 font-weight-bold text-dark">No ${currentFlow.filter === 'ice' ? 'Ice' : 'Non-Ice'} flavours available</h4>
+                        <p class="text-muted small">Try switching the filter to All Flavours</p>
+                        <button type="button" class="btn btn-sm btn-outline-success font-weight-bold rounded-pill px-4" onclick="handleFlavourFilterChange('all')">Show All Flavours</button>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(function(flavour) {
+                const isIce = flavour.type === 'ice';
+                const fCol = document.createElement('div');
+                fCol.className = 'col-12 col-sm-6 col-md-4 col-lg-3 mb-4';
+                fCol.innerHTML = `
+                    <div class="card h-100 border rounded-lg shadow-sm p-3 flavour-select-card" 
+                         onclick="selectFlowFlavour(${flavour.id})"
+                         style="cursor: pointer; border-radius: 18px; transition: all 0.25s ease; background: #ffffff;"
+                         onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 24px rgba(0,0,0,0.08)';"
+                         onmouseout="this.style.transform='none'; this.style.boxShadow='none';">
+                        <div class="rounded p-2 mb-3 d-flex align-items-center justify-content-center position-relative" 
+                             style="height: 160px; background: #f8fafc; border-radius: 14px;">
+                            <span class="position-absolute badge ${isIce ? 'badge-info' : 'badge-light border'} font-weight-bold" style="top: 8px; right: 8px; font-size: 0.7rem; border-radius: 20px; padding: 4px 8px;">
+                                ${isIce ? '<i class=\"fa-solid fa-snowflake mr-1\"></i>Ice' : '<i class=\"fa-solid fa-sun mr-1 text-warning\"></i>Non-Ice'}
+                            </span>
+                            ${flavour.image ? `<img src="${flavour.image}" alt="${flavour.flavour_name}" class="img-fluid" style="max-height: 140px; object-fit: contain;">` : `<div class="text-center"><i class="fa-solid fa-bottle-droplet text-muted fa-2x mb-1" style="opacity: 0.35;"></i><div class="small text-muted font-weight-bold" style="font-size: 0.7rem;">No Image</div></div>`}
+                        </div>
+                        <div class="d-flex flex-column justify-content-between flex-grow-1">
+                            <div>
+                                <h4 class="h6 font-weight-bold text-dark mb-1 text-truncate" title="${flavour.flavour_name}">${flavour.flavour_name}</h4>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="font-weight-bold text-success h6 m-0">€${flavour.price}</span>
+                                    <span class="badge ${flavour.in_stock ? 'badge-light border text-muted' : 'badge-danger'} small">${flavour.in_stock ? 'In Stock' : 'Out of Stock'}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <form method="POST" action="/shoppingcart/add/${flavour.id}/" class="m-0" onclick="event.stopPropagation();">
+                                    <input type="hidden" name="csrfmiddlewaretoken" value="${csrfToken}">
+                                    <input type="hidden" name="quantity" value="1">
+                                    <input type="hidden" name="redirect_url" value="${window.location.href}">
+                                    <button type="submit" class="btn btn-sm btn-block btn-success font-weight-bold rounded-pill py-2 shadow-sm" ${!flavour.in_stock ? 'disabled' : ''}>
+                                        <i class="fa-solid fa-cart-shopping mr-1"></i> Add to Cart
+                                    </button>
+                                </form>
+                                <div class="text-center mt-2">
+                                    <span class="text-muted font-weight-bold" style="font-size: 0.75rem;">View Full Details &rarr;</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                flavoursContainer.appendChild(fCol);
+            });
+        }
+
+        function selectFlowFlavour(productId) {
+            if (!currentFlow.puffs) return;
+            const product = currentFlow.puffs.flavours.find(f => f.id === productId);
+            if (!product) return;
+
+            currentFlow.product = product;
+
+            // Update Step 4 Details Frame
+            document.getElementById('detail-brand-badge').textContent = currentFlow.brand.name;
+            document.getElementById('detail-product-title').textContent = `${currentFlow.brand.name} - ${product.flavour_name}`;
+            document.getElementById('detail-product-specs').textContent = product.specs;
+            document.getElementById('detail-product-price').textContent = `€${product.price}`;
+
+            const imgEl = document.getElementById('detail-product-img');
+            const noImgEl = document.getElementById('detail-product-no-img');
+            const finalImg = product.image || currentFlow.brand.image;
+            if (imgEl) {
+                if (finalImg) {
+                    imgEl.src = finalImg;
+                    imgEl.alt = product.flavour_name;
+                    imgEl.style.display = 'block';
+                    if (noImgEl) noImgEl.style.display = 'none';
+                } else {
+                    imgEl.style.display = 'none';
+                    if (noImgEl) noImgEl.style.display = 'block';
+                }
+            }
+
+            const stockEl = document.getElementById('detail-stock-container');
+            if (stockEl) {
+                if (product.in_stock) {
+                    stockEl.innerHTML = `<span class="badge badge-success px-3 py-1 font-weight-bold"><i class="fa-solid fa-check mr-1"></i> In Stock (${product.stock_level} units available)</span>`;
+                } else {
+                    stockEl.innerHTML = `<span class="badge badge-danger px-3 py-1 font-weight-bold"><i class="fa-solid fa-xmark mr-1"></i> Currently Out of Stock</span>`;
+                }
+            }
+
+            // Update Form Action
+            const form = document.getElementById('detail-add-to-cart-form');
+            if (form) {
+                form.action = `/shoppingcart/add/${product.id}/`;
+            }
+
+            // Reset quantity to 1
+            const qtyInput = document.getElementById('detail-qty-input');
+            if (qtyInput) {
+                qtyInput.value = 1;
+            }
+
+            goToFlowStep(4);
+        }
+
+        function adjustDetailQty(delta) {
+            const input = document.getElementById('detail-qty-input');
+            if (!input) return;
+            let val = parseInt(input.value) || 1;
+            val += delta;
+            if (val < 1) val = 1;
+            if (val > 99) val = 99;
+            input.value = val;
+        }
+    </script>
 {% endblock %}
