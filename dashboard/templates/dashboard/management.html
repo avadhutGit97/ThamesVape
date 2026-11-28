@@ -1,0 +1,655 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block content %}
+<!-- Header Bar -->
+<div class="mb-4 d-flex justify-content-between align-items-center flex-wrap">
+    <div>
+        <h2 class="h4 font-weight-bold text-white m-0">Admin Dashboard Management</h2>
+        <p class="text-muted small m-0">Manage <strong>Categories</strong>, <strong>Brands</strong>, <strong>Promotional Labels</strong>, and <strong>Products</strong></p>
+    </div>
+    <div class="mt-2 mt-md-0 d-flex gap-2">
+        <a href="#existingProductsSection" class="btn btn-warning text-dark btn-sm font-weight-bold">
+            <i class="fa-solid fa-pen-to-square mr-1"></i> Edit Existing Products ({{ total_products }})
+        </a>
+        <a href="#addProductModule" class="btn btn-cv-primary btn-sm font-weight-bold ml-2">
+            <i class="fa-solid fa-plus-circle mr-1"></i> Add Product Form
+        </a>
+        <a href="{% url 'products' %}" target="_blank" class="btn btn-cv-outline btn-sm font-weight-bold ml-2">
+            <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Storefront
+        </a>
+    </div>
+</div>
+
+<!-- 4 Management Modules Layout -->
+<div class="row">
+
+    <!-- MODULE 1: Categories -->
+    <div class="col-12 col-md-6 col-xl-3 mb-4">
+        <div class="cv-card h-100" style="border-top: 4px solid #10b981;">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: var(--cv-card-border) !important;">
+                <div class="d-flex align-items-center">
+                    <div class="p-2 rounded mr-2" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">
+                        <i class="fa-solid fa-layer-group fa-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="h6 font-weight-bold text-white m-0">1. Categories</h3>
+                        <span class="text-muted small">Default: Disposables, Pods, Juice, Other</span>
+                    </div>
+                </div>
+                <span class="badge badge-success px-2 py-1 font-weight-bold">{{ categories.count }} Saved</span>
+            </div>
+
+            <!-- Create and Save New Category Input -->
+            <form method="POST" action="{% url 'dashboard_category_add' %}" class="mb-3">
+                {% csrf_token %}
+                <label class="small text-white font-weight-bold">Create New Category</label>
+                <div class="input-group">
+                    <input type="text" name="category_name" class="form-control cv-input" placeholder="e.g. Starter Kits, Accessories" required>
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-success font-weight-bold px-3">
+                            <i class="fa-solid fa-check"></i> Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Saved Categories List -->
+            <label class="small text-white font-weight-bold mb-2">Saved Categories</label>
+            <div class="list-group list-group-flush border rounded overflow-hidden" style="border-color: var(--cv-card-border) !important;">
+                {% for cat in categories %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center py-2 px-3" style="background-color: #1e293b; border-color: var(--cv-card-border); color: #fff;">
+                        <div>
+                            <i class="fa-solid {% if cat.name == 'disposables' %}fa-fire text-danger{% elif cat.name == 'pods' %}fa-cubes text-info{% elif cat.name == 'juice' %}fa-droplet text-primary{% else %}fa-tag text-success{% endif %} mr-2"></i>
+                            <strong>{{ cat.friendly_name|default:cat.name }}</strong>
+                            <code class="small text-muted ml-1">({{ cat.name }})</code>
+                        </div>
+                        <span class="badge badge-dark border border-secondary text-muted">{{ cat.subcategories.count }} Brands</span>
+                    </div>
+                {% empty %}
+                    <div class="list-group-item text-muted small py-3 text-center" style="background-color: #1e293b;">No categories found.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE 2: Brands -->
+    <div class="col-12 col-md-6 col-xl-3 mb-4">
+        <div class="cv-card h-100" style="border-top: 4px solid #3b82f6;">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: var(--cv-card-border) !important;">
+                <div class="d-flex align-items-center">
+                    <div class="p-2 rounded mr-2" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">
+                        <i class="fa-solid fa-copyright fa-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="h6 font-weight-bold text-white m-0">2. Brands</h3>
+                        <span class="text-muted small">Synced with product dropdowns</span>
+                    </div>
+                </div>
+                <span class="badge badge-primary px-2 py-1 font-weight-bold">{{ brands.count }} Saved</span>
+            </div>
+
+            <!-- Create and Save New Brand Input -->
+            <form method="POST" action="{% url 'dashboard_brand_add' %}" class="mb-3">
+                {% csrf_token %}
+                <div class="form-group mb-2">
+                    <label class="small text-white font-weight-bold">Assigned Category</label>
+                    <select name="category_id" class="form-control cv-input form-control-sm">
+                        <option value="">-- Optional / General --</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat.id }}">{{ cat.friendly_name|default:cat.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <label class="small text-white font-weight-bold">Brand Name</label>
+                <div class="input-group">
+                    <input type="text" name="brand_name" class="form-control cv-input" placeholder="e.g. STLTH, Vaporesso, SMOK" required>
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-primary font-weight-bold px-3">
+                            <i class="fa-solid fa-check"></i> Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Saved Brands List -->
+            <label class="small text-white font-weight-bold mb-2">Saved Brands</label>
+            <div class="list-group list-group-flush border rounded overflow-hidden" style="border-color: var(--cv-card-border) !important; max-height: 240px; overflow-y: auto;">
+                {% for b in brands %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center py-2 px-3" style="background-color: #1e293b; border-color: var(--cv-card-border); color: #fff;">
+                        <div>
+                            <strong>{{ b.friendly_name|default:b.name }}</strong>
+                            {% if b.category %}
+                                <span class="badge badge-dark border border-secondary text-muted ml-1" style="font-size: 0.7rem;">{{ b.category.friendly_name }}</span>
+                            {% endif %}
+                        </div>
+                        <form method="POST" action="{% url 'dashboard_brand_delete' b.id %}" class="d-inline" onsubmit="return confirm('Remove brand {{ b.friendly_name|default:b.name }}?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-xs btn-outline-danger py-0 px-2" title="Delete brand">
+                                <i class="fa-solid fa-trash fa-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                {% empty %}
+                    <div class="list-group-item text-muted small py-3 text-center" style="background-color: #1e293b;">No brands created yet.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE 3: Puff Counts (Decided & Configured by Admin for Dropdown) -->
+    <div class="col-12 col-md-6 col-xl-3 mb-4">
+        <div class="cv-card h-100" style="border-top: 4px solid #06b6d4;">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: var(--cv-card-border) !important;">
+                <div class="d-flex align-items-center">
+                    <div class="p-2 rounded mr-2" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4;">
+                        <i class="fa-solid fa-wind fa-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="h6 font-weight-bold text-white m-0">3. Puff Counts</h3>
+                        <span class="text-muted small">Decided by Admin for Dropdown</span>
+                    </div>
+                </div>
+                <span class="badge badge-info px-2 py-1 font-weight-bold">{{ puff_counts.count }} Saved</span>
+            </div>
+
+            <!-- Create and Save New Puff Count Input -->
+            <form method="POST" action="{% url 'dashboard_puff_add' %}" class="mb-3">
+                {% csrf_token %}
+                <label class="small text-white font-weight-bold">Add Puff Count Option</label>
+                <div class="input-group">
+                    <input type="text" name="puff_name" class="form-control cv-input" placeholder="e.g. 50,000 Puffs" required>
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-info font-weight-bold px-3">
+                            <i class="fa-solid fa-check"></i> Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Saved Puff Counts List -->
+            <label class="small text-white font-weight-bold mb-2">Puff Count Options (Dropdown)</label>
+            <div class="list-group list-group-flush border rounded overflow-hidden" style="border-color: var(--cv-card-border) !important; max-height: 240px; overflow-y: auto;">
+                {% for pc in puff_counts %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center py-2 px-3" style="background-color: #1e293b; border-color: var(--cv-card-border); color: #fff;">
+                        <div>
+                            <span class="badge badge-dark border border-secondary text-info font-weight-bold mr-1" style="font-size: 0.8rem;">
+                                <i class="fa-solid fa-wind mr-1"></i> {{ pc.name }}
+                            </span>
+                        </div>
+                        <form method="POST" action="{% url 'dashboard_puff_delete' pc.id %}" class="d-inline" onsubmit="return confirm('Remove puff count {{ pc.name }} from dropdown?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-xs btn-outline-danger py-0 px-2" title="Delete puff count">
+                                <i class="fa-solid fa-trash fa-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                {% empty %}
+                    <div class="list-group-item text-muted small py-3 text-center" style="background-color: #1e293b;">No puff counts saved yet.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE 4: Promotional Labels -->
+    <div class="col-12 col-md-6 col-xl-3 mb-4">
+        <div class="cv-card h-100" style="border-top: 4px solid #f59e0b;">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: var(--cv-card-border) !important;">
+                <div class="d-flex align-items-center">
+                    <div class="p-2 rounded mr-2" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">
+                        <i class="fa-solid fa-tag fa-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="h6 font-weight-bold text-white m-0">4. Promo Labels</h3>
+                        <span class="text-muted small">Hot Deals, Clearance, etc.</span>
+                    </div>
+                </div>
+                <span class="badge badge-warning text-dark px-2 py-1 font-weight-bold">{{ labels.count }} Saved</span>
+            </div>
+
+            <!-- Create and Save Custom Label Input -->
+            <form method="POST" action="{% url 'dashboard_label_add' %}" class="mb-3">
+                {% csrf_token %}
+                <div class="form-group mb-2">
+                    <label class="small text-white font-weight-bold">Badge Color Scheme</label>
+                    <select name="label_color" class="form-control cv-input form-control-sm">
+                        <option value="danger">Red (Hot / Urgent)</option>
+                        <option value="warning" selected>Yellow / Orange (Clearance / Sale)</option>
+                        <option value="success">Green (New Arrival / Fresh)</option>
+                        <option value="info">Blue / Cyan (Special)</option>
+                        <option value="primary">Purple (Premium)</option>
+                    </select>
+                </div>
+                <label class="small text-white font-weight-bold">Label Name</label>
+                <div class="input-group">
+                    <input type="text" name="label_name" class="form-control cv-input" placeholder="e.g. Best Seller, Staff Pick" required>
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-warning text-dark font-weight-bold px-3">
+                            <i class="fa-solid fa-check"></i> Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Saved Promotional Labels List -->
+            <label class="small text-white font-weight-bold mb-2">Saved Labels (Badges)</label>
+            <div class="list-group list-group-flush border rounded overflow-hidden" style="border-color: var(--cv-card-border) !important; max-height: 240px; overflow-y: auto;">
+                {% for lbl in labels %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center py-2 px-3" style="background-color: #1e293b; border-color: var(--cv-card-border); color: #fff;">
+                        <div>
+                            <span class="badge badge-{% if lbl.color %}{{ lbl.color }}{% else %}warning text-dark{% endif %} font-weight-bold py-1 px-2 text-uppercase" style="font-size: 0.75rem;">
+                                {{ lbl.name }}
+                            </span>
+                        </div>
+                        <form method="POST" action="{% url 'dashboard_label_delete' lbl.id %}" class="d-inline" onsubmit="return confirm('Remove promotional label {{ lbl.name }}?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-xs btn-outline-danger py-0 px-2" title="Delete label">
+                                <i class="fa-solid fa-trash fa-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                {% empty %}
+                    <div class="list-group-item text-muted small py-3 text-center" style="background-color: #1e293b;">No labels found.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- MODULE 4: Add Product Form -->
+<div class="row" id="addProductModule">
+    <div class="col-12 col-xl-8 mb-4">
+        <div class="cv-card" style="border-top: 4px solid #10b981;">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: var(--cv-card-border) !important;">
+                <div class="d-flex align-items-center">
+                    <div class="p-2 rounded mr-2" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">
+                        <i class="fa-solid fa-box-open fa-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="h5 font-weight-bold text-white m-0">4. Add Product Form</h3>
+                        <p class="text-muted small m-0">Inputs synced with saved categories, brands, promotional labels & live storefront</p>
+                    </div>
+                </div>
+                <span class="badge badge-success px-3 py-1 font-weight-bold">Live Sync</span>
+            </div>
+
+            <form method="POST" action="{% url 'dashboard_product_add' %}" enctype="multipart/form-data" id="addProductForm">
+                {% csrf_token %}
+
+                <!-- Name & Details Inputs (text) -->
+                <div class="form-group mb-3">
+                    <label class="small text-white font-weight-bold">Product Name (Text) *</label>
+                    <input type="text" name="name" id="id_prod_name" class="form-control cv-input font-weight-bold" placeholder="e.g. Orbito Lumo AI 120K - Watermelon Strawberry" required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="small text-white font-weight-bold">Details (Text)</label>
+                    <textarea name="details" id="id_prod_details" rows="2" class="form-control cv-input" placeholder="Enter product specifications, features, nicotine strength, or vendor notes..."></textarea>
+                </div>
+
+                <div class="row">
+                    <!-- Price Input (number) -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label class="small text-white font-weight-bold">Price (Number) *</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text bg-dark border-secondary text-white font-weight-bold">€</span>
+                            </div>
+                            <input type="number" step="0.01" name="price" id="id_prod_price" class="form-control cv-input font-weight-bold" placeholder="23.95" value="23.95" required>
+                        </div>
+                    </div>
+
+                    <!-- Label (optional dropdown synced with saved labels) -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label class="small text-white font-weight-bold">Promotional Label (Optional Dropdown)</label>
+                        <select name="custom_label" id="id_prod_label" class="form-control cv-input">
+                            <option value="" selected style="color: #94a3b8; background-color: #0f172a;">Select Promotional Label (Optional)</option>
+                            {% for lbl in labels %}
+                                <option value="{{ lbl.name }}">{{ lbl.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="form-text text-muted">Synced with saved promotional labels above</small>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Category (dropdown synced with saved categories) -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label class="small text-white font-weight-bold">Select Category *</label>
+                        <select name="category" id="id_prod_category" class="form-control cv-input" required>
+                            <option value="" selected disabled style="color: #94a3b8; background-color: #0f172a;">Select Category</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat.id }}">{{ cat.friendly_name|default:cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Brand (dropdown synced with saved brands) -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label class="small text-white font-weight-bold">Select Brand *</label>
+                        <select name="sub_category" id="id_prod_brand" class="form-control cv-input" required>
+                            <option value="" selected disabled style="color: #94a3b8; background-color: #0f172a;">Select Brand</option>
+                            {% for b in brands %}
+                                <option value="{{ b.id }}">{{ b.friendly_name|default:b.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Puff Count & Flavour (For Disposables Hierarchy: Brand > Puff > Flavour) -->
+                <div class="row p-2 mx-0 mb-3 rounded" style="background-color: rgba(16, 185, 129, 0.08); border: 1px dashed rgba(16, 185, 129, 0.3);">
+                    <div class="col-12 col-md-6 mb-2 mb-md-0">
+                        <label class="small text-warning font-weight-bold mb-1">
+                            <i class="fa-solid fa-wind mr-1"></i> Puff Count (Dropdown)
+                        </label>
+                        <select name="puffs" id="id_prod_puffs" class="form-control cv-input font-weight-bold">
+                            <option value="">-- Select Puff Count (Optional) --</option>
+                            {% for pc in puff_counts %}
+                                <option value="{{ pc.name }}">{{ pc.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="form-text text-muted">Configured by Admin in the Puff Counts module above</small>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="small text-warning font-weight-bold mb-1">
+                            <i class="fa-solid fa-lemon mr-1"></i> Flavour Name (e.g. Juicy Peach, Bomb Blue Razz)
+                        </label>
+                        <input type="text" name="flavour" id="id_prod_flavour" class="form-control cv-input" placeholder="e.g. Juicy Peach">
+                        <small class="form-text text-muted">Flavour / Product name listed under Puff count</small>
+                    </div>
+                </div>
+
+                <!-- Image (file upload or URL input) -->
+                <div class="row">
+                    <div class="col-12 col-md-7 mb-3">
+                        <label class="small text-white font-weight-bold">Image URL Input</label>
+                        <input type="url" name="image_url" id="id_prod_img_url" class="form-control cv-input" placeholder="https://cdn.shopify.com/s/files/...">
+                    </div>
+                    <div class="col-12 col-md-5 mb-3">
+                        <label class="small text-white font-weight-bold">Or File Upload</label>
+                        <input type="file" name="image" id="id_prod_img_file" class="form-control-file text-muted small mt-2">
+                    </div>
+                </div>
+
+                <input type="hidden" name="stock_level" value="50">
+
+                <div class="mt-3 pt-3 border-top" style="border-color: var(--cv-card-border) !important;">
+                    <button type="submit" class="btn btn-cv-primary px-4 py-2 font-weight-bold">
+                        <i class="fa-solid fa-cloud-arrow-up mr-2"></i> Save & Publish Product to Storefront
+                    </button>
+                    <button type="reset" class="btn btn-cv-outline ml-2">Reset Form</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Live Storefront Preview Card -->
+    <div class="col-12 col-xl-4 mb-4">
+        <div class="cv-card sticky-top" style="top: 85px;">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: var(--cv-card-border) !important;">
+                <h4 class="h6 font-weight-bold text-white m-0">
+                    <i class="fa-solid fa-eye text-warning mr-1"></i> Storefront Card Preview
+                </h4>
+                <span class="badge badge-light small text-muted font-weight-bold">Realtime</span>
+            </div>
+
+            <!-- Preview Card Container -->
+            <div class="p-3 bg-white text-dark rounded border shadow-sm">
+                <!-- Badges -->
+                <div class="d-flex justify-content-between mb-2" style="min-height: 24px;">
+                    <span id="previewBadge" class="badge badge-danger font-weight-bold py-1 px-2 text-uppercase" style="font-size: 0.72rem; display: none;">
+                        HOT DEALS
+                    </span>
+                    <span class="badge badge-light border text-muted py-1 px-2" style="font-size: 0.7rem;">IN STOCK</span>
+                </div>
+
+                <!-- Image preview (hidden if no image) -->
+                <div id="previewImgBox" class="text-center p-3 mb-2 bg-light rounded" style="min-height: 160px; display: none; align-items: center; justify-content: center;">
+                    <img id="previewImg" src="" alt="Preview" class="img-fluid" style="max-height: 140px; object-fit: contain;">
+                </div>
+
+                <!-- Brand -->
+                <div class="small font-weight-bold text-success text-uppercase" id="previewBrand">
+                    BRAND
+                </div>
+
+                <!-- Title -->
+                <div class="font-weight-bold text-dark my-1" id="previewTitle" style="font-size: 0.95rem; line-height: 1.3;">
+                    Product Name
+                </div>
+
+                <!-- Price -->
+                <div class="h5 font-weight-bold text-dark my-2">
+                    €<span id="previewPrice">23.95</span>
+                </div>
+
+                <!-- Add button -->
+                <button type="button" class="btn btn-success btn-block btn-sm font-weight-bold py-2 mt-2" disabled>
+                    <i class="fa-solid fa-cart-shopping mr-1"></i> Add to Cart
+                </button>
+            </div>
+
+            <div class="mt-3 text-muted small">
+                <i class="fa-solid fa-circle-check text-success mr-1"></i> Saved products immediately render in the storefront under their assigned category, brand, and promotional label.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- EXISTING PRODUCTS QUICK-EDIT TABLE SECTION WITH SEARCH & FILTERS -->
+<div class="row mt-2" id="existingProductsSection">
+    <div class="col-12 mb-4">
+        <div class="cv-card" style="border-top: 4px solid #f59e0b;">
+            
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom flex-wrap" style="border-color: var(--cv-card-border) !important;">
+                <div class="d-flex align-items-center">
+                    <div class="p-2 rounded mr-2" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">
+                        <i class="fa-solid fa-pen-to-square fa-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="h5 font-weight-bold text-white m-0">Edit Existing Products</h3>
+                        <p class="text-muted small m-0">Search and filter existing items by keyword, brand, category, or promotional label</p>
+                    </div>
+                </div>
+                <div class="mt-2 mt-md-0 d-flex align-items-center">
+                    <span class="badge badge-warning text-dark font-weight-bold px-3 py-2 mr-2">
+                        Showing {{ filtered_count }} of {{ total_products }} Products
+                    </span>
+                </div>
+            </div>
+
+            <!-- SEARCH AND FILTER BAR (BY BRAND & LABEL) -->
+            <form method="GET" action="{% url 'dashboard_home' %}#existingProductsSection" class="p-3 mb-4 rounded bg-dark border" style="border-color: var(--cv-card-border) !important;">
+                <div class="row align-items-end">
+
+                    <!-- Search Input -->
+                    <div class="col-12 col-md-4 mb-2 mb-md-0">
+                        <label class="small text-white font-weight-bold text-uppercase mb-1">
+                            <i class="fa-solid fa-magnifying-glass text-warning mr-1"></i> Search Keyword
+                        </label>
+                        <input type="text" name="q" value="{{ search_q }}" class="form-control cv-input form-control-sm" placeholder="Search by name, SKU, or notes...">
+                    </div>
+
+                    <!-- Filter by Brand -->
+                    <div class="col-12 col-md-3 mb-2 mb-md-0">
+                        <label class="small text-white font-weight-bold text-uppercase mb-1">
+                            <i class="fa-solid fa-copyright text-primary mr-1"></i> Filter by Brand
+                        </label>
+                        <select name="brand" class="form-control cv-input form-control-sm">
+                            <option value="all">All Brands</option>
+                            {% for b in brands %}
+                                <option value="{{ b.friendly_name|default:b.name }}" {% if filter_brand == b.friendly_name or filter_brand == b.name %}selected{% endif %}>
+                                    {{ b.friendly_name|default:b.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Filter by Promotional Label -->
+                    <div class="col-12 col-md-3 mb-2 mb-md-0">
+                        <label class="small text-white font-weight-bold text-uppercase mb-1">
+                            <i class="fa-solid fa-tag text-warning mr-1"></i> Filter by Label
+                        </label>
+                        <select name="label" class="form-control cv-input form-control-sm">
+                            <option value="all">All Promo Labels</option>
+                            {% for lbl in labels %}
+                                <option value="{{ lbl.name }}" {% if filter_label == lbl.name %}selected{% endif %}>
+                                    {{ lbl.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Search Button & Reset -->
+                    <div class="col-12 col-md-2 mt-2 mt-md-0 d-flex gap-1">
+                        <button type="submit" class="btn btn-warning text-dark btn-sm font-weight-bold flex-grow-1 shadow-sm">
+                            <i class="fa-solid fa-magnifying-glass mr-1"></i> Search
+                        </button>
+                        {% if search_q or filter_brand != 'all' or filter_label != 'all' or filter_cat != 'all' %}
+                            <a href="{% url 'dashboard_home' %}#existingProductsSection" class="btn btn-cv-outline btn-sm ml-1" title="Clear Filters">
+                                <i class="fa-solid fa-xmark"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </form>
+
+            <!-- Products List Table with Direct Edit Buttons (Opens New Window) -->
+            <div class="table-responsive">
+                <table class="table cv-table m-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">Image</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Brand</th>
+                            <th>Price</th>
+                            <th>Promo Label</th>
+                            <th>Stock</th>
+                            <th style="text-align: right; width: 170px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for prod in products %}
+                            <tr>
+                                <td class="align-middle">
+                                    <div class="prod-thumb d-flex align-items-center justify-content-center bg-white p-1 rounded">
+                                        {% if prod.image %}
+                                            <img src="{{ prod.image.url }}" alt="{{ prod.name }}" style="max-height: 38px; max-width: 38px; object-fit: contain;">
+                                        {% elif prod.image_url %}
+                                            <img src="{{ prod.image_url }}" alt="{{ prod.name }}" style="max-height: 38px; max-width: 38px; object-fit: contain;">
+                                        {% else %}
+                                            <i class="fa-solid fa-box text-muted"></i>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                                <td class="align-middle">
+                                    <a href="{% url 'dashboard_product_edit' prod.id %}" target="_blank" rel="noopener noreferrer" class="font-weight-bold text-white d-block hover-underline">
+                                        {{ prod.name }} <i class="fa-solid fa-arrow-up-right-from-square fa-2xs text-muted ml-1"></i>
+                                    </a>
+                                    <span class="text-muted small">SKU: {{ prod.sku }}</span>
+                                </td>
+                                <td class="align-middle text-muted small">
+                                    {{ prod.category.friendly_name|default:prod.category.name|default:"—" }}
+                                </td>
+                                <td class="align-middle">
+                                    <span class="badge badge-dark border border-secondary text-white font-weight-semibold">
+                                        {{ prod.brand|default:prod.sub_category.friendly_name|default:"—" }}
+                                    </span>
+                                </td>
+                                <td class="align-middle font-weight-bold text-success">
+                                    €{{ prod.price|floatformat:2 }}
+                                </td>
+                                <td class="align-middle">
+                                    {% if prod.custom_label %}
+                                        <span class="badge {% if prod.custom_label == 'Hot Deals' or prod.custom_label == 'HOT' %}badge-danger{% elif prod.custom_label == 'Clearance' or prod.custom_label == 'SALE' %}badge-warning text-dark{% elif prod.custom_label == 'New Arrival' or prod.custom_label == 'NEW' %}badge-success{% else %}badge-info{% endif %} font-weight-bold px-2 py-1 text-uppercase" style="font-size: 0.72rem;">
+                                            {{ prod.custom_label }}
+                                        </span>
+                                    {% else %}
+                                        <span class="text-muted small">—</span>
+                                    {% endif %}
+                                </td>
+                                <td class="align-middle">
+                                    {% if prod.stock_level > 0 %}
+                                        <span class="badge badge-success px-2 py-1">{{ prod.stock_level }} in stock</span>
+                                    {% else %}
+                                        <span class="badge badge-danger px-2 py-1">Out of Stock</span>
+                                    {% endif %}
+                                </td>
+                                <td class="align-middle text-right">
+                                    <!-- Direct Edit Button opening in a NEW WINDOW -->
+                                    <a href="{% url 'dashboard_product_edit' prod.id %}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-warning text-dark font-weight-bold px-3 py-1 shadow-sm" title="Edit this product in a new window">
+                                        <i class="fa-solid fa-pen-to-square mr-1"></i> Edit Product
+                                    </a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="8" class="text-center py-4 text-muted">
+                                    No products matching your search or filter criteria.
+                                    <a href="{% url 'dashboard_home' %}#existingProductsSection" class="text-warning font-weight-bold ml-1">Clear filters</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const nameInput = document.getElementById('id_prod_name');
+        const priceInput = document.getElementById('id_prod_price');
+        const labelSelect = document.getElementById('id_prod_label');
+        const brandSelect = document.getElementById('id_prod_brand');
+        const imgUrlInput = document.getElementById('id_prod_img_url');
+
+        const previewTitle = document.getElementById('previewTitle');
+        const previewPrice = document.getElementById('previewPrice');
+        const previewBadge = document.getElementById('previewBadge');
+        const previewBrand = document.getElementById('previewBrand');
+        const previewImgBox = document.getElementById('previewImgBox');
+        const previewImg = document.getElementById('previewImg');
+
+        if (nameInput) {
+            nameInput.addEventListener('input', function() {
+                previewTitle.innerText = this.value || 'Product Name';
+            });
+        }
+        if (priceInput) {
+            priceInput.addEventListener('input', function() {
+                previewPrice.innerText = this.value || '0.00';
+            });
+        }
+        if (brandSelect) {
+            brandSelect.addEventListener('change', function() {
+                const opt = this.options[this.selectedIndex];
+                previewBrand.innerText = (opt && opt.text && !opt.value.includes('--')) ? opt.text.trim() : 'BRAND';
+            });
+        }
+        if (labelSelect) {
+            labelSelect.addEventListener('change', function() {
+                if (this.value) {
+                    previewBadge.innerText = this.value;
+                    previewBadge.style.display = 'inline-block';
+                } else {
+                    previewBadge.style.display = 'none';
+                }
+            });
+        }
+        if (imgUrlInput) {
+            imgUrlInput.addEventListener('input', function() {
+                if (this.value) {
+                    previewImg.src = this.value;
+                    previewImgBox.style.display = 'flex';
+                } else {
+                    previewImgBox.style.display = 'none';
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

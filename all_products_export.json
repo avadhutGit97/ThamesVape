@@ -1,0 +1,3882 @@
+{
+  "disposables": {
+    "Orbito": {
+      "180K Puffs": {
+        "price": 54.99,
+        "flavours": [
+          {
+            "name": "Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Blueberry Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pomegranate Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Mango Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Kiwi",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "120K Puffs": {
+        "price": 48.99,
+        "flavours": [
+          {
+            "name": "Berry Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Coconut Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "X Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Mango Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pomegranate Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Route 11",
+            "type": "non-ice"
+          },
+          {
+            "name": "Sour Blueberry Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Kiwi Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Watermelon Berries",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon Peach Dragonfruit",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "OXBAR": {
+      "100K Puffs": {
+        "price": 51.99,
+        "flavours": [
+          {
+            "name": "Blueberry Raspberry Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blueberry Raspberry Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blueberry Raspberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "M.D.W",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Raspberry Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Raspberry Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "S.K",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Marz": {
+      "70K Puffs": {
+        "price": 47.99,
+        "flavours": [
+          {
+            "name": "Blue Razz Cherry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cosmic Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Fizzy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Burst",
+            "type": "non-ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sour Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mango Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Raspberry Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Triple Triple Berries",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "STLTH": {
+      "8K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Arctic Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Razz Lemon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Punch Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Ice Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach Mint Ice",
+            "type": "ice"
+          }
+        ]
+      },
+      "60K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Razz Lemon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Maui Punch Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Punch Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Watermelon Lime Ice",
+            "type": "ice"
+          }
+        ]
+      },
+      "70K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Purple Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blueberry Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Blast Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          }
+        ]
+      },
+      "70K Puffs - Series 2": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Apple Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sour Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Banana Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Kiwi Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Vice": {
+      "70K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Cherry Blast Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Mango Tango Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Red Classic Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sour Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Kiwi Ice",
+            "type": "ice"
+          }
+        ]
+      },
+      "60K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Coco Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Mango Flow Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Litty Spritz Ice",
+            "type": "ice"
+          }
+        ]
+      },
+      "80K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Mint Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Ripper X": {
+      "125K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Bomb Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Hawaiian Red",
+            "type": "non-ice"
+          },
+          {
+            "name": "Sour Berries",
+            "type": "non-ice"
+          },
+          {
+            "name": "Triple Berry Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Poppin Peach Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink Bomb Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Watermelon Strawberry Kiwi",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Crown Bar (6mg)": {
+      "75K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Magic Love",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Summer Dream",
+            "type": "non-ice"
+          },
+          {
+            "name": "Two Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Punch",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon Lime",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "STLTH Greek Bar": {
+      "80K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana Bust Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Cherry Classic Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blueberry Watermelon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blueberry Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Blast Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Green Apple Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Ice Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Berry Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Purple Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pop'in Orange Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Purple Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Lychee Melon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Mango Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Rocket Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Red Punch Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sour Strawberry Twist Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Kiwi Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sour Blue Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pop In Route Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sour C Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Tropical Mango Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Tangy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Wild Watermelon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sour Grape Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Greek Bar Pulse": {
+      "25K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Blast Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Mango Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Berry Lime Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Root Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sour Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Stranana Orange Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Kiwi",
+            "type": "non-ice"
+          },
+          {
+            "name": "Tropical Orange Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Greek Bar Pulse 2": {
+      "80K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Berry Trio Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Banana Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Dragon Melon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Cherry Blast Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Watermelon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pink Lemon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Kiwi Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Tropical Mango Ice",
+            "type": "ice"
+          },
+          {
+            "name": "White Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Watermelon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Nectarine Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Punch Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Twist Ice",
+            "type": "ice"
+          },
+          {
+            "name": "White GB Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Tank": {
+      "120K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sour Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Classic Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Mango Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Mixed Berries",
+            "type": "non-ice"
+          },
+          {
+            "name": "White Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Super Spearmint",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Breeze": {
+      "Mega 60K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blueberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Juicy Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Lush Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Peach Mint",
+            "type": "ice"
+          }
+        ]
+      },
+      "Prime 6000": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blueberry Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Coconut",
+            "type": "non-ice"
+          },
+          {
+            "name": "Double Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Honeydew Pineapple Melon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Raspberry Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Pineapple Ice",
+            "type": "ice"
+          }
+        ]
+      },
+      "Elite 4000": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Apple Cranberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Black Cherry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cranberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Orange Pineapple Mandarin",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Banana",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "Pro 2000 (4 mL)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana Coconut",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blueberry Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blueberry Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Blueberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Caribbean White",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Fizz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Globule Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Lush Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink O",
+            "type": "non-ice"
+          },
+          {
+            "name": "Rush",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Peach Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Tobacco",
+            "type": "non-ice"
+          },
+          {
+            "name": "Tropical Summer",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "Pro 2000 Synthetic 50 (4 mL)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "BBG",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blueberry Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blueberry Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Blueberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Caribbean White",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape Blackcurrant",
+            "type": "non-ice"
+          },
+          {
+            "name": "Orange Mango Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pineapple Passionfruit",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Banana",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Kraze": {
+      "Giga Puff 150K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Cherry Blast G Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Coconut Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Fizzy Peach G Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Holiday Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Night Rider",
+            "type": "non-ice"
+          },
+          {
+            "name": "Norwegian Berry G Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pina Colada Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pineapple Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Red Lightning Ice",
+            "type": "ice"
+          },
+          {
+            "name": "S. Blue Razz G",
+            "type": "non-ice"
+          },
+          {
+            "name": "S. Neon G",
+            "type": "non-ice"
+          },
+          {
+            "name": "S. Watermelon G",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "White G.B. Ice",
+            "type": "ice"
+          }
+        ]
+      },
+      "Mega X 48K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana Blast Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Razz KO Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Cherry Mtn Citrus Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Orange Raspberry KO Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pink Lemon KO Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Quad Berry Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Smash Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Watermelon G Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Tangy Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Tangy Strawberry Watermelon G Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Tropical KO Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Watermelon Wave Ice",
+            "type": "ice"
+          },
+          {
+            "name": "White G.B. Ice",
+            "type": "ice"
+          },
+          {
+            "name": "White Peach KO Ice",
+            "type": "ice"
+          }
+        ]
+      },
+      "Luna 42K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Amber Peach Mango Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Banana Bake",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Razz Strawberry Kiwi Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Fizzy Peach G Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Fruit Jewel Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Glitz Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Razz Haze Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pristine Pina Colada Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Ruby Peach Watermelon Ice",
+            "type": "ice"
+          }
+        ]
+      },
+      "Luna Link 100K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Diamond Spearmint Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Divine Berry Acai Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Fizzy Peach G Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Kiwi Pear Cactus G Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Misty Mango Green Tea Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pristine Pina Colada Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sapphire Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sassy Strawberry Dragonfruit Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Scarlet Cherry G Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry NYC D",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Flavour Beast": {
+      "6,000 Puffs": {
+        "price": 18.99,
+        "flavours": [
+          {
+            "name": "Bussin Banana",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "30,000 Puffs": {
+        "price": 27.99,
+        "flavours": [
+          {
+            "name": "Bomb Blue Razz",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "25,000 Puffs": {
+        "price": 10.0,
+        "flavours": [
+          {
+            "name": "Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Newly Added Product",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "60,000 Puffs": {
+        "price": 32.99,
+        "flavours": [
+          {
+            "name": "Bomb Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Juicy Peach",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "Alpha Puff 80K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Arctic Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Atomic Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "BET Blueberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Bomb Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Bussin Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Blast",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Pom Fusion",
+            "type": "non-ice"
+          },
+          {
+            "name": "Extreme Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Groovy Grape Passionfruit",
+            "type": "non-ice"
+          },
+          {
+            "name": "Jumpin' Juicy Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mad Mango Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mango Tornado",
+            "type": "non-ice"
+          },
+          {
+            "name": "Meta Melon Citrus",
+            "type": "non-ice"
+          },
+          {
+            "name": "Packin' Peach Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pineapple Peach Paradise",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink Bomb",
+            "type": "non-ice"
+          },
+          {
+            "name": "Primo Pina Colada",
+            "type": "non-ice"
+          },
+          {
+            "name": "S. Blueberry Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "S. Cherry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "S. Strawberry Kiwi",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Str8up Strawberry Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super Spearmint",
+            "type": "ice"
+          },
+          {
+            "name": "Supreme Strawberry Kiwi",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wildberry Bomb",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild White Grape",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "Beast Mode Max Puff 60K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Bangin' Blood Orange",
+            "type": "non-ice"
+          },
+          {
+            "name": "Bomb Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Bussin Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "California Cherry Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Extreme Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Flippin' Fruit Flash",
+            "type": "non-ice"
+          },
+          {
+            "name": "Fizzy Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Groovy Grape Passionfruit",
+            "type": "non-ice"
+          },
+          {
+            "name": "Gusto Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Orange Sparkle",
+            "type": "non-ice"
+          },
+          {
+            "name": "Punch",
+            "type": "non-ice"
+          },
+          {
+            "name": "Purple Sparkle",
+            "type": "non-ice"
+          },
+          {
+            "name": "Ragin' Razz Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Red Lightning",
+            "type": "non-ice"
+          },
+          {
+            "name": "Sic Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Slammin' STS",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super S. Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Supreme Strawberry Kiwi",
+            "type": "non-ice"
+          },
+          {
+            "name": "Trippin' Triple Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Weekend Watermelon",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "Twelve Monkeys 60K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Hakuna",
+            "type": "non-ice"
+          },
+          {
+            "name": "Matata",
+            "type": "non-ice"
+          },
+          {
+            "name": "Tropika",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "Unleashed 60K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Epic Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Cherry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Peppermint",
+            "type": "ice"
+          },
+          {
+            "name": "Epic Sour Berries",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Strawberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Mango",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Elf Bar": {
+      "BC Pro 80K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blackberry Cranberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Green Apple Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Lemon Lime",
+            "type": "non-ice"
+          },
+          {
+            "name": "Kiwi Passion Fruit Guava",
+            "type": "non-ice"
+          },
+          {
+            "name": "Kiwi Dragon Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Lychee Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Miami Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Pineapple Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Mango Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Kiwi",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Watermelon Peach Frost",
+            "type": "ice"
+          }
+        ]
+      },
+      "GH20000 20K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blueberry Pear",
+            "type": "non-ice"
+          },
+          {
+            "name": "Berry Blast",
+            "type": "non-ice"
+          },
+          {
+            "name": "Green Apple Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Ice Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Miami Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Mango Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Banana",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "70K Puffs": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Sakura Grape Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Drip'n": {
+      "Daily 100K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Green Apple Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Watermelon Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mango Peach Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Mango Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pineapple Coconut Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pink Lemon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Banana Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Dragonfruit Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Kiwi Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Watermelon Ice",
+            "type": "ice"
+          }
+        ]
+      },
+      "Evo 63K": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Baja Splash Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Classic Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Electric Fruit Blast",
+            "type": "non-ice"
+          },
+          {
+            "name": "Fresh Mint Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Hawaiian Storm Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Mango Peach Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Orange Sparkle Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pineapple Coconut Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pink Lemon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "R.B. Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Raspberry Blast Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Raspberry Peach Mango Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Banana Mango Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Triple Berry",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "Super Value 8mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Electric Fruit Blast",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Raspberry Peach Mango Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Snazzy S Storm",
+            "type": "non-ice"
+          },
+          {
+            "name": "Triple Berry",
+            "type": "non-ice"
+          }
+        ]
+      }
+    }
+  },
+  "pods": {
+    "Ripper X by RuffPuff": {
+      "75K (75,000 Puffs)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blood Orange Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Raspberry Cherry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Bomb Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Bubbly Strawberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "C. Macchiato",
+            "type": "non-ice"
+          },
+          {
+            "name": "Canada",
+            "type": "non-ice"
+          },
+          {
+            "name": "Classico Cherry Ice",
+            "type": "ice"
+          },
+          {
+            "name": "D.P",
+            "type": "non-ice"
+          },
+          {
+            "name": "D.P Cherry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Fruit Bomb",
+            "type": "non-ice"
+          },
+          {
+            "name": "Fruit Ranger",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Hawaiian Red",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mango Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "N Rainbow",
+            "type": "non-ice"
+          },
+          {
+            "name": "Orange Fizz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Rings Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Strawberry Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peachy Fuz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink Bomb Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Purple Fizz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Rainbow",
+            "type": "non-ice"
+          },
+          {
+            "name": "S Berries",
+            "type": "non-ice"
+          },
+          {
+            "name": "Skt Wild Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Sour Blue Razz Catchy Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sour Cherry B.G",
+            "type": "non-ice"
+          },
+          {
+            "name": "Sour Tropical Catchy Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Spritz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Vanilla Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Swedish",
+            "type": "non-ice"
+          },
+          {
+            "name": "Triple Berry Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Ultimate Fruit Punch",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon Sour Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "White G.B",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild White Grape Iced",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Level X M Series (Flavour Beast)": {
+      "160K (160,000 Puffs)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Extreme Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Flippin' Fruit Flash",
+            "type": "non-ice"
+          },
+          {
+            "name": "Groovy Grape Passionfruit",
+            "type": "non-ice"
+          },
+          {
+            "name": "Gusto Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mad Mango Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink Bomb",
+            "type": "non-ice"
+          },
+          {
+            "name": "Ragin' Razz Mango",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "120K (120,000 Puffs)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Bussin Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "S. Orange Lime",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Level X M Series Unleashed": {
+      "120K (120,000 Puffs)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Epic Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Peppermint",
+            "type": "ice"
+          },
+          {
+            "name": "Epic Peach Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Strawberry Watermelon",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Level X M Series Drip'n": {
+      "120K (120,000 Puffs)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Baja Green D Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Cherry Classic Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Orange Sparkle Ice",
+            "type": "ice"
+          },
+          {
+            "name": "R.B. Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Flavour Beast Unleashed": {
+      "60K (60,000 Puffs)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Epic Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Cherry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Peach Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Peppermint",
+            "type": "ice"
+          },
+          {
+            "name": "Epic Sour Berries",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Strawberry Watermelon",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Level X Boost / Flavour Beast": {
+      "25K (25,000 Puffs)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Epic Apple Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Peach Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Strawberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Blue Razz Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Level X G2 Ultra (Flavour Beast)": {
+      "50K (50,000 Puffs)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Birthday Confetti",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Raspberry Cherry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Bomb Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Bussin Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Blast",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Peppermint",
+            "type": "ice"
+          },
+          {
+            "name": "Extreme Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Flippin' Fruit Flash",
+            "type": "non-ice"
+          },
+          {
+            "name": "Frizzy Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Fruity G Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Groovy Grape Passionfruit",
+            "type": "non-ice"
+          },
+          {
+            "name": "Gusto Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Gusto Gushin Cherry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mad Mango Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Ragin' Razz Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "R.B.",
+            "type": "non-ice"
+          },
+          {
+            "name": "S. Blueberry Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "S. Cherry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "S. Orange Lime",
+            "type": "non-ice"
+          },
+          {
+            "name": "Sic Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Smooth Tobacco",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super S. Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super S. Blueberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super S. Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super Spearmint",
+            "type": "ice"
+          },
+          {
+            "name": "Trippin' Triple Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Vanilla Classic",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon G",
+            "type": "non-ice"
+          },
+          {
+            "name": "Weekend Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild White Grape",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Level X G2 Ultra (Twelve Monkeys)": {
+      "50K (50,000 Puffs)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Hakuna",
+            "type": "non-ice"
+          },
+          {
+            "name": "Harambae",
+            "type": "non-ice"
+          },
+          {
+            "name": "Kanzi",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mangabeys",
+            "type": "non-ice"
+          },
+          {
+            "name": "Matata",
+            "type": "non-ice"
+          },
+          {
+            "name": "Tropika",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Level X G2 Ultra (Drip'n)": {
+      "50K (50,000 Puffs)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Canada D Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Electric Fruit Blast",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mango Peach Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Canada D Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Red Classic Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Snazzy S Storm",
+            "type": "non-ice"
+          },
+          {
+            "name": "Spritz Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "STLTH Loop Max": {
+      "70K (70,000 Puffs)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana Berry Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Lemon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Lime Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Cherry Watermelon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Double Apple Shisha",
+            "type": "non-ice"
+          },
+          {
+            "name": "Green Apple Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Mango Pineapple Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Blue Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Peach Mango Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Pineapple Peach Razz Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Razz Apple Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Kiwi",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Mango Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Strawnana Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Tropical Storm Ice",
+            "type": "ice"
+          },
+          {
+            "name": "White Grape Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "STLTH Loop": {
+      "25K (25,000 Puffs)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blood Orange Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Razz Lemon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blueberry Kiwi",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Grape Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Cherry Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Green Apple Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "White Grape Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Z-Pods": {
+      "20mg (3x2mL)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Berry Mix",
+            "type": "non-ice"
+          },
+          {
+            "name": "BF",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Burst Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Cocolicious",
+            "type": "non-ice"
+          },
+          {
+            "name": "Fruit Clouds",
+            "type": "non-ice"
+          },
+          {
+            "name": "Fruit Nectar",
+            "type": "non-ice"
+          },
+          {
+            "name": "Fruit Nectar Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Fun Multipack",
+            "type": "non-ice"
+          },
+          {
+            "name": "Guava Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Hawaiian Fruit Nectar",
+            "type": "non-ice"
+          },
+          {
+            "name": "Ice Grape",
+            "type": "ice"
+          },
+          {
+            "name": "Ice Pineapple",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach",
+            "type": "ice"
+          },
+          {
+            "name": "Mango Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Pink Glubule",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "SB",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Kiwi",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawnana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Tobacco",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Wiggly B Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Wild Berry Burst",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wings",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Pop Hit Hybrid": {
+      "20mg (3x2mL)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blazin Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Spirit",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blueberry Kiwi Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Blueberry Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Canadian Tobacco",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Frost",
+            "type": "ice"
+          },
+          {
+            "name": "Chill",
+            "type": "ice"
+          },
+          {
+            "name": "Chilled B-Blend",
+            "type": "ice"
+          },
+          {
+            "name": "Chilled Blue Razz",
+            "type": "ice"
+          },
+          {
+            "name": "Cool Menthol",
+            "type": "ice"
+          },
+          {
+            "name": "Fruit Kick",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape Rush",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape Rush Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Iced Berry Blast",
+            "type": "ice"
+          },
+          {
+            "name": "Mango Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mighty Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Mixed Berries",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Prism Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Rootstock",
+            "type": "non-ice"
+          },
+          {
+            "name": "Rush",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Tropical Blast",
+            "type": "non-ice"
+          },
+          {
+            "name": "Tropical Chill",
+            "type": "ice"
+          },
+          {
+            "name": "True North Sparkle",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Pop Hit Hybrid G.O.A.T": {
+      "20mg (3x2mL)": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Ch-Yu",
+            "type": "non-ice"
+          },
+          {
+            "name": "GB Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Watermelon Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    }
+  },
+  "juice": {
+    "Flavour Drop Freebase": {
+      "3mg 60mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blueberry Watermelon Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Bomb Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Burst Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Classic Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Extreme Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Frozen Clouds",
+            "type": "ice"
+          },
+          {
+            "name": "Frozen Pineapple",
+            "type": "ice"
+          },
+          {
+            "name": "Icy Blue Razz",
+            "type": "ice"
+          },
+          {
+            "name": "Juicy Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Moon Rocket",
+            "type": "non-ice"
+          },
+          {
+            "name": "Orange Peach Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sour Grape Freeze",
+            "type": "ice"
+          },
+          {
+            "name": "Strawnana Chill",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Kiwi Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Watermelon Honeydew Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Flavour Drop Salt Nic": {
+      "20mg 60mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana Breeze",
+            "type": "non-ice"
+          },
+          {
+            "name": "Bomb Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Frozen Belts",
+            "type": "ice"
+          },
+          {
+            "name": "Frozen Clouds",
+            "type": "ice"
+          },
+          {
+            "name": "Icy Blue Razz",
+            "type": "ice"
+          },
+          {
+            "name": "Moon Rocket",
+            "type": "non-ice"
+          },
+          {
+            "name": "Sour Blue Cherry Ice",
+            "type": "ice"
+          },
+          {
+            "name": "Sour Grape Freeze",
+            "type": "ice"
+          },
+          {
+            "name": "Strawberry Kiwi Ice",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Brew House": {
+      "20mg 30mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Cafe Del Latte",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mocha Mocha",
+            "type": "non-ice"
+          },
+          {
+            "name": "Sugar Rush",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "ORO": {
+      "20mg 30mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Ancho Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Fresa Loco",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Chill": {
+      "20mg 30mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Apple Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink Dream",
+            "type": "non-ice"
+          },
+          {
+            "name": "Punch",
+            "type": "non-ice"
+          },
+          {
+            "name": "Purple Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Raspberry Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Raspberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Banana",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Flavour Beast Salts": {
+      "0mg 30mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Bomb Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Trippin' Triple Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Weekend Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild White Grape",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "10mg 30mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Bomb Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Bussin Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Dreamy Dragonfruit Lychee",
+            "type": "non-ice"
+          },
+          {
+            "name": "Extreme Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Flippin' Fruit Flash",
+            "type": "non-ice"
+          },
+          {
+            "name": "Gusto Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Packin' Peach Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Sic Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Trippin' Triple Berry",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "20mg 30mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blastin' Banana Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blessed Blueberry Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Blue Raspberry Cherry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Bomb Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Boss Blueberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Bussin Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Cherry Blast",
+            "type": "non-ice"
+          },
+          {
+            "name": "Churned Peanut",
+            "type": "non-ice"
+          },
+          {
+            "name": "Extreme Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Flippin' Fruit Flash",
+            "type": "non-ice"
+          },
+          {
+            "name": "Frizzy Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grapplin' Grape Sour Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Groovy Grape Passionfruit",
+            "type": "non-ice"
+          },
+          {
+            "name": "Gusto Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Hawaiian Red",
+            "type": "non-ice"
+          },
+          {
+            "name": "Honeydew Pineapple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Kewl Kiwi Passionfruit",
+            "type": "non-ice"
+          },
+          {
+            "name": "Lit Lychee Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mad Mango Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Orange Whirl",
+            "type": "non-ice"
+          },
+          {
+            "name": "Packin' Peach Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pineapple Coconut",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pineapple Passionfruit",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink Bomb",
+            "type": "non-ice"
+          },
+          {
+            "name": "Ragin' Razz Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Slammin' STS",
+            "type": "non-ice"
+          },
+          {
+            "name": "Sour B.G.",
+            "type": "non-ice"
+          },
+          {
+            "name": "Str8 Up Strawberry Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Cherry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Raspberry Blueberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super S. Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super S. Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super S. Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super Sour Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super Sour Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super Sour Blueberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super Sour Pineapple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super Spearmint",
+            "type": "ice"
+          },
+          {
+            "name": "Tangy Berries",
+            "type": "non-ice"
+          },
+          {
+            "name": "Trippin' Triple Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Twisted Tropical KO",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon G",
+            "type": "non-ice"
+          },
+          {
+            "name": "White G.B.",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wicked White Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild White Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Winnin' Winterberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Woke Watermelon Tropica",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "20mg 60mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Bangin' Blood Orange",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blazin' Banana Blackberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blessed Blueberry Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Bomb Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Boss Blueberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Bussin Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Dreamy Dragonfruit Lychee",
+            "type": "non-ice"
+          },
+          {
+            "name": "Extreme Mint",
+            "type": "ice"
+          },
+          {
+            "name": "Famous Fruit KO",
+            "type": "non-ice"
+          },
+          {
+            "name": "Groovy Grape Passionfruit",
+            "type": "non-ice"
+          },
+          {
+            "name": "Gusto Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Lit Lychee Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Loco Cocoa Latte",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mad Mango Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Packin' Peach Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Ragin' Razz Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Savage Strawberry Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Sic Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Str8 Up Strawberry Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super S. Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super Sour Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super Sour Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Super Sour Pineapple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Trippin' Triple Berry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon G",
+            "type": "non-ice"
+          },
+          {
+            "name": "Weekend Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wicked White Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild White Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Woke Watermelon Tropica",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Flavour Beast Unleashed Salts": {
+      "20mg 30mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Epic Blue Razz",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Fruit Bomb",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Epic Peach Mango",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Flavour Beast Unleashed Cravin Salts": {
+      "20mg 30mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Killa Vanilla",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Chill",
+            "type": "ice"
+          }
+        ]
+      }
+    },
+    "Flavour Beast Cravin Series Salts": {
+      "20mg 30mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Pistachio Dream",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Dream Crunch",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Twelve Monkeys Iced Salts": {
+      "20mg 30mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Hakuna",
+            "type": "non-ice"
+          },
+          {
+            "name": "Kanzi",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mangabeys",
+            "type": "non-ice"
+          },
+          {
+            "name": "Matata",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Lemon Drop Freebase": {
+      "0mg 60mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "3mg 60mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Double Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink",
+            "type": "non-ice"
+          },
+          {
+            "name": "Punch",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry Kiwi",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "White Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild Berry",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "3mg 100mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild Berry",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "6mg 60mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blood Orange",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Double Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink",
+            "type": "non-ice"
+          },
+          {
+            "name": "Punch",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "White Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild Berry",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "6mg 100mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink",
+            "type": "non-ice"
+          },
+          {
+            "name": "Punch",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild Berry",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "12mg 60mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blood Orange",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pineapple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink",
+            "type": "non-ice"
+          },
+          {
+            "name": "Punch",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild Berry",
+            "type": "non-ice"
+          }
+        ]
+      }
+    },
+    "Lemon Drop Salt Nic": {
+      "12mg 30mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blood Orange",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blueberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Double Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pineapple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink",
+            "type": "non-ice"
+          },
+          {
+            "name": "Punch",
+            "type": "non-ice"
+          },
+          {
+            "name": "Rainbow",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild Berry",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "20mg 30mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Banana",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blood Orange",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blueberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Double Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Grape",
+            "type": "non-ice"
+          },
+          {
+            "name": "Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Lychee",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pineapple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink",
+            "type": "non-ice"
+          },
+          {
+            "name": "Punch",
+            "type": "non-ice"
+          },
+          {
+            "name": "Rainbow",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild Berry",
+            "type": "non-ice"
+          }
+        ]
+      },
+      "20mg 60mL": {
+        "price": null,
+        "flavours": [
+          {
+            "name": "Blue Raspberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Double Lemon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Green Apple",
+            "type": "non-ice"
+          },
+          {
+            "name": "Mango",
+            "type": "non-ice"
+          },
+          {
+            "name": "Peach",
+            "type": "non-ice"
+          },
+          {
+            "name": "Pink",
+            "type": "non-ice"
+          },
+          {
+            "name": "Punch",
+            "type": "non-ice"
+          },
+          {
+            "name": "Strawberry",
+            "type": "non-ice"
+          },
+          {
+            "name": "Watermelon",
+            "type": "non-ice"
+          },
+          {
+            "name": "Wild Berry",
+            "type": "non-ice"
+          }
+        ]
+      }
+    }
+  },
+  "other": {}
+}

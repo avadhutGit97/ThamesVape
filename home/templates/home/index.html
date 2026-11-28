@@ -2,109 +2,400 @@
 {% load static %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'home/css/home.css' %}">
+<style>
+    /* CanVape Clean White Theme Homepage Styles */
+    .hero-banner-section {
+        background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+                    linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+        border-bottom: 1px solid #e5e7eb;
+        padding: 50px 0 60px;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: #059669;
+        font-weight: 800;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 50px;
+    }
+
+    .hero-heading {
+        font-size: 2.8rem;
+        font-weight: 800;
+        color: #111827;
+        letter-spacing: -1px;
+        line-height: 1.15;
+    }
+
+    .hero-heading span {
+        color: #10b981;
+    }
+
+    .hero-subtext {
+        font-size: 1.1rem;
+        color: #6b7280;
+        max-width: 580px;
+        line-height: 1.6;
+    }
+
+    .trust-badge-box {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 20px;
+        transition: transform 0.2s, box-shadow 0.2s;
+        height: 100%;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .trust-badge-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+        border-color: #10b981;
+    }
+
+    .trust-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        margin-bottom: 12px;
+    }
+
+    /* Clean 5 Category Cards */
+    .cv-cat-tile {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 24px 20px;
+        text-align: center;
+        display: block;
+        text-decoration: none !important;
+        transition: all 0.2s ease;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        height: 100%;
+    }
+
+    .cv-cat-tile:hover {
+        transform: translateY(-3px);
+        border-color: #10b981;
+        box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.15);
+    }
+
+    .cv-cat-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        background: #f0fdf4;
+        color: #10b981;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        transition: transform 0.2s ease;
+    }
+
+    .cv-cat-tile:hover .cv-cat-icon {
+        transform: scale(1.1);
+        background: #10b981;
+        color: #ffffff;
+    }
+
+    .cv-cat-name {
+        color: #111827;
+        font-weight: 800;
+        font-size: 1.15rem;
+        margin: 0;
+    }
+
+    .cv-cat-desc {
+        color: #6b7280;
+        font-size: 0.85rem;
+        margin-top: 4px;
+    }
+
+    /* Brand Card */
+    .cv-brand-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 16px 20px;
+        text-align: center;
+        color: #111827;
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all 0.2s;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .cv-brand-card:hover {
+        border-color: #10b981;
+        color: #10b981;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #111827;
+        letter-spacing: -0.5px;
+        margin: 0;
+    }
+
+    .section-subtitle {
+        color: #6b7280;
+        font-size: 0.95rem;
+        margin-top: 4px;
+    }
+</style>
 {% endblock %}
 
 {% block content %}
-    
-    <div class="hero-image-container bg-black mb-3">
-    
-        <div class="hero-animation index-hero-image mx-auto">
+<!-- 1. Hero Banner Section -->
+<section class="hero-banner-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12 col-lg-7 mb-4 mb-lg-0">
+                <div class="hero-badge mb-3">
+                    <i class="fa-solid fa-bolt mr-2"></i> ThamesVape - Canada's Premier Vape Store
+                </div>
+                <h1 class="hero-heading mb-3">
+                    Authentic <span>Disposable Vapes</span> & Premium E-Liquid
+                </h1>
+                <p class="hero-subtext mb-4">
+                    Explore our curated collection of high-capacity disposables from Orbito, Flavour Beast, and STLTH Geek Bar. 100% genuine Canadian stock with fast, discreet shipping.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'products' %}?category=disposables" class="btn btn-cv-green btn-lg font-weight-bold px-4 py-2 mr-2 mb-2">
+                        <i class="fa-solid fa-fire mr-1"></i> Shop Disposables
+                    </a>
+                    <a href="{% url 'products' %}" class="btn btn-outline-secondary btn-lg font-weight-bold px-4 py-2 mb-2" style="border-radius: 6px;">
+                        Browse All Products &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5 text-center">
+                {% if featured_disposables %}
+                    <div class="p-4 bg-white rounded border shadow-sm text-left">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge badge-success font-weight-bold px-2 py-1">FEATURED PRODUCT</span>
+                            <span class="text-muted small">In Stock</span>
+                        </div>
+                        <div class="text-center p-3 my-2 bg-light rounded" style="min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <img src="{% if featured_disposables.0.image %}{{ featured_disposables.0.image.url }}{% else %}{{ featured_disposables.0.image_url }}{% endif %}" 
+                                 alt="{{ featured_disposables.0.name }}" class="img-fluid" style="max-height: 180px; object-fit: contain;">
+                        </div>
+                        <span class="small font-weight-bold text-success text-uppercase">{{ featured_disposables.0.brand }}</span>
+                        <h4 class="h6 font-weight-bold text-dark my-1">{{ featured_disposables.0.name }}</h4>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="h5 font-weight-bold text-dark m-0">€{{ featured_disposables.0.price|floatformat:2 }}</span>
+                            <a href="{% url 'product_detail' featured_disposables.0.slug %}" class="btn btn-sm btn-cv-green font-weight-bold px-3">
+                                View Details &rarr;
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
         </div>
-        
     </div>
+</section>
 
-    <main class="container-fluid no-gutters mx-auto">
+<!-- 2. Trust Badges -->
+<section class="py-4 bg-white border-bottom">
+    <div class="container">
+        <div class="row">
+            <div class="col-6 col-lg-3 mb-3 mb-lg-0">
+                <div class="trust-badge-box">
+                    <div class="trust-icon">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="h6 font-weight-bold text-dark m-0">Fast Free Shipping</h3>
+                    <p class="text-muted small m-0 mt-1">Orders over €{{ free_shipping_qualifier }} qualify for expedited delivery</p>
+                </div>
+            </div>
 
-        <div class="text-center">
-            <a href="{% url 'products' %}" class="btn btn-lg btn-warning font-weight-bold border border-dark px-5"> Shop Now!</a>
+            <div class="col-6 col-lg-3 mb-3 mb-lg-0">
+                <div class="trust-badge-box">
+                    <div class="trust-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                        <i class="fa-solid fa-shield-check"></i>
+                    </div>
+                    <h3 class="h6 font-weight-bold text-dark m-0">100% Authentic Brands</h3>
+                    <p class="text-muted small m-0 mt-1">Directly sourced Orbito, STLTH & Flavour Beast</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3 mb-3 mb-lg-0">
+                <div class="trust-badge-box">
+                    <div class="trust-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <h3 class="h6 font-weight-bold text-dark m-0">19+ Age Verified</h3>
+                    <p class="text-muted small m-0 mt-1">Strict Canadian youth compliance and secure age verification</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3 mb-3 mb-lg-0">
+                <div class="trust-badge-box">
+                    <div class="trust-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="h6 font-weight-bold text-dark m-0">Best Price Promise</h3>
+                    <p class="text-muted small m-0 mt-1">Direct manufacturer pricing and bundle discounts</p>
+                </div>
+            </div>
         </div>
-        <div class="row mx-auto mt-4">
-            
-            <div class="col-lg-1"></div>
-            
-            <div class="col-sm-6 col-lg-5 mb-3">
+    </div>
+</section>
 
-                <a href="{% url 'products' %}?category=vaping_devices" aria-label="Takes you to the Vaping device products">
-                    
-                    <div id="devices" class="home-card card shadow rounded-0 border-red">
-                    
-                        <div class="overlay d-flex align-items-center justify-content-center">
-                    
-                            <h2 class="text-light text-center">Vaping Devices</h2>
-                    
-                        </div>
-                    
-                    </div>
-                
-                </a>
-            
+<!-- 3. Shop by Category (The 5 Core Categories) -->
+<section class="py-5 bg-light border-bottom">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="section-title">Shop by Category</h2>
+                <p class="section-subtitle">Select from our 5 core vape departments</p>
             </div>
-            
-            <div class="col-sm-6 col-lg-5 mb-3">
-            
-                <a href="{% url 'products' %}?category=e_liquids" aria-label="Takes you to the e-liquid products">
-            
-                    <div id="vape-juice" class="home-card card shadow rounded-0 border-red">
-                        
-                        <div class="overlay d-flex align-items-center justify-content-center">
-                        
-                            <h2 class="text-light text-center">E-liquids</h2>
-                        
-                        </div>
-
-                    </div>
-
-                </a>
-
-            </div>
-
-            <div class="col-lg-1"></div>
-
-        </div>
-
-        <div class="row mx-auto mb-4">
-
-            <div class="col-lg-1"></div>
-
-            <div class="col-sm-6 col-lg-5 mb-3">
-
-                <a href="{% url 'products' %}?category=tanks_and_coils" aria-label="Takes you to the tanks and coils products">
-                    
-                    <div id="tanks-and-coils" class="home-card card shadow rounded-0 border-red">
-
-                        <div class="overlay d-flex align-items-center justify-content-center ">
-
-                            <h2 class="text-light text-center">Tanks and Coils</h2>
-
-                        </div>
-
-                    </div>
-
-                </a>
-
-            </div>
-
-            <div class="col-sm-6 col-lg-5 mb-3">
-
-                <a href="{% url 'products' %}?category=batteries_and_accessories" aria-label="Takes you to the Batteries and Accessories products">
-                    
-                    <div id="bats-and-accessories" class="home-card card shadow rounded-0 border-red">
-                        
-                        <div class="overlay d-flex align-items-center justify-content-center ">
-
-                            <h2 class="text-light text-center">Batteries and Accessories</h2>
-
-                        </div>
-
-                    </div>
-                </a>
-
-            </div>
-
-            <div class="col-lg-1"></div>
-
+            <a href="{% url 'products' %}" class="btn btn-outline-secondary btn-sm font-weight-bold" style="border-radius: 6px;">
+                View Catalog &rarr;
+            </a>
         </div>
 
-    </main>
+        <div class="row">
+            <!-- 1. Disposables -->
+            <div class="col-12 col-sm-6 col-lg mb-3">
+                <a href="{% url 'products' %}?category=disposables" class="cv-cat-tile">
+                    <div class="cv-cat-icon">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <h3 class="cv-cat-name">Disposables</h3>
+                    <p class="cv-cat-desc">Orbito, Flavour Beast, STLTH Geek Bar</p>
+                </a>
+            </div>
+
+            <!-- 2. Pods -->
+            <div class="col-12 col-sm-6 col-lg mb-3">
+                <a href="{% url 'products' %}?category=pods" class="cv-cat-tile">
+                    <div class="cv-cat-icon">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <h3 class="cv-cat-name">Pods</h3>
+                    <p class="cv-cat-desc">Pre-filled and replacement pods</p>
+                </a>
+            </div>
+
+            <!-- 3. Juice -->
+            <div class="col-12 col-sm-6 col-lg mb-3">
+                <a href="{% url 'products' %}?category=juice" class="cv-cat-tile">
+                    <div class="cv-cat-icon">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="cv-cat-name">Juice</h3>
+                    <p class="cv-cat-desc">Nic salts and premium e-liquids</p>
+                </a>
+            </div>
+
+            <!-- 4. Devices -->
+            <div class="col-12 col-sm-6 col-lg mb-3">
+                <a href="{% url 'products' %}?category=devices" class="cv-cat-tile">
+                    <div class="cv-cat-icon">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="cv-cat-name">Devices</h3>
+                    <p class="cv-cat-desc">Vape kits, pod systems & mods</p>
+                </a>
+            </div>
+
+            <!-- 5. Other -->
+            <div class="col-12 col-sm-6 col-lg mb-3">
+                <a href="{% url 'products' %}?category=other" class="cv-cat-tile">
+                    <div class="cv-cat-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="cv-cat-name">Other</h3>
+                    <p class="cv-cat-desc">Accessories, chargers & hardware</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Disposables Brands Showcase (Orbito, STLTH Geek Bar, Flavour Beast) -->
+<section class="py-5 bg-white border-bottom">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <span class="badge badge-success font-weight-bold px-2 py-1 mb-2">FEATURED BRANDS</span>
+                <h2 class="section-title">Top Disposable Brands</h2>
+                <p class="section-subtitle">Explore authentic high-capacity disposable lines</p>
+            </div>
+            <a href="{% url 'products' %}?category=disposables" class="btn btn-outline-success btn-sm font-weight-bold" style="border-radius: 6px;">
+                All Disposables &rarr;
+            </a>
+        </div>
+
+        <div class="row">
+            {% for b in disposable_brands %}
+                <div class="col-12 col-md-4 mb-3">
+                    <a href="{% url 'products' %}?category=disposables&subcategory={{ b.name }}" class="cv-brand-card">
+                        <div>
+                            <span class="d-block text-dark font-weight-bold">{{ b.friendly_name|default:b.name }}</span>
+                            <span class="text-muted small">View all flavours &rarr;</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-success"></i>
+                    </a>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <p class="text-muted">Brands will appear here once added in the Admin Portal.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 5. Featured Disposables & Live Products -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <span class="badge badge-warning text-dark font-weight-bold px-2 py-1 mb-2">BEST SELLERS</span>
+                <h2 class="section-title">Trending Flavours & Products</h2>
+                <p class="section-subtitle">Real-time inventory directly synchronized with our store catalog</p>
+            </div>
+            <a href="{% url 'products' %}" class="btn btn-outline-secondary btn-sm font-weight-bold" style="border-radius: 6px;">
+                View All ({{ recent_products|length }}) &rarr;
+            </a>
+        </div>
+
+        <div class="row">
+            {% for prod in recent_products %}
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4 mb-4 d-flex align-items-stretch">
+                    {% include "products/includes/components/product-card.html" with product=prod %}
+                </div>
+            {% empty %}
+                <div class="col-12 text-center py-5">
+                    <p class="text-muted">No products available at the moment. Add products via the <a href="{% url 'dashboard_product_add' %}" class="text-success font-weight-bold">Admin Portal</a>.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
 {% endblock %}

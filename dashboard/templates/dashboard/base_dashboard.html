@@ -1,0 +1,499 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThamesVape Admin Dashboard - {{ page_title }}</title>
+    <!-- Bootstrap 4 CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --cv-bg: #090d16;
+            --cv-card: #111827;
+            --cv-card-border: #1f2937;
+            --cv-sidebar: #0b1120;
+            --cv-sidebar-border: #1e293b;
+            --cv-accent: #10b981;
+            --cv-accent-glow: rgba(16, 185, 129, 0.2);
+            --cv-neon: #d4f039;
+            --cv-warning: #f59e0b;
+            --cv-danger: #ef4444;
+            --cv-text-primary: #f9fafb;
+            --cv-text-muted: #9ca3af;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--cv-bg);
+            color: var(--cv-text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            background-color: var(--cv-sidebar);
+            border-right: 1px solid var(--cv-sidebar-border);
+            min-height: 100vh;
+            width: 260px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-brand {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--cv-sidebar-border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .sidebar-brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 14px var(--cv-accent-glow);
+        }
+
+        .sidebar-brand-text {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: #fff;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        .sidebar-brand-text span {
+            color: var(--cv-neon);
+        }
+
+        .sidebar-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(212, 240, 57, 0.15);
+            color: var(--cv-neon);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 240, 57, 0.3);
+            margin-left: auto;
+        }
+
+        .sidebar-nav {
+            padding: 20px 12px;
+            list-style: none;
+            margin: 0;
+        }
+
+        .sidebar-header {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6b7280;
+            padding: 12px 14px 6px;
+        }
+
+        .sidebar-nav-item {
+            margin-bottom: 4px;
+        }
+
+        .sidebar-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: var(--cv-text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none !important;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-nav-link:hover {
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-nav-link.active {
+            color: #fff;
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05));
+            border-left: 3px solid var(--cv-accent);
+        }
+
+        .sidebar-nav-link i {
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-nav-link.active i {
+            color: var(--cv-accent);
+        }
+
+        .sidebar-footer {
+            padding: 16px 14px;
+            border-top: 1px solid var(--cv-sidebar-border);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: var(--cv-sidebar);
+        }
+
+        /* Main Content Layout */
+        .main-wrapper {
+            margin-left: 260px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-navbar {
+            background-color: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--cv-card-border);
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        .dashboard-content {
+            padding: 28px;
+            flex: 1;
+        }
+
+        /* UI Cards */
+        .cv-card {
+            background-color: var(--cv-card);
+            border: 1px solid var(--cv-card-border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cv-card:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Buttons */
+        .btn-cv-primary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 18px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px var(--cv-accent-glow);
+        }
+
+        .btn-cv-primary:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .btn-cv-outline {
+            background: transparent;
+            color: var(--cv-text-muted);
+            border: 1px solid var(--cv-card-border);
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 8px 16px;
+            transition: all 0.2s;
+        }
+
+        .btn-cv-outline:hover {
+            color: #fff;
+            border-color: #4b5563;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Form elements & Dropdown Styling - High Contrast Visibility & Proper Alignment */
+        .cv-input {
+            background-color: #1e293b !important;
+            border: 1.5px solid #475569 !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.95rem;
+            line-height: 1.5 !important;
+            height: 44px !important;
+            box-sizing: border-box !important;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea.cv-input {
+            height: auto !important;
+            min-height: 80px;
+        }
+
+        select.cv-input,
+        select.form-control.cv-input {
+            background-color: #1e293b !important;
+            border: 1.5px solid #475569 !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            border-radius: 8px;
+            font-size: 0.95rem !important;
+            line-height: 1.5 !important;
+            height: 44px !important;
+            min-height: 44px !important;
+            padding: 6px 38px 6px 14px !important;
+            box-sizing: border-box !important;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 14px center !important;
+            background-size: 16px !important;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+        }
+
+        .cv-input.form-control-sm,
+        select.cv-input.form-control-sm {
+            height: 38px !important;
+            min-height: 38px !important;
+            padding: 4px 34px 4px 10px !important;
+            font-size: 0.88rem !important;
+            background-position: right 10px center !important;
+        }
+
+        /* Text inputs without dropdown arrow */
+        input.cv-input,
+        textarea.cv-input {
+            background-image: none !important;
+            padding-right: 14px !important;
+        }
+
+        /* All option dropdown tags with visible contrast */
+        select.cv-input option,
+        select.form-control.cv-input option,
+        select option {
+            background-color: #0f172a !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            font-size: 0.95rem !important;
+            padding: 10px 14px !important;
+        }
+
+        select.cv-input option:checked,
+        select.form-control.cv-input option:checked {
+            background-color: #10b981 !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+        }
+
+        .cv-input:focus,
+        select.cv-input:focus,
+        select.form-control.cv-input:focus {
+            background-color: #1e293b !important;
+            border-color: #10b981 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3) !important;
+            outline: none !important;
+        }
+
+        .cv-input::placeholder {
+            color: #94a3b8 !important;
+        }
+
+        /* Table Styling */
+        .cv-table {
+            width: 100%;
+            color: var(--cv-text-primary);
+            margin: 0;
+        }
+
+        .cv-table th {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+            color: #9ca3af;
+            border-bottom: 1px solid var(--cv-card-border);
+            padding: 14px 16px;
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .cv-table td {
+            padding: 16px;
+            vertical-align: middle;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+        }
+
+        .cv-table tr:hover td {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Product thumbnail */
+        .prod-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #1e293b;
+            border: 1px solid #334155;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            .main-wrapper {
+                margin-left: 0;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <a href="{% url 'dashboard_home' %}" class="sidebar-brand">
+            <div class="sidebar-brand-icon">
+                <i class="fa-solid fa-cloud"></i>
+            </div>
+            <div>
+                <h1 class="sidebar-brand-text">Thames<span>Vape</span></h1>
+            </div>
+            <span class="sidebar-badge">Admin</span>
+        </a>
+
+        <ul class="sidebar-nav">
+            <li class="sidebar-header">Core Management</li>
+            <li class="sidebar-nav-item">
+                <a href="{% url 'dashboard_home' %}" class="sidebar-nav-link {% if active_nav == 'management' %}active{% endif %}">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Management Interface</span>
+                </a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="{% url 'dashboard_products' %}" class="sidebar-nav-link {% if active_nav == 'products' %}active{% endif %}">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Inventory List</span>
+                </a>
+            </li>
+
+            <li class="sidebar-header mt-3">Store Orders</li>
+            <li class="sidebar-nav-item">
+                <a href="{% url 'dashboard_orders' %}" class="sidebar-nav-link {% if active_nav == 'orders' %}active{% endif %}">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Orders</span>
+                </a>
+            </li>
+
+            <li class="sidebar-header mt-3">Shortcuts</li>
+            <li class="sidebar-nav-item">
+                <a href="{% url 'products' %}" target="_blank" class="sidebar-nav-link">
+                    <i class="fa-solid fa-store"></i>
+                    <span>Visit Storefront</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ml-auto small text-muted"></i>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <div style="width: 34px; height: 34px; border-radius: 8px; background: #10b981; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 0.85rem;">
+                        A
+                    </div>
+                    <div class="ml-2 overflow-hidden" style="max-width: 120px;">
+                        <p class="m-0 font-weight-bold text-white small text-truncate">Administrator</p>
+                        <span class="text-success small font-weight-semibold">● Portal Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <!-- Top Navigation -->
+        <header class="top-navbar">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-dark d-lg-none mr-3" id="sidebarToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h2 class="h5 m-0 font-weight-bold text-white">{{ page_title }}</h2>
+                    <p class="m-0 text-muted small">Clean 4-Module Admin Management Interface</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center">
+                <a href="{% url 'dashboard_home' %}#addProductModule" class="btn btn-cv-primary mr-3">
+                    <i class="fa-solid fa-plus mr-1"></i> Add Product
+                </a>
+                <a href="{% url 'home' %}" target="_blank" class="btn btn-cv-outline d-none d-sm-inline-flex align-items-center">
+                    <i class="fa-solid fa-eye mr-2"></i> Live Store
+                </a>
+            </div>
+        </header>
+
+        <!-- Notification messages -->
+        {% if messages %}
+            <div class="px-4 pt-3">
+                {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Dashboard Body Content -->
+        <main class="dashboard-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <!-- Bootstrap and jQuery Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
+    <script>
+        $('#sidebarToggle').on('click', function() {
+            $('#sidebar').toggleClass('show');
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

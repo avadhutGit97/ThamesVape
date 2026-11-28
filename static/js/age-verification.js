@@ -31,14 +31,14 @@ let av_showmodal = function() {
 	var modal_regret_wrapper = $('<div id="modal_regret_wrapper" class="content_wrapper" style="display:none;"></div>');
 
 	// Question Content
-	var content_heading = $('<h2>Are you 18 or older?</h2>');
-	var content_buttons = $('<nav><ul><li><a href="#nothing" class="av_btn av_go btn btn-lg btn-outline-success" rel="yes">Yes</a></li><li><a href="#nothing" class="av_btn av_no btn btn-lg btn-outline-danger" rel="no">No</a></li></nav>');
-	var content_text = $('<p>You must verify that you are 18 years of age or older to enter this site.</p>');
+	var content_heading = $('<h2 class="text-white font-weight-bold mb-3"><i class="fa-solid fa-id-card text-success mr-2"></i>Age Verification (19+)</h2>');
+	var content_buttons = $('<nav class="my-4"><ul><li><a href="#nothing" class="av_btn av_go btn btn-lg btn-success font-weight-bold px-4 mr-2" rel="yes">I Am 19 Or Older</a></li><li><a href="#nothing" class="av_btn av_no btn btn-lg btn-outline-danger px-4" rel="no">I Am Under 19</a></li></nav>');
+	var content_text = $('<p class="small text-muted mb-0">Under Health Canada regulations and provincial law, you must be of legal smoking/vaping age (19+) to view and purchase products on ThamesVape.</p>');
 
 	// Regret Content
-	var regret_heading = $('<h2>We\'re Sorry!</h2>');
-	var regret_buttons = $('<nav><small class="pb-2">I hit the wrong button!</small> <ul><li><a href="#nothing" class="av_btn av_go btn btn-lg btn-outline-success" rel="yes">I\'m old enough!</a></li></ul></nav>');
-	var regret_text = $('<p>You must be 18 years of age or older to enter this site.</p>');
+	var regret_heading = $('<h2 class="text-danger font-weight-bold">Access Restricted</h2>');
+	var regret_buttons = $('<nav class="my-3"><small class="text-muted d-block pb-2">Selected the wrong button?</small> <ul><li><a href="#nothing" class="av_btn av_go btn btn-lg btn-outline-success font-weight-bold" rel="yes">Yes, I am 19 or older</a></li></ul></nav>');
+	var regret_text = $('<p class="text-muted">You must be 19 years of age or older to enter ThamesVape. Nicotine products are restricted to adults only.</p>');
 
 	modal_content_wrapper.append(content_heading, content_buttons, content_text);
 	modal_regret_wrapper.append(regret_heading, regret_buttons, regret_text);

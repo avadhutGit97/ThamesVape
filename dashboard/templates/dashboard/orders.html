@@ -1,0 +1,134 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block content %}
+<div class="cv-card mb-4">
+    <!-- Filter Bar & Search -->
+    <div class="row align-items-center">
+        <div class="col-12 col-lg-7 mb-3 mb-lg-0">
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'dashboard_orders' %}?status=all{% if search_query %}&q={{ search_query }}{% endif %}" 
+                   class="btn btn-sm {% if status_filter == 'all' %}btn-cv-primary{% else %}btn-cv-outline{% endif %} mr-1 mb-1">
+                    All ({{ status_counts.all }})
+                </a>
+                <a href="{% url 'dashboard_orders' %}?status=Received{% if search_query %}&q={{ search_query }}{% endif %}" 
+                   class="btn btn-sm {% if status_filter == 'Received' %}btn-cv-primary{% else %}btn-cv-outline{% endif %} mr-1 mb-1">
+                    Received ({{ status_counts.Received }})
+                </a>
+                <a href="{% url 'dashboard_orders' %}?status=Processing{% if search_query %}&q={{ search_query }}{% endif %}" 
+                   class="btn btn-sm {% if status_filter == 'Processing' %}btn-cv-primary{% else %}btn-cv-outline{% endif %} mr-1 mb-1">
+                    Processing ({{ status_counts.Processing }})
+                </a>
+                <a href="{% url 'dashboard_orders' %}?status=Dispatched{% if search_query %}&q={{ search_query }}{% endif %}" 
+                   class="btn btn-sm {% if status_filter == 'Dispatched' %}btn-cv-primary{% else %}btn-cv-outline{% endif %} mr-1 mb-1">
+                    Dispatched ({{ status_counts.Dispatched }})
+                </a>
+                <a href="{% url 'dashboard_orders' %}?status=On Hold{% if search_query %}&q={{ search_query }}{% endif %}" 
+                   class="btn btn-sm {% if status_filter == 'On Hold' %}btn-cv-primary{% else %}btn-cv-outline{% endif %} mr-1 mb-1">
+                    On Hold ({{ status_counts.On_Hold|default:status_counts|dictsort:'On Hold'|first }})
+                </a>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <form action="{% url 'dashboard_orders' %}" method="GET" class="d-flex">
+                <input type="hidden" name="status" value="{{ status_filter }}">
+                <input type="text" name="q" value="{{ search_query }}" class="form-control cv-input mr-2" placeholder="Search order #, customer, email...">
+                <button type="submit" class="btn btn-cv-outline">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                {% if search_query %}
+                    <a href="{% url 'dashboard_orders' %}?status={{ status_filter }}" class="btn btn-dark ml-2" title="Clear search">
+                        <i class="fa-solid fa-xmark"></i>
+                    </a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Orders Table -->
+<div class="cv-card p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="cv-table">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Date Placed</th>
+                    <th>Customer Name</th>
+                    <th>Location</th>
+                    <th>Shipping</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'dashboard_order_detail' order.id %}" class="font-weight-bold text-white text-decoration-none hover-underline">
+                                #{{ order.order_number|slice:":10" }}...
+                            </a>
+                        </td>
+                        <td>
+                            <span class="text-muted small">{{ order.date|date:"Y-m-d H:i" }}</span>
+                        </td>
+                        <td>
+                            <div class="font-weight-bold text-white">{{ order.full_name }}</div>
+                            <span class="small text-muted">{{ order.email }}</span>
+                        </td>
+                        <td>
+                            <span class="small text-muted">{{ order.town_or_city }}, {{ order.country }}</span>
+                        </td>
+                        <td>
+                            <span class="small badge badge-dark border">{{ order.shipping_method }}</span>
+                        </td>
+                        <td>
+                            <span class="font-weight-bold text-success">€{{ order.grand_total|floatformat:2 }}</span>
+                        </td>
+                        <td>
+                            <span class="badge-status badge-status-{{ order.order_status|lower }}">
+                                ● {{ order.get_order_status_display|default:order.order_status }}
+                            </span>
+                        </td>
+                        <td class="text-right">
+                            <a href="{% url 'dashboard_order_detail' order.id %}" class="btn btn-cv-outline btn-sm">
+                                View Details &rarr;
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-5 text-muted">
+                            <i class="fa-solid fa-inbox fa-2x mb-3 d-block text-secondary"></i>
+                            No orders found matching your filters.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if orders.has_other_pages %}
+        <div class="p-3 border-top d-flex justify-content-between align-items-center" style="border-color: var(--cv-card-border) !important;">
+            <span class="small text-muted">Showing page {{ orders.number }} of {{ orders.paginator.num_pages }}</span>
+            <ul class="pagination pagination-sm m-0">
+                {% if orders.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link bg-dark text-white border-secondary" href="?page={{ orders.previous_page_number }}&status={{ status_filter }}{% if search_query %}&q={{ search_query }}{% endif %}">&laquo;</a>
+                    </li>
+                {% endif %}
+                <li class="page-item active">
+                    <span class="page-link bg-success text-white border-success">{{ orders.number }}</span>
+                </li>
+                {% if orders.has_next %}
+                    <li class="page-item">
+                        <a class="page-link bg-dark text-white border-secondary" href="?page={{ orders.next_page_number }}&status={{ status_filter }}{% if search_query %}&q={{ search_query }}{% endif %}">&raquo;</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

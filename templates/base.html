@@ -55,29 +55,29 @@
         {% block extra_js %}
         {% endblock %}
 
-        <link rel="icon" type="image/png" href="https://pp5-vapeshop.s3.eu-central-1.amazonaws.com/media/favicon.ico">
-        <title>Vapor Town {% block head_title %}{% endblock %}</title>
+        <link rel="icon" type="image/png" href="//www.canvape.com/cdn/shop/files/favicon.png?crop=center&height=32&v=1720593836&width=32">
+        <title>ThamesVape - Premier Online Vape Shop {% block head_title %}{% endblock %}</title>
 
         <meta name="description" 
-            content="Wheather you love to chase vapor clouds or simply looking for a way to 
-            easily quick smoking tobacco Vapor Town has all the vaping supplies you require to meet these needs.
-            Premade e-liquids to diy materials to make your own, to batteries and chargers, Vapor town vape shop has it all"
+            content="ThamesVape offers the largest selection of disposable vapes, mods, e-liquids, coils, tanks, and chargers. 100% authentic brands with fast, discreet shipping."
         >
         <meta name="keywords" 
-            content="Mod, vaping device, electronic cigarettes, vaping pen, diposables, Where can I buy an e-ciggerette?, safer alternative to smoking?
-            e-liquid, mods, batteries, base liquids, disposable vapes, chargers, e-ciggerette, vaping supplies, coils, where can I buy vaping supplies, what do I need to start vaping, 
-            how much does vaping cost, Tobacco alternative, how to quit smoking, What can I used to help stop smoking?
-            Is there a safer alternative to smoking cigarettes'?, batteries, charger, drip tips, quit smoking, base liquids, nicotine shots, flavor concentrates.
-            How are e-liquids made?, How do I make my own e-liquids?, What batteries do I use in a vape device, What charger do I need to recharge vape batteries
-            online payments, credit card payments, debit card payments, free shipping, free delivery, international delivery, international shipping, PCI compliant, secure checkout"
-            >
+            content="ThamesVape, disposable vapes, geek bar, stlth, allo, apple drop, nic salts, e-liquid, box mods, sub ohm tanks, vape coils, chargers, 18650 batteries"
+        >
 
     </head>
     <body class="d-flex flex-column">
         <header class="container-fluid px-0">
-            {% include 'includes//components/navbar.html' %}
-            <div class="bg-black border-top-red border-bottom-red">
-                <p class=" text-warning text-center py-3 font-weight-bold m-0">Free International Delivery on all orders over €{{free_shipping_qualifier}}</p>
+            {% include 'includes/components/navbar.html' %}
+            <div class="bg-black border-top border-bottom" style="border-color: #1f2937 !important;">
+                <div class="py-2 text-center small font-weight-bold d-flex flex-wrap justify-content-center align-items-center gap-3">
+                    <span class="badge badge-warning text-dark font-weight-bold px-2 py-1 mr-2">19+ ONLY</span>
+                    <span class="text-white mr-3">AGE VERIFIED CANADIAN VAPE STORE</span>
+                    <span class="text-muted d-none d-md-inline">|</span>
+                    <span class="text-warning font-weight-bold ml-md-3">⚡ FREE SHIPPING ON ALL ORDERS OVER €{{free_shipping_qualifier}}</span>
+                    <span class="text-muted d-none d-lg-inline">|</span>
+                    <span class="text-success font-weight-bold ml-lg-3 d-none d-lg-inline"><i class="fa-solid fa-shield-halved mr-1"></i> 100% GENUINE PRODUCTS</span>
+                </div>
             </div>
         </header>
         

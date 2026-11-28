@@ -1,0 +1,86 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block content %}
+<div class="cv-card mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="h5 font-weight-bold text-white m-0">Product Reviews Moderation</h2>
+            <p class="text-muted small m-0">Monitor and moderate customer feedback across the ThamesVape store</p>
+        </div>
+        <span class="badge badge-info p-2 font-weight-bold">{{ total_reviews }} Total Reviews</span>
+    </div>
+</div>
+
+<div class="cv-card p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="cv-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Rating</th>
+                    <th>Review Content</th>
+                    <th>Author</th>
+                    <th>Date</th>
+                    <th class="text-right">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for review in reviews_page %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                {% if review.product.image %}
+                                    <img src="{{ review.product.image.url }}" alt="" class="prod-thumb" style="width: 36px; height: 36px;">
+                                {% elif review.product.image_url %}
+                                    <img src="{{ review.product.image_url }}" alt="" class="prod-thumb" style="width: 36px; height: 36px;">
+                                {% endif %}
+                                <div class="ml-2" style="max-width: 200px;">
+                                    <a href="{% url 'product_detail' review.product.slug %}" target="_blank" class="font-weight-bold text-white text-decoration-none small text-truncate d-block">
+                                        {{ review.product.name }}
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="text-warning small">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= review.rating %}
+                                        <i class="fa-solid fa-star"></i>
+                                    {% else %}
+                                        <i class="fa-regular fa-star text-muted"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="font-weight-bold text-white small">{{ review.title }}</div>
+                            <p class="text-muted small m-0" style="max-width: 380px;">{{ review.content }}</p>
+                        </td>
+                        <td>
+                            <span class="small text-muted">{{ review.author.username|default:"Guest Customer" }}</span>
+                        </td>
+                        <td>
+                            <span class="small text-muted">{{ review.date|date:"Y-m-d" }}</span>
+                        </td>
+                        <td class="text-right">
+                            <form action="{% url 'dashboard_delete_review' review.id %}" method="POST" class="d-inline" onsubmit="return confirm('Delete this review permanently?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-cv-outline btn-sm text-danger" title="Delete Review">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="fa-solid fa-comments fa-2x mb-3 d-block text-secondary"></i>
+                            No reviews submitted yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

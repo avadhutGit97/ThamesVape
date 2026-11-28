@@ -1,13 +1,96 @@
-<form class="form-inline w-100 my-lg-2" method="GET" action="{% url 'products' %}">
-
+<form class="form-inline w-100 my-lg-2 position-relative" method="GET" action="{% url 'products' %}" id="global-search-form" autocomplete="off">
     <div class="input-group w-100 align-items-center">
-
-        <input class="form-control rounded-0" type="search" name="q" placeholder="Search" aria-label="Search">
-        
+        <input class="form-control border-0 py-2" type="search" name="q" id="global-search-input"
+               placeholder="Search by flavour, brand, or puff count..."
+               aria-label="Search" value="{{ request.GET.q|default:'' }}"
+               style="background: #1f2937; color: #f9fafb; border-radius: 8px 0 0 8px; font-size: 0.95rem;">
         <div class="input-group-append">
-            <button class="form-control rounded-0 btn btn-warning border border-dark my-0 my-lg-2" type="submit">Search</button>
+            <button class="btn btn-success font-weight-bold px-3" type="submit"
+                    style="border-radius: 0 8px 8px 0; letter-spacing: 0.3px;">
+                <i class="fa-solid fa-magnifying-glass mr-1"></i> Search
+            </button>
         </div>
-
     </div>
-    
+
+    <!-- Suggestions Dropdown -->
+    <div id="search-suggestions" class="position-absolute w-100 bg-white border shadow-lg rounded-bottom d-none"
+         style="top: 100%; left: 0; z-index: 9999; max-height: 420px; overflow-y: auto; border-radius: 0 0 10px 10px;">
+    </div>
 </form>
+
+<script>
+(function() {
+    const input = document.getElementById('global-search-input');
+    const box = document.getElementById('search-suggestions');
+    if (!input || !box) return;
+
+    let timer = null;
+
+    input.addEventListener('input', function() {
+        clearTimeout(timer);
+        const q = this.value.trim();
+        if (q.length < 2) { box.classList.add('d-none'); box.innerHTML = ''; return; }
+        timer = setTimeout(function() { fetchSuggestions(q); }, 250);
+    });
+
+    input.addEventListener('focus', function() {
+        if (this.value.trim().length >= 2 && box.innerHTML) box.classList.remove('d-none');
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('#global-search-form')) box.classList.add('d-none');
+    });
+
+    function fetchSuggestions(q) {
+        fetch('/products/search/suggest/?q=' + encodeURIComponent(q))
+            .then(r => r.json())
+            .then(data => renderSuggestions(data, q))
+            .catch(() => { box.classList.add('d-none'); });
+    }
+
+    function hl(text, q) {
+        const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+        return text.replace(re, '<strong class="text-success">$1</strong>');
+    }
+
+    function renderSuggestions(data, q) {
+        let html = '';
+        if (data.brands && data.brands.length) {
+            html += '<div class="px-3 pt-2 pb-1"><span class="text-muted small font-weight-bold text-uppercase" style="font-size:0.7rem;letter-spacing:1px;">Brands</span></div>';
+            data.brands.forEach(function(b) {
+                html += '<a href="/products/?category=disposables&brand=' + encodeURIComponent(b) + '" class="d-flex align-items-center px-3 py-2 text-dark text-decoration-none search-sg-item" style="transition:background 0.15s;" onmouseover="this.style.background=\'#f0fdf4\'" onmouseout="this.style.background=\'none\'">'
+                    + '<i class="fa-solid fa-tag text-success mr-2"></i>'
+                    + '<span class="font-weight-bold">' + hl(b, q) + '</span>'
+                    + '</a>';
+            });
+        }
+        if (data.puffs && data.puffs.length) {
+            html += '<div class="px-3 pt-2 pb-1 border-top"><span class="text-muted small font-weight-bold text-uppercase" style="font-size:0.7rem;letter-spacing:1px;">Puff Counts</span></div>';
+            data.puffs.forEach(function(p) {
+                html += '<a href="/products/?q=' + encodeURIComponent(p) + '" class="d-flex align-items-center px-3 py-2 text-dark text-decoration-none search-sg-item" style="transition:background 0.15s;" onmouseover="this.style.background=\'#f0fdf4\'" onmouseout="this.style.background=\'none\'">'
+                    + '<i class="fa-solid fa-wind text-primary mr-2"></i>'
+                    + '<span class="font-weight-bold">' + hl(p, q) + '</span>'
+                    + '</a>';
+            });
+        }
+        if (data.products && data.products.length) {
+            html += '<div class="px-3 pt-2 pb-1 border-top"><span class="text-muted small font-weight-bold text-uppercase" style="font-size:0.7rem;letter-spacing:1px;">Products</span></div>';
+            data.products.forEach(function(p) {
+                html += '<a href="/products/' + p.slug + '/" class="d-flex align-items-center px-3 py-2 text-dark text-decoration-none search-sg-item" style="transition:background 0.15s;" onmouseover="this.style.background=\'#f0fdf4\'" onmouseout="this.style.background=\'none\'">'
+                    + (p.image ? '<img src="' + p.image + '" alt="" class="mr-2 rounded" style="width:36px;height:36px;object-fit:contain;background:#f8fafc;">' : '<div class="mr-2 rounded d-flex align-items-center justify-content-center" style="width:36px;height:36px;background:#f8fafc;"><i class="fa-solid fa-bottle-droplet text-muted" style="font-size:0.8rem;"></i></div>')
+                    + '<div class="flex-grow-1 overflow-hidden">'
+                    + '<div class="font-weight-bold text-truncate" style="font-size:0.9rem;">' + hl(p.flavour || p.name, q) + '</div>'
+                    + '<div class="text-muted small">' + p.brand + (p.puffs ? ' &bull; ' + p.puffs : '') + ' &bull; <span class="text-success font-weight-bold">€' + p.price + '</span></div>'
+                    + '</div></a>';
+            });
+        }
+        if (!html) {
+            html = '<div class="px-3 py-3 text-center text-muted small"><i class="fa-solid fa-circle-info mr-1"></i> No results for "<strong>' + q + '</strong>"</div>';
+        } else {
+            html += '<div class="border-top px-3 py-2 text-center"><a href="/products/?q=' + encodeURIComponent(q) + '" class="btn btn-sm btn-outline-success font-weight-bold rounded-pill px-4"><i class="fa-solid fa-magnifying-glass mr-1"></i> See all results for "' + q + '"</a></div>';
+        }
+        box.innerHTML = html;
+        box.classList.remove('d-none');
+    }
+})();
+</script>

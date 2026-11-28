@@ -8,6 +8,11 @@ urlpatterns = [
         name='products'
     ),
     path(
+        'search/suggest/',
+        views.search_suggestions,
+        name='search_suggestions'
+    ),
+    path(
         '<slug:slug>/',
         views.ProductDetails.as_view(),
         name='product_detail'

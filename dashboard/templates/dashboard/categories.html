@@ -1,0 +1,345 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block content %}
+<div class="mb-4 d-flex justify-content-between align-items-center flex-wrap">
+    <div>
+        <h2 class="h4 font-weight-bold text-white m-0">Store Catalog Management</h2>
+        <p class="text-muted small m-0">Manage <strong>Categories</strong>, <strong>Brands</strong>, and <strong>Promotional Labels</strong></p>
+    </div>
+    <div class="mt-2 mt-md-0 d-flex gap-2">
+        <button class="btn btn-cv-outline btn-sm font-weight-bold" data-toggle="modal" data-target="#addCategoryModal">
+            <i class="fa-solid fa-folder-plus mr-1"></i> Add Category
+        </button>
+        <button class="btn btn-cv-primary btn-sm font-weight-bold ml-2" data-toggle="modal" data-target="#addBrandModal">
+            <i class="fa-solid fa-plus mr-1"></i> Add Brand
+        </button>
+        <button class="btn btn-warning btn-sm text-dark font-weight-bold ml-2" data-toggle="modal" data-target="#addLabelModal">
+            <i class="fa-solid fa-tag mr-1"></i> Add Promo Label
+        </button>
+    </div>
+</div>
+
+<!-- Promotional Labels Module Bar -->
+<div class="cv-card mb-4 p-3" style="border-left: 4px solid #f59e0b;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-2">
+        <div>
+            <span class="badge badge-warning text-dark font-weight-bold text-uppercase py-1 px-2 mr-2">MODULE</span>
+            <strong class="text-white">Active Promotional Labels</strong>
+            <span class="text-muted small ml-2">Synced dynamically with the storefront badge system & product creation</span>
+        </div>
+        <button class="btn btn-sm btn-outline-warning font-weight-bold" data-toggle="modal" data-target="#addLabelModal">
+            <i class="fa-solid fa-plus mr-1"></i> Add Custom Label
+        </button>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+        {% for lbl in promotional_labels %}
+            <div class="btn-group mr-2 mb-2" role="group">
+                <span class="badge badge-{% if lbl.color %}{{ lbl.color }}{% else %}warning text-dark{% endif %} font-weight-bold py-2 px-3 text-uppercase" style="font-size: 0.8rem; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                    <i class="fa-solid fa-tag mr-1"></i> {{ lbl.name }}
+                </span>
+                <form method="POST" action="{% url 'dashboard_label_delete' lbl.id %}" class="d-inline" onsubmit="return confirm('Delete promotional label {{ lbl.name }}?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-danger py-1 px-2" style="border-top-left-radius: 0; border-bottom-left-radius: 0; font-size: 0.75rem;" title="Delete label">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </form>
+            </div>
+        {% empty %}
+            <span class="text-muted small">No custom promotional labels created yet.</span>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- 1. The Main Category Tabs -->
+<div class="cv-card mb-4 p-2">
+    <div class="d-flex justify-content-between align-items-center px-3 pt-2 pb-1">
+        <span class="small font-weight-bold text-muted text-uppercase">Categories Module ({{ categories.count }})</span>
+        <button class="btn btn-link text-success p-0 font-weight-bold small" data-toggle="modal" data-target="#addCategoryModal">
+            + New Category
+        </button>
+    </div>
+    <ul class="nav nav-pills nav-fill flex-column flex-md-row">
+        {% for cat in categories %}
+            <li class="nav-item">
+                <a class="nav-link font-weight-bold py-3 {% if cat.id == selected_category.id %}active bg-success text-white shadow{% else %}text-muted{% endif %}" 
+                   href="{% url 'dashboard_categories' %}?category={{ cat.id }}" 
+                   style="border-radius: 8px; transition: all 0.2s;">
+                    <i class="fa-solid {% if cat.name == 'disposables' %}fa-fire{% elif cat.name == 'pods' %}fa-cubes{% elif cat.name == 'juice' %}fa-droplet{% elif cat.name == 'devices' %}fa-microchip{% else %}fa-layer-group{% endif %} mr-2"></i>
+                    {{ cat.friendly_name|default:cat.name }}
+                    <span class="badge {% if cat.id == selected_category.id %}badge-light text-dark{% else %}badge-dark{% endif %} ml-2">
+                        {{ cat.subcategories.count }} Brands
+                    </span>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+<!-- 2. Selected Category Overview & Brand Breakdown -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h3 class="h5 font-weight-bold text-white m-0">
+            Brands in <span class="text-success">{{ selected_category.friendly_name|default:selected_category.name }}</span>
+        </h3>
+        <p class="text-muted small m-0 mt-1">
+            Category Breakdown: {{ selected_category.friendly_name }} &rarr; Select Brand &rarr; View / Add Flavours
+        </p>
+    </div>
+    <div>
+        <button class="btn btn-cv-primary btn-sm font-weight-bold" data-toggle="modal" data-target="#addBrandModal">
+            <i class="fa-solid fa-plus mr-1"></i> Add Brand under {{ selected_category.friendly_name }}
+        </button>
+    </div>
+</div>
+
+{% if not brands_data %}
+    <div class="cv-card text-center py-5">
+        <i class="fa-solid fa-folder-open fa-3x text-muted mb-3"></i>
+        <h4 class="h5 font-weight-bold text-white">No Brands Added Under {{ selected_category.friendly_name }} Yet</h4>
+        <p class="text-muted small mb-4">Create your first brand under this category to start adding flavours and products.</p>
+        <button class="btn btn-cv-primary px-4 font-weight-bold" data-toggle="modal" data-target="#addBrandModal">
+            <i class="fa-solid fa-plus mr-1"></i> Add Brand Under {{ selected_category.friendly_name }}
+        </button>
+    </div>
+{% else %}
+    <div class="row">
+        {% for bdata in brands_data %}
+            <div class="col-12 mb-4">
+                <div class="cv-card" style="border-left: 4px solid #10b981;">
+                    <!-- Brand Header -->
+                    <div class="d-flex justify-content-between align-items-center flex-wrap pb-3 mb-3 border-bottom" style="border-color: var(--cv-card-border) !important;">
+                        <div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge badge-success font-weight-bold text-uppercase py-1 px-2 mr-2">BRAND</span>
+                                <h4 class="h5 font-weight-bold text-white m-0">{{ bdata.brand.friendly_name|default:bdata.brand.name }}</h4>
+                                <span class="badge badge-dark border border-secondary text-muted ml-2">
+                                    {{ bdata.product_count }} {% if bdata.product_count == 1 %}Flavour{% else %}Flavours / Products{% endif %}
+                                </span>
+                            </div>
+                            <span class="small text-muted mt-1 d-block">
+                                Slug: <code>{{ bdata.brand.name }}</code> | Hierarchy: <strong>{{ selected_category.friendly_name }} &rarr; {{ bdata.brand.friendly_name }}</strong>
+                            </span>
+                        </div>
+                        <div class="mt-2 mt-md-0 d-flex gap-2">
+                            <a href="{% url 'dashboard_product_add' %}?category={{ selected_category.id }}&brand={{ bdata.brand.id }}&return_to=categories" 
+                               class="btn btn-sm btn-success font-weight-bold">
+                                <i class="fa-solid fa-plus mr-1"></i> Add Flavour / Product
+                            </a>
+                            <form method="POST" action="{% url 'dashboard_brand_delete' bdata.brand.id %}" class="d-inline ml-2" onsubmit="return confirm('Are you sure you want to remove the brand {{ bdata.brand.friendly_name }}?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete brand">
+                                    <i class="fa-solid fa-trash fa-xs"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Products / Flavours List -->
+                    {% if bdata.product_count == 0 %}
+                        <div class="text-center py-4 text-muted bg-dark rounded border" style="border-color: var(--cv-card-border) !important;">
+                            <p class="small m-0 mb-2">No flavours or products added under <strong>{{ bdata.brand.friendly_name }}</strong> yet.</p>
+                            <a href="{% url 'dashboard_product_add' %}?category={{ selected_category.id }}&brand={{ bdata.brand.id }}&return_to=categories" 
+                               class="btn btn-sm btn-cv-outline font-weight-bold">
+                                <i class="fa-solid fa-plus mr-1"></i> Add First Flavour
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="table-responsive">
+                            <table class="table cv-table m-0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 70px;">Image</th>
+                                        <th>Flavour / Product Name</th>
+                                        <th>Price</th>
+                                        <th>Custom Label</th>
+                                        <th>Specifications</th>
+                                        <th>Stock</th>
+                                        <th style="text-align: right;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for prod in bdata.products %}
+                                        <tr>
+                                            <td class="align-middle">
+                                                <div class="prod-thumb d-flex align-items-center justify-content-center bg-white p-1 rounded">
+                                                    {% if prod.image %}
+                                                        <img src="{{ prod.image.url }}" alt="{{ prod.name }}" style="max-height: 38px; max-width: 38px; object-fit: contain;">
+                                                    {% elif prod.image_url %}
+                                                        <img src="{{ prod.image_url }}" alt="{{ prod.name }}" style="max-height: 38px; max-width: 38px; object-fit: contain;">
+                                                    {% else %}
+                                                        <i class="fa-solid fa-box text-muted"></i>
+                                                    {% endif %}
+                                                </div>
+                                            </td>
+                                            <td class="align-middle">
+                                                <span class="font-weight-bold text-white d-block">{{ prod.name }}</span>
+                                                <span class="text-muted small">SKU: {{ prod.sku }}</span>
+                                            </td>
+                                            <td class="align-middle font-weight-bold text-success">
+                                                €{{ prod.price|floatformat:2 }}
+                                            </td>
+                                            <td class="align-middle">
+                                                {% if prod.custom_label %}
+                                                    <span class="badge badge-warning text-dark font-weight-bold px-2 py-1 text-uppercase">
+                                                        {{ prod.custom_label }}
+                                                    </span>
+                                                {% else %}
+                                                    <span class="text-muted small">—</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="align-middle">
+                                                {% if prod.custom_properties %}
+                                                    <div class="d-flex flex-wrap gap-1" style="max-width: 380px;">
+                                                        {% for pk, pv in prod.custom_properties.items %}
+                                                            <span class="badge badge-dark border border-secondary small py-1 px-2 mr-1 mb-1" style="color: #cbd5e1;">
+                                                                <strong class="text-white">{{ pk }}:</strong> {{ pv }}
+                                                            </span>
+                                                        {% endfor %}
+                                                    </div>
+                                                {% else %}
+                                                    <span class="text-muted small">Standard specifications</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="align-middle">
+                                                {% if prod.stock_level > 0 %}
+                                                    <span class="badge badge-success px-2 py-1">{{ prod.stock_level }} in stock</span>
+                                                {% else %}
+                                                    <span class="badge badge-danger px-2 py-1">Out of Stock</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="align-middle text-right">
+                                                <a href="{% url 'dashboard_product_edit' prod.id %}?return_to=categories" class="btn btn-sm btn-cv-outline mr-1" title="Edit Product">
+                                                    <i class="fa-solid fa-pen-to-square"></i>
+                                                </a>
+                                                <a href="{% url 'dashboard_product_delete' prod.id %}" class="btn btn-sm btn-outline-danger" title="Delete Product">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<!-- Add Category Modal -->
+<div class="modal fade" id="addCategoryModal" tabindex="-1" role="dialog" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content cv-card p-0" style="background-color: #111827; border: 1px solid #1f2937;">
+            <div class="modal-header border-bottom" style="border-color: #1f2937 !important;">
+                <h5 class="modal-title font-weight-bold text-white" id="addCategoryModalLabel">
+                    <i class="fa-solid fa-folder-plus text-success mr-2"></i>Create New Category
+                </h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form method="POST" action="{% url 'dashboard_category_add' %}">
+                {% csrf_token %}
+                <div class="modal-body py-4">
+                    <div class="form-group mb-0">
+                        <label class="small text-muted font-weight-bold">Category Name *</label>
+                        <input type="text" name="category_name" class="form-control cv-input font-weight-bold" placeholder="e.g. Starter Kits, Nic Salts, Herbal" required autofocus>
+                        <small class="form-text text-muted">
+                            New category will be automatically available across product dropdowns and storefront filters.
+                        </small>
+                    </div>
+                </div>
+                <div class="modal-footer border-top" style="border-color: #1f2937 !important;">
+                    <button type="button" class="btn btn-cv-outline" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-cv-primary font-weight-bold px-4">
+                        <i class="fa-solid fa-check mr-1"></i> Save Category
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add Brand Modal -->
+<div class="modal fade" id="addBrandModal" tabindex="-1" role="dialog" aria-labelledby="addBrandModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content cv-card p-0" style="background-color: #111827; border: 1px solid #1f2937;">
+            <div class="modal-header border-bottom" style="border-color: #1f2937 !important;">
+                <h5 class="modal-title font-weight-bold text-white" id="addBrandModalLabel">
+                    <i class="fa-solid fa-plus-circle text-success mr-2"></i>Add Brand to {{ selected_category.friendly_name }}
+                </h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form method="POST" action="{% url 'dashboard_brand_add' %}">
+                {% csrf_token %}
+                <div class="modal-body py-4">
+                    <div class="form-group">
+                        <label class="small text-muted font-weight-bold">Parent Category *</label>
+                        <select name="category_id" class="form-control cv-input" required>
+                            {% for c in categories %}
+                                <option value="{{ c.id }}" {% if c.id == selected_category.id %}selected{% endif %}>
+                                    {{ c.friendly_name|default:c.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="small text-muted font-weight-bold">Brand Name *</label>
+                        <input type="text" name="brand_name" class="form-control cv-input font-weight-bold" placeholder="e.g. Orbito, Flavour Beast, STLTH Geek Bar" required autofocus>
+                    </div>
+                </div>
+                <div class="modal-footer border-top" style="border-color: #1f2937 !important;">
+                    <button type="button" class="btn btn-cv-outline" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-cv-primary font-weight-bold px-4">
+                        <i class="fa-solid fa-check mr-1"></i> Save Brand
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add Promotional Label Modal -->
+<div class="modal fade" id="addLabelModal" tabindex="-1" role="dialog" aria-labelledby="addLabelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content cv-card p-0" style="background-color: #111827; border: 1px solid #1f2937;">
+            <div class="modal-header border-bottom" style="border-color: #1f2937 !important;">
+                <h5 class="modal-title font-weight-bold text-white" id="addLabelModalLabel">
+                    <i class="fa-solid fa-tag text-warning mr-2"></i>Create Custom Promotional Label
+                </h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form method="POST" action="{% url 'dashboard_label_add' %}">
+                {% csrf_token %}
+                <div class="modal-body py-4">
+                    <div class="form-group">
+                        <label class="small text-muted font-weight-bold">Label Name *</label>
+                        <input type="text" name="label_name" class="form-control cv-input font-weight-bold" placeholder="e.g. Hot Deals, Clearance, New Arrival, Limited Edition" required autofocus>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="small text-muted font-weight-bold">Badge Color Scheme</label>
+                        <select name="label_color" class="form-control cv-input">
+                            <option value="danger">Red (Hot / Urgent)</option>
+                            <option value="warning" selected>Yellow / Orange (Clearance / Sale)</option>
+                            <option value="success">Green (New / Fresh)</option>
+                            <option value="info">Cyan / Blue (Featured)</option>
+                            <option value="primary">Purple / Indigo (Special)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer border-top" style="border-color: #1f2937 !important;">
+                    <button type="button" class="btn btn-cv-outline" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-warning text-dark font-weight-bold px-4">
+                        <i class="fa-solid fa-check mr-1"></i> Save Label
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
